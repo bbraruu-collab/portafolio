@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
+  <title>Samuel (braruu) • Diseño Web Moderno, Bots 3D & WhatsApp</title>
+  <!-- Favicon personalizado BRARUU -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060913' stroke='%2338BDF8' stroke-width='4'/%3E%3Cpath d='M22 18h13c5.5 0 9 2.8 9 7.2 0 3.2-2 5.4-5 6.2 3.8.8 6.2 3.3 6.2 7 0 4.8-3.8 7.6-9.8 7.6H22V18zm12.2 11.4c2.6 0 4.2-1.2 4.2-3.2 0-2-1.6-3.1-4.2-3.1h-6.4v6.3h6.4zm.8 11.5c2.9 0 4.6-1.3 4.6-3.5 0-2.2-1.7-3.4-4.6-3.4h-7.2v6.9h7.2z' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-color: #060913;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .bg-grid-studio {
+      background-color: #060913;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .wa-bg {
+      background-color: #0B141A;
+      background-image: radial-gradient(rgba(37, 211, 102, 0.09) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    @keyframes shimmerBtn {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .btn-cyber {
+      background: linear-gradient(110deg, #0284C7 35%, #38BDF8 50%, #0284C7 65%);
+      background-size: 200% 100%;
+      animation: shimmerBtn 4s infinite linear;
+    }
+    .animate-hub-open { animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animate-drawer { animation: slideDown 0.2s ease-out; }
+    .term-cursor { animation: cursorBlink 1s infinite; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#060913] text-slate-100 antialiased selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- Barra de progreso superior -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 z-[70] w-0 transition-all duration-150"></div>
+
+  <!-- Banner Superior -->
+  <div class="bg-gradient-to-r from-sky-950 via-[#0B132B] to-emerald-950 border-b border-white/10 text-[11px] sm:text-xs py-2 px-3 text-center text-slate-300">
+    <span class="text-emerald-400 font-bold">● DISPONIBLE AHORA:</span> Webs Modernas desde <strong>30 €</strong> • WhatsApp: <strong class="text-white">+34 640 581 290</strong> • <strong class="text-sky-400">Samuel (braruu)</strong>
+  </div>
+
+  <!-- NAVBAR RESPONSIVE -->
+  <header class="sticky top-0 z-40 bg-[#060913]/90 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Logo Samuel / braruu -->
+      <a href="#" onclick="cambiarVista('portfolio')" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-slate-950 font-display font-extrabold text-lg shadow-lg shadow-sky-500/25 group-hover:rotate-6 transition">
+          B
+        </div>
+        <div>
+          <span class="font-display text-lg sm:text-xl font-bold text-white block leading-none">Samuel <span class="text-sky-400">(braruu)</span></span>
+          <span class="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400">Web Studio • EN / ES</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav id="desktopNavLinks" class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-300">
+        <a href="#demos" class="hover:text-sky-400 transition">Webs Reales</a>
+        <a href="#cotizador" class="hover:text-sky-400 transition">Precios (30 € - 75 €)</a>
+        <a href="#whatsapp-zone" class="text-[#25D366] hover:text-emerald-300 transition flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> +34 640 581 290
+        </a>
+        <a href="#contacto" class="hover:text-sky-400 transition">Contacto</a>
+      </nav>
+
+      <!-- Botones de Cambio de Vista (Portafolio Público vs Panel Bot Privado) -->
+      <div class="flex items-center gap-2">
+        <button onclick="cambiarVista('portfolio')" id="tabPortfolio" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 transition shadow">
+          🌐 <span class="hidden sm:inline">Portafolio</span><span class="sm:hidden">Webs</span>
+        </button>
+        <button onclick="abrirPanelBot()" id="tabBot" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i> <span>Panel Bot</span>
+        </button>
+        <button onclick="toggleMobileMenu()" aria-label="Menú" class="lg:hidden p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">
+          <i data-lucide="menu" id="mOpen" class="w-5 h-5"></i>
+          <i data-lucide="x" id="mClose" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden animate-drawer bg-[#0B1120] border-b border-slate-800 px-4 py-4 space-y-1.5 shadow-2xl">
+      <a href="#demos" onclick="cambiarVista('portfolio'); closeMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 text-sm font-semibold text-white"><span>Ver 3 Webs de Muestra</span><i data-lucide="layout" class="w-4 h-4 text-sky-400"></i></a>
+      <a href="#cotizador" onclick="cambiarVista('portfolio'); closeMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 text-sm font-semibold text-white"><span>Precios (30 € / 50 € / 75 €)</span><i data-lucide="calculator" class="w-4 h-4 text-amber-400"></i></a>
+      <a href="#whatsapp-zone" onclick="cambiarVista('portfolio'); closeMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/35 text-sm font-bold text-[#25D366]"><span>WhatsApp: +34 640 581 290</span><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i></a>
+      <a href="#contacto" onclick="cambiarVista('portfolio'); closeMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900 text-sm font-semibold text-white"><span>Email Directo (bbraruu@gmail.com)</span><i data-lucide="mail" class="w-4 h-4 text-sky-400"></i></a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 1: PORTAFOLIO PÚBLICO                                           -->
+  <!-- ===================================================================== -->
+  <div id="vistaPortfolio">
+
+    <!-- HERO SECTION -->
+    <section class="bg-grid-studio relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+      <div class="absolute -top-24 left-1/4 w-80 sm:w-[32rem] h-80 sm:h-[32rem] bg-sky-500/12 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto text-center relative z-10 reveal active">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-slate-900/90 border border-sky-500/30 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-300 mb-6 shadow-lg">
+          <span>★★★★★</span>
+          <span>Samuel (braruu) • Diseño Web Moderno en Español e Inglés</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.04] tracking-tight mb-6 max-w-4xl mx-auto">
+          Páginas web <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">de otro nivel</span> a precio accesible.
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+          Creo webs ultrarrápidas y 100 % adaptadas a móvil desde <strong>30 €</strong> con <strong>calculadoras de presupuesto, botones directos a WhatsApp y elementos 3D interactivos</strong> para que tu negocio destaque y consiga más clientes.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-12">
+          <a href="#demos" class="btn-cyber text-slate-950 font-extrabold text-xs uppercase tracking-widest px-8 py-4 rounded-2xl transition shadow-xl flex items-center justify-center gap-2 active:scale-95">
+            Ver las 3 Webs en Vivo <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/34640581290?text=Hola%20Samuel%20(braruu)%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20una%20p%C3%A1gina%20web." target="_blank" class="bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold text-xs uppercase tracking-widest px-8 py-4 rounded-2xl transition shadow-xl flex items-center justify-center gap-2 active:scale-95">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp: +34 640 581 290
+          </a>
+          <a href="https://www.fiverr.com/braruu" target="_blank" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs uppercase tracking-widest px-7 py-4 rounded-2xl transition flex items-center justify-center gap-2">
+            Fiverr (@braruu)
+          </a>
+        </div>
+
+        <!-- Métricas de Impacto -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto pt-6 border-t border-slate-800/80">
+          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-4xl font-bold text-emerald-400">30 €</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Desde / Pago Único</p>
+          </div>
+          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-4xl font-bold text-sky-400">100%</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Optimizada Móvil</p>
+          </div>
+          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-4xl font-bold text-amber-400">&lt; 48h</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Entrega Rápida</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAS 3 WEBS DE MUESTRA CON FONDOS REALES DE ALTA RESOLUCIÓN -->
+    <section id="demos" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#090E1D] border-y border-slate-800/80">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-sky-400">// Portafolio Interactivo</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 mb-3">Explora mis 3 proyectos estrella</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Cada web está construida desde cero con diseño a medida, mascota 3D interactiva, calculadoras en tiempo real y contacto directo.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-7">
+
+          <!-- WEB 1: CLÍNICA DENTAL (clinica.html) -->
+          <article class="reveal group bg-slate-900/90 border border-slate-800 hover:border-teal-400/60 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85" alt="Lumière Dental Studio Preview" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-[#0F4C5C]/55 to-black/25"></div>
+                <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#0F4C5C]/90 backdrop-blur-md text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full">Clínica Dental</span>
+                  <span class="text-[10px] font-mono-tech bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">EN / ES</span>
+                </div>
+                <div class="absolute bottom-4 left-5 right-5">
+                  <h3 class="font-display text-2xl font-bold text-white">Lumière Dental Studio</h3>
+                  <p class="text-xs text-teal-200">Estética Dental de Lujo • Austin, TX</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Landing page médica de alto lujo con <strong>comparador Antes/Después deslizable</strong>, optimizador de financiación al 0% APR, test de sonrisa y <strong>Robot Clínico 3D</strong>.
+                </p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <span class="bg-teal-500/15 text-teal-300 border border-teal-500/30 px-2.5 py-1 rounded-lg">Bot 3D Clínico</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Slider Antes/Después</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Plan de Pagos</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 space-y-2.5">
+              <a href="clinica.html" target="_blank" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                Abrir Web en Vivo <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+              <button onclick="pedirWebSimilar('Clínica Dental (estilo Lumière Dental)')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl transition">
+                💬 Quiero una web como esta
+              </button>
+            </div>
+          </article>
+
+          <!-- WEB 2: RESTAURANTE (restaurante.html) -->
+          <article class="reveal group bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Ember & Oak Steakhouse Preview" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-black/50 to-black/20"></div>
+                <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider bg-black/80 backdrop-blur-md text-amber-400 border border-amber-500/40 px-3 py-1 rounded-full">Restaurante & Brasa</span>
+                  <span class="text-[10px] font-mono-tech bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">EN / ES</span>
+                </div>
+                <div class="absolute bottom-4 left-5 right-5">
+                  <h3 class="font-display text-2xl font-bold text-white">Ember & Oak London</h3>
+                  <p class="text-xs text-amber-200">Steakhouse & Alta Cocina • Mayfair</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Estética oscura de lujo con <strong>carta filtrable por alérgenos</strong>, test interactivo de maridaje Sumiller, calculadora de cenas/eventos privados y <strong>Maître 3D</strong>.
+                </p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <span class="bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-lg">Sumiller 3D</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Carta Interactiva</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Reservas Mesa</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 space-y-2.5">
+              <a href="restaurante.html" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                Abrir Web en Vivo <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+              <button onclick="pedirWebSimilar('Restaurante / Hostelería (estilo Ember & Oak)')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl transition">
+                💬 Quiero una web como esta
+              </button>
+            </div>
+          </article>
+
+          <!-- WEB 3: FONTANERO 24H (plumber-24h.html) -->
+          <article class="reveal group bg-slate-900/90 border border-slate-800 hover:border-orange-500/60 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=900&q=85" alt="ApexFlow Plumbing 24/7 Preview" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-sky-950/60 to-black/25"></div>
+                <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#FF5A1F] text-white px-3 py-1 rounded-full">Servicios Locales 24/7</span>
+                  <span class="text-[10px] font-mono-tech bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">EN / ES</span>
+                </div>
+                <div class="absolute bottom-4 left-5 right-5">
+                  <h3 class="font-display text-2xl font-bold text-white">ApexFlow Plumbing</h3>
+                  <p class="text-xs text-sky-200">Urgencias 24h & Radar • Chicago</p>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Centro de mando táctico con <strong>radar de flota en vivo</strong>, recibo de presupuesto instantáneo, zona WhatsApp para mandar fotos de averías y <strong>Droide 3D APEX-9</strong>.
+                </p>
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <span class="bg-orange-500/15 text-orange-300 border border-orange-500/30 px-2.5 py-1 rounded-lg">Droide 3D APEX-9</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">WhatsApp Fotos</span>
+                  <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Radar ZIP</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 space-y-2.5">
+              <a href="plumber-24h.html" target="_blank" class="w-full bg-[#FF5A1F] hover:bg-orange-500 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                Abrir Web en Vivo <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+              <button onclick="pedirWebSimilar('Negocio Local / Urgencias (estilo ApexFlow 24/7)')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl transition">
+                💬 Quiero una web como esta
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIGURADOR INTERACTIVO DE PRESUPUESTO WEB (30 €, 50 €, 75 €) -->
+    <section id="cotizador" class="py-16 sm:py-24 px-4 sm:px-6 bg-grid-studio">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-emerald-400">// Tarifas Económicas • Pago Único</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2 mb-3">Calcula el precio de tu nueva web</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Sin cuotas mensuales ni sorpresas. Elige tu pack (30 €, 50 € o 75 €) y mándamelo directo por WhatsApp.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 bg-slate-900/95 border border-slate-800 p-5 sm:p-9 rounded-3xl shadow-2xl">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">1. Elige tu Pack Web</label>
+              <div class="grid sm:grid-cols-3 gap-2.5">
+                <button type="button" onclick="setWebTier('Starter Landing (1 Página)', 30, this)" class="tier-btn p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-left transition">
+                  <p class="text-xs font-bold text-white">Starter Landing</p>
+                  <p class="font-mono-tech text-xl font-extrabold text-emerald-400 mt-1">30 €</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Ideal para empezar</p>
+                </button>
+                <button type="button" onclick="setWebTier('Business Pro + WhatsApp + Calculadoras', 50, this)" class="tier-btn p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-950 text-left transition">
+                  <p class="text-xs font-bold text-white">Business Pro ★</p>
+                  <p class="font-mono-tech text-xl font-extrabold text-sky-400 mt-1">50 €</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">El más elegido</p>
+                </button>
+                <button type="button" onclick="setWebTier('Pack VIP + Mascota 3D + Multi-Idioma', 75, this)" class="tier-btn p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-950 text-left transition">
+                  <p class="text-xs font-bold text-white">Pack VIP 3D</p>
+                  <p class="font-mono-tech text-xl font-extrabold text-amber-400 mt-1">75 €</p>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Máximo impacto</p>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">2. Funciones Incluidas & Extras</label>
+              <label class="flex items-center justify-between bg-slate-950 border border-slate-800 p-3.5 rounded-xl cursor-pointer">
+                <span class="text-xs font-semibold text-slate-200">💬 Botón WhatsApp Directo + Formulario Correo (Incluido)</span>
+                <input type="checkbox" id="extWa" onchange="calcWebQuote()" checked class="w-4 h-4 accent-emerald-400" />
+              </label>
+              <label class="flex items-center justify-between bg-slate-950 border border-slate-800 p-3.5 rounded-xl cursor-pointer">
+                <span class="text-xs font-semibold text-slate-200">🧊 Mascota / Elemento 3D Interactivo (+10 €)</span>
+                <input type="checkbox" id="extBot3d" onchange="calcWebQuote()" class="w-4 h-4 accent-sky-400" />
+              </label>
+              <label class="flex items-center justify-between bg-slate-950 border border-slate-800 p-3.5 rounded-xl cursor-pointer">
+                <span class="text-xs font-semibold text-slate-200">⚡ Entrega Urgente en 48 Horas (+10 €)</span>
+                <input type="checkbox" id="extFast" onchange="calcWebQuote()" class="w-4 h-4 accent-amber-400" />
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-gradient-to-b from-slate-950 to-[#081022] border border-sky-500/30 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-mono-tech text-[10px] uppercase tracking-widest text-sky-400 font-bold">PRESUPUESTO CERRADO</span>
+              <h3 id="qTierName" class="font-display text-xl font-bold text-white mt-1">Starter Landing (1 Página)</h3>
+              <div class="my-5 pt-4 border-t border-slate-800">
+                <p class="text-xs text-slate-400">Pago Único (Sin mensualidades)</p>
+                <p id="qTotalPrice" class="font-display text-5xl font-bold text-emerald-400 mt-1">30 €</p>
+                <p class="text-[11px] text-slate-300 font-semibold mt-1.5">✓ Incluye versión móvil perfecta + publicación gratis</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <button onclick="enviarQuotePorWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir por WhatsApp
+              </button>
+              <a href="https://www.fiverr.com/braruu" target="_blank" class="block text-center w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider py-3 rounded-xl transition">
+                Contratar vía Fiverr (@braruu)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONA WHATSAPP DIRECTA (+34 640 581 290) + CONTACTO EMAIL (bbraruu@gmail.com) -->
+    <section id="whatsapp-zone" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#071112] border-t border-[#25D366]/25">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-start reveal">
+
+        <!-- Columna Izquierda: WhatsApp Hub en Vivo -->
+        <div class="lg:col-span-6 bg-slate-900/95 border border-[#25D366]/35 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2 bg-[#25D366]/15 border border-[#25D366]/40 px-3 py-1 rounded-full text-[11px] font-bold text-[#25D366]">
+              <span class="w-2 h-2 rounded-full bg-[#25D366] animate-ping"></span> WHATSAPP DIRECTO
+            </div>
+            <span class="font-mono-tech text-xs font-bold text-white">+34 640 581 290</span>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Escríbeme por WhatsApp en 1 toque
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Elige lo que necesitas, mira cómo queda tu mensaje y ábrelo directamente en WhatsApp al <strong>+34 640 581 290</strong>.
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button type="button" onclick="setWaTopic('Quiero una página web moderna para mi negocio (desde 30 €)', this)" class="wa-topic-btn p-3 rounded-xl border border-[#25D366] bg-[#25D366]/15 text-white font-bold text-left">🌐 Nueva Web (30 €)</button>
+            <button type="button" onclick="setWaTopic('Quiero mejorar mi web actual y añadir WhatsApp / 3D', this)" class="wa-topic-btn p-3 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 font-bold text-left">🚀 Mejorar mi Web</button>
+          </div>
+
+          <input id="waClientName" type="text" oninput="refreshWaCard()" placeholder="Tu nombre o el de tu negocio..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-xs text-white focus:outline-none focus:border-[#25D366]" />
+
+          <!-- Vista previa estilo móvil WhatsApp -->
+          <div class="rounded-2xl overflow-hidden border border-slate-800">
+            <div class="bg-[#1F2C34] px-4 py-2.5 flex items-center justify-between text-xs">
+              <span class="font-bold text-white flex items-center gap-1.5">Samuel (braruu) <i data-lucide="badge-check" class="w-3.5 h-3.5 text-[#25D366]"></i></span>
+              <span class="font-mono-tech text-[10px] text-[#25D366]">+34 640 581 290</span>
+            </div>
+            <div class="wa-bg p-4">
+              <div class="bg-[#005C4B] text-white p-3 rounded-2xl rounded-tr-sm text-xs leading-relaxed ml-auto max-w-[92%]">
+                <p id="waPreviewBox"></p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openMainWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold py-4 rounded-2xl text-xs uppercase tracking-widest transition flex items-center justify-center gap-2 shadow-lg active:scale-95">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Abrir WhatsApp (+34 640 581 290) →
+          </button>
+        </div>
+
+        <!-- Columna Derecha: Contacto Directo por Correo (bbraruu@gmail.com) -->
+        <div id="contacto" class="lg:col-span-6 bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono-tech text-xs font-bold uppercase text-sky-400">// Correo Directo</span>
+            <div class="flex items-center gap-2">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bbraruu@gmail.com" target="_blank" class="font-mono-tech text-xs text-sky-400 underline">bbraruu@gmail.com</a>
+              <button type="button" onclick="copiarMiCorreo()" id="btnCopyMail" class="text-[11px] bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg font-bold">Copiar</button>
+            </div>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Envíame un mensaje directo
+          </h2>
+
+          <form id="portfolioMailForm" action="https://formsubmit.co/bbraruu@gmail.com" method="POST" target="_blank" class="space-y-3.5">
+            <input type="hidden" name="_subject" value="Nuevo Cliente desde Portafolio Samuel (braruu)">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+
+            <input type="text" id="pMailName" name="Nombre" required placeholder="Tu nombre" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+            <input type="email" id="pMailFrom" name="Email" required placeholder="Tu correo electrónico" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+            <textarea id="pMailBody" name="Mensaje" rows="4" required placeholder="Cuéntame qué web necesitas..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <button type="submit" class="btn-cyber text-slate-950 font-extrabold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Enviar Automático
+              </button>
+              <button type="button" onclick="abrirGmailPortfolio()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+                <i data-lucide="mail-plus" class="w-4 h-4 text-sky-400"></i> Abrir Gmail Web
+              </button>
+            </div>
+          </form>
+          <p id="pMailStatus" class="hidden text-xs text-emerald-400 font-semibold"></p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 2: PANEL PRIVADO DEL BOT (ORGANIZADO + 1-CLIC WHATSAPP)         -->
+  <!-- ===================================================================== -->
+  <section id="vistaBot" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+      <div>
+        <span class="text-[10px] font-mono-tech uppercase text-emerald-400 font-bold">CRM DE PROSPECCIÓN • SAMUEL (BRARUU)</span>
+        <h2 class="text-xl font-extrabold text-white">📋 Clientes Sin Web Detectados</h2>
+        <p id="statusMsg" class="text-xs text-slate-400 mt-0.5">Cargando clientes_sin_web.csv...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+          📂 Subir CSV
+          <input type="file" id="csvManual" accept=".csv" class="hidden" />
+        </label>
+        <button onclick="cargarCSVAutomatico()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold px-3.5 py-2.5 rounded-xl transition">
+          🔄 Actualizar
+        </button>
+      </div>
+    </div>
+
+    <!-- Contadores -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+        <p class="text-[11px] text-slate-400">Total Leads</p>
+        <p id="cntTotal" class="text-2xl font-extrabold text-white">0</p>
+      </div>
+      <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5">
+        <p class="text-[11px] text-emerald-300">Con WhatsApp</p>
+        <p id="cntWa" class="text-2xl font-extrabold text-emerald-400">0</p>
+      </div>
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3.5">
+        <p class="text-[11px] text-amber-300">Por Contactar</p>
+        <p id="cntPend" class="text-2xl font-extrabold text-amber-400">0</p>
+      </div>
+      <div class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-3.5">
+        <p class="text-[11px] text-sky-300">Contactados ✓</p>
+        <p id="cntDone" class="text-2xl font-extrabold text-sky-400">0</p>
+      </div>
+    </div>
+
+    <!-- Editor de Mensaje Automático de WhatsApp -->
+    <details class="bg-slate-900 border border-slate-800 rounded-2xl p-4" open>
+      <summary class="text-xs font-bold text-emerald-400 cursor-pointer flex items-center justify-between">
+        <span>✏️ Mensaje automático de WhatsApp (usa {negocio} y {link})</span>
+        <span class="text-slate-400 font-normal">Se guarda solo</span>
+      </summary>
+      <div class="mt-3 space-y-2.5">
+        <input id="demoLinkInput" type="text" oninput="guardarPlantilla()" placeholder="Enlace de tu portafolio o Fiverr" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-sky-300 font-mono" />
+        <textarea id="plantillaMsg" rows="3" oninput="guardarPlantilla()" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200"></textarea>
+      </div>
+    </details>
+
+    <!-- Buscador y Filtros -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+      <div class="grid sm:grid-cols-2 gap-3">
+        <input id="searchInput" type="text" oninput="render()" placeholder="🔍 Buscar negocio, teléfono o ciudad..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+        <select id="sectorFilter" onchange="render()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
+          <option value="all">Todas las búsquedas</option>
+        </select>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button onclick="setFiltro('pendientes', this)" class="f-btn bg-emerald-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl">Pendientes</button>
+        <button onclick="setFiltro('wa', this)" class="f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl">Solo WhatsApp</button>
+        <button onclick="setFiltro('fijo', this)" class="f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl">Solo Fijo</button>
+        <button onclick="setFiltro('contactados', this)" class="f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl">Contactados ✓</button>
+        <button onclick="setFiltro('todos', this)" class="f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl">Todos</button>
+      </div>
+    </div>
+
+    <div id="leadsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#04060D] border-t border-slate-900 pt-10 pb-56 sm:pb-16 px-4 sm:px-6 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display text-lg font-bold text-white">Samuel <span class="text-sky-400">(braruu)</span> • Web Design Studio</p>
+        <p class="mt-1">WhatsApp: <a href="https://wa.me/34640581290" target="_blank" class="text-[#25D366] font-bold">+34 640 581 290</a> • Email: <a href="mailto:bbraruu@gmail.com" class="text-sky-400 underline">bbraruu@gmail.com</a></p>
+      </div>
+      <p class="text-slate-500">© 2026 Samuel (braruu) • Fiverr: @braruu</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOT 3D GRANDE CON PANTALLA "Braruu" + TERMINAL DE INFO INTEGRADO      -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-3 right-3 sm:bottom-4 sm:right-5 z-50 flex flex-col items-end">
+
+    <!-- Robot 3D Grande Flotante (150px móvil / 184px PC) -->
+    <div onclick="spinStudioBot(); toggleTerminalBox(true);" class="group relative cursor-pointer flex flex-col items-center select-none -mb-2 z-10" title="Clic para girar o abrir consola de Braruu">
+      <div id="bot3dBox" class="w-[146px] h-[154px] sm:w-[184px] sm:h-[192px] relative flex items-center justify-center drop-shadow-[0_14px_26px_rgba(56,189,248,0.45)] hover:scale-105 active:scale-95 transition-transform duration-300"></div>
+    </div>
+
+    <!-- Apartado de Info Estilo Terminal Debajo del Bot (como en la captura) -->
+    <div id="botTerminalBox" class="animate-hub-open w-[275px] sm:w-[320px] bg-[#070D19]/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] border border-sky-400/40 overflow-hidden">
+      <!-- Barra superior de la consola -->
+      <div class="bg-[#0B1324] border-b border-slate-800 px-3.5 py-2 flex items-center justify-between">
+        <div>
+          <p class="font-mono-tech text-[11px] font-bold text-white leading-none">braruu@portafolio</p>
+          <p class="font-mono-tech text-[9px] text-emerald-400 mt-0.5">● online • web studio</p>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="spinStudioBot()" title="Girar 3D" class="text-slate-400 hover:text-sky-400 p-1 rounded transition text-xs">⚡</button>
+          <button onclick="cycleBotNeon()" title="Cambiar color neón" class="text-slate-400 hover:text-amber-400 p-1 rounded transition text-xs">🎨</button>
+          <button onclick="toggleTerminalBox(false)" title="Minimizar consola" class="text-slate-400 hover:text-white p-1 rounded transition">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Líneas estilo consola -->
+      <div class="p-3.5 font-mono-tech text-[11px] leading-relaxed space-y-1 bg-[#060913]/90">
+        <p class="text-slate-400">braruu@portafolio:~$ <span class="text-white font-bold">iniciar</span></p>
+        <p class="text-slate-400">cargando proyectos...</p>
+        <p class="text-slate-300">webs_demo: <span class="text-emerald-400 font-bold">3 activas</span></p>
+        <p class="text-slate-300">tarifas: <span class="text-sky-400 font-bold">30 € | 50 € | 75 €</span></p>
+        <p class="text-slate-300">whatsapp: <span class="text-[#25D366] font-bold">+34 640 581 290</span></p>
+        <p class="text-slate-300">sistemas: <span class="text-emerald-400 font-bold">listos</span></p>
+        <p class="text-slate-400 pt-0.5">braruu@portafolio:~$ <span class="inline-block w-2 h-3 bg-emerald-400 align-middle term-cursor"></span></p>
+        <p class="text-sky-400 text-[10px]">&gt; visitante detectado</p>
+      </div>
+
+      <!-- Botones rápidos integrados en la consola -->
+      <div class="p-2.5 bg-[#0B1324] border-t border-slate-800 grid grid-cols-3 gap-1.5 text-[10px] font-bold">
+        <a href="https://wa.me/34640581290?text=Hola%20Samuel%20(braruu)%2C%20vengo%20de%20tu%20portafolio%20y%20quiero%20info." target="_blank" class="bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold py-1.5 px-2 rounded-lg text-center transition">
+          WhatsApp
+        </a>
+        <a href="#demos" onclick="cambiarVista('portfolio')" class="bg-slate-800 hover:bg-slate-700 text-sky-300 py-1.5 px-2 rounded-lg text-center transition">
+          3 Webs
+        </a>
+        <a href="#cotizador" onclick="cambiarVista('portfolio')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 py-1.5 px-2 rounded-lg text-center transition">
+          30€-75€
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // =========================================================================
+    // DATOS DE SAMUEL (BRARUU)
+    // =========================================================================
+    const OWNER_EMAIL = 'bbraruu@gmail.com';
+    const MI_WHATSAPP = '34640581290';
+    const PIN_ACCESO = '1234';
+
+    // Scroll Progress + Reveal
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0) document.getElementById('scrollProgress').style.width = ((window.scrollY / h) * 100) + '%';
+    });
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Menú Móvil
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      const hidden = m.classList.toggle('hidden');
+      document.getElementById('mOpen').classList.toggle('hidden', !hidden);
+      document.getElementById('mClose').classList.toggle('hidden', hidden);
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('mOpen').classList.remove('hidden');
+      document.getElementById('mClose').classList.add('hidden');
+    }
+
+    function toggleTerminalBox(forceOpen) {
+      const box = document.getElementById('botTerminalBox');
+      if (typeof forceOpen === 'boolean') {
+        if (forceOpen) box.classList.remove('hidden');
+        else box.classList.add('hidden');
+      } else {
+        box.classList.toggle('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 1. BOT 3D GRANDE CON PANTALLA "Braruu" EN EL PECHO (THREE.JS)
+    // =========================================================================
+    let botBoost = 0;
+    let botColorIndex = 0;
+    let botDynamicRefs = null;
+
+    function spinStudioBot() {
+      botBoost = 1.0;
+    }
+
+    function crearTexturaPantallaBraruu(bordeHex = '#ec4899', textoHex = '#38bdf8') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 176;
+      const ctx = canvas.getContext('2d');
+
+      // Fondo oscuro pantalla
+      ctx.fillStyle = '#070b16';
+      ctx.fillRect(0, 0, 256, 176);
+
+      // Marco neón redondeado
+      ctx.strokeStyle = bordeHex;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(12, 12, 232, 152);
+
+      // Pequeño punto superior
+      ctx.fillStyle = bordeHex;
+      ctx.beginPath();
+      ctx.arc(128, 34, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Texto "Braruu" brillante
+      ctx.fillStyle = textoHex;
+      ctx.font = 'bold 52px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = textoHex;
+      ctx.shadowBlur = 14;
+      ctx.fillText('Braruu', 128, 98);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function cycleBotNeon() {
+      if (!botDynamicRefs) return;
+      const themes = [
+        { main: 0x38bdf8, accent: 0x25d366, screenBorder: '#ec4899', screenText: '#38bdf8' },
+        { main: 0x25d366, accent: 0x38bdf8, screenBorder: '#25d366', screenText: '#ffffff' },
+        { main: 0xa855f7, accent: 0x38bdf8, screenBorder: '#38bdf8', screenText: '#e879f9' },
+        { main: 0xf97316, accent: 0xfbbf24, screenBorder: '#f97316', screenText: '#fde047' }
+      ];
+      botColorIndex = (botColorIndex + 1) % themes.length;
+      const t = themes[botColorIndex];
+      botDynamicRefs.mainGlow.color.setHex(t.main);
+      botDynamicRefs.accentGlow.color.setHex(t.accent);
+      botDynamicRefs.pointA.color.setHex(t.main);
+      botDynamicRefs.pointB.color.setHex(t.accent);
+      botDynamicRefs.screenMat.map = crearTexturaPantallaBraruu(t.screenBorder, t.screenText);
+      botDynamicRefs.screenMat.needsUpdate = true;
+      spinStudioBot();
+    }
+
+    (function initStudio3DBot() {
+      const box = document.getElementById('bot3dBox');
+      if (typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0.08, 4.9);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+      box.appendChild(renderer.domElement);
+
+      function resize() {
+        const w = box.clientWidth || 160;
+        const h = box.clientHeight || 168;
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(4, 6, 5);
+      scene.add(key);
+
+      const pointA = new THREE.PointLight(0x38bdf8, 2.3, 12);
+      pointA.position.set(-3, 1, 3);
+      scene.add(pointA);
+
+      const pointB = new THREE.PointLight(0x25d366, 1.8, 10);
+      pointB.position.set(3, -2, 2);
+      scene.add(pointB);
+
+      const darkArmorMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.18, metalness: 0.72 });
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.65 });
+      const visorMat = new THREE.MeshStandardMaterial({ color: 0x020617, roughness: 0.05, metalness: 0.95 });
+      const mainGlow = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      const accentGlow = new THREE.MeshBasicMaterial({ color: 0x25d366 });
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // CABEZA + ANTENA + VISOR SONRIENTE
+      const head = new THREE.Group();
+      head.position.y = 0.56;
+      root.add(head);
+
+      const skull = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.92, 0.96), darkArmorMat);
+      head.add(skull);
+
+      // Borde neón frontal de la cabeza
+      const headFrame = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.96, 0.12), mainGlow);
+      headFrame.position.set(0, 0, 0.43);
+      head.add(headFrame);
+
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.78, 0.14), visorMat);
+      visor.position.set(0, 0, 0.45);
+      head.add(visor);
+
+      // Ojos luminosos + sonrisa
+      const eyeGeo = new THREE.SphereGeometry(0.105, 18, 18);
+      const lEye = new THREE.Mesh(eyeGeo, accentGlow);
+      lEye.scale.set(1.25, 0.75, 0.4);
+      lEye.position.set(-0.25, 0.08, 0.53);
+      head.add(lEye);
+
+      const rEye = new THREE.Mesh(eyeGeo, accentGlow);
+      rEye.scale.set(1.25, 0.75, 0.4);
+      rEye.position.set(0.25, 0.08, 0.53);
+      head.add(rEye);
+
+      const smile = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.028, 12, 24, Math.PI), accentGlow);
+      smile.rotation.z = Math.PI;
+      smile.position.set(0, -0.1, 0.53);
+      head.add(smile);
+
+      // Auriculares laterales
+      const earGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.14, 22);
+      const lEar = new THREE.Mesh(earGeo, silverMat);
+      lEar.rotation.z = Math.PI / 2;
+      lEar.position.set(-0.7, 0, 0);
+      head.add(lEar);
+
+      const rEar = new THREE.Mesh(earGeo, silverMat);
+      rEar.rotation.z = Math.PI / 2;
+      rEar.position.set(0.7, 0, 0);
+      head.add(rEar);
+
+      // Antena superior con esfera brillante
+      const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.34, 12), accentGlow);
+      ant.position.set(0, 0.62, 0);
+      head.add(ant);
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), accentGlow);
+      orb.position.set(0, 0.84, 0);
+      head.add(orb);
+
+      // TORSO CON PANTALLA "Braruu" + PATITAS FLOTANTES
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.y = -0.52;
+      root.add(torsoGroup);
+
+      const torsoBox = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.84, 0.76), darkArmorMat);
+      torsoGroup.add(torsoBox);
+
+      const screenMat = new THREE.MeshBasicMaterial({
+        map: crearTexturaPantallaBraruu('#ec4899', '#38bdf8')
+      });
+      const chestScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 0.68), screenMat);
+      chestScreen.position.set(0, 0, 0.39);
+      torsoGroup.add(chestScreen);
+
+      // Propulsores inferiores estilo patitas flotantes
+      const footGeo = new THREE.CylinderGeometry(0.13, 0.11, 0.22, 16);
+      const lFoot = new THREE.Mesh(footGeo, accentGlow);
+      lFoot.position.set(-0.26, -0.55, 0);
+      torsoGroup.add(lFoot);
+
+      const rFoot = new THREE.Mesh(footGeo, accentGlow);
+      rFoot.position.set(0.26, -0.55, 0);
+      torsoGroup.add(rFoot);
+
+      // Anillo Orbital
+      const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.025, 16, 64), mainGlow);
+      ringA.rotation.x = Math.PI / 2.35;
+      ringA.position.y = -0.15;
+      root.add(ringA);
+
+      botDynamicRefs = { mainGlow, accentGlow, pointA, pointB, screenMat };
+
+      let tx = 0, ty = 0, hasMouse = false;
+      window.addEventListener('mousemove', (e) => {
+        hasMouse = true;
+        tx = ((e.clientX / window.innerWidth) * 2 - 1) * 0.5;
+        ty = -((e.clientY / window.innerHeight) * 2 - 1) * 0.3;
+      });
+
+      let clk = 0, blink = 0;
+      function loop() {
+        requestAnimationFrame(loop);
+        clk += 0.03;
+        blink += 0.016;
+
+        root.position.y = Math.sin(clk * 1.5) * 0.12;
+        ringA.rotation.z = clk * 0.75;
+        orb.scale.setScalar(0.9 + Math.sin(clk * 5) * 0.16);
+
+        if (botBoost > 0.01) {
+          root.rotation.y += botBoost * 0.36;
+          botBoost *= 0.92;
+        } else {
+          const lx = hasMouse ? tx : Math.sin(clk * 0.55) * 0.32;
+          const ly = hasMouse ? ty : Math.cos(clk * 0.42) * 0.12;
+          head.rotation.y += (lx - head.rotation.y) * 0.08;
+          head.rotation.x += (-ly - head.rotation.x) * 0.08;
+          root.rotation.y += (head.rotation.y * 0.25 - root.rotation.y) * 0.08;
+        }
+
+        if (blink > 3.5) {
+          const p = (blink - 3.5) * 15;
+          const sy = p < Math.PI ? Math.max(0.1, Math.cos(p) * 0.75) : 0.75;
+          lEye.scale.y = sy;
+          rEye.scale.y = sy;
+          if (p >= Math.PI * 2) { lEye.scale.y = 0.75; rEye.scale.y = 0.75; blink = 0; }
+        }
+
+        renderer.render(scene, camera);
+      }
+      loop();
+    })();
+
+    // =========================================================================
+    // 2. COTIZADOR DE PRESUPUESTO WEB (30 €, 50 €, 75 €) + WHATSAPP
+    // =========================================================================
+    let webTier = { name: 'Starter Landing (1 Página)', base: 30 };
+
+    function setWebTier(name, base, btn) {
+      webTier = { name, base };
+      document.querySelectorAll('.tier-btn').forEach(b => {
+        b.className = 'tier-btn p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-950 text-left transition';
+      });
+      btn.className = 'tier-btn p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-left transition';
+      calcWebQuote();
+    }
+
+    function calcWebQuote() {
+      let total = webTier.base;
+      if (document.getElementById('extBot3d').checked) total += 10;
+      if (document.getElementById('extFast').checked) total += 10;
+      document.getElementById('qTierName').textContent = webTier.name;
+      document.getElementById('qTotalPrice').textContent = total + ' €';
+    }
+    calcWebQuote();
+
+    function enviarQuotePorWhatsApp() {
+      const price = document.getElementById('qTotalPrice').textContent;
+      const b3d = document.getElementById('extBot3d').checked ? 'Sí (+10 €)' : 'No';
+      const fast = document.getElementById('extFast').checked ? 'Entrega 48h (+10 €)' : 'Estándar';
+      const msg = `¡Hola Samuel (braruu)! 👋 He configurado este presupuesto en tu portafolio:\n\n• Pack: ${webTier.name}\n• Elemento 3D: ${b3d}\n• Plazo: ${fast}\n• Presupuesto Total: ${price}\n\n¿Hablamos para empezarlo?`;
+      window.open(`https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function pedirWebSimilar(modelo) {
+      const msg = `¡Hola Samuel (braruu)! 👋 Vi tu demo de "${modelo}" en tu portafolio y me gustaría una web parecida para mi negocio. ¿Me das más info?`;
+      window.open(`https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 3. ZONA WHATSAPP (+34 640 581 290) Y CONTACTO DIRECTO
+    // =========================================================================
+    let waTopicText = 'Quiero una página web moderna para mi negocio (desde 30 €)';
+
+    function setWaTopic(txt, btn) {
+      waTopicText = txt;
+      document.querySelectorAll('.wa-topic-btn').forEach(b => {
+        b.className = 'wa-topic-btn p-3 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 font-bold text-left';
+      });
+      btn.className = 'wa-topic-btn p-3 rounded-xl border border-[#25D366] bg-[#25D366]/15 text-white font-bold text-left';
+      refreshWaCard();
+    }
+
+    function refreshWaCard() {
+      const n = document.getElementById('waClientName').value.trim();
+      const saludo = n ? `¡Hola Samuel (braruu)! Soy ${n}.` : '¡Hola Samuel (braruu)!';
+      document.getElementById('waPreviewBox').textContent = `${saludo} ${waTopicText}. ¿Me cuentas cómo empezamos?`;
+    }
+    refreshWaCard();
+
+    function openMainWhatsApp() {
+      const txt = document.getElementById('waPreviewBox').textContent;
+      window.open(`https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function copiarMiCorreo() {
+      navigator.clipboard.writeText(OWNER_EMAIL);
+      const b = document.getElementById('btnCopyMail');
+      b.textContent = 'Copiado ✓';
+      setTimeout(() => b.textContent = 'Copiar', 2000);
+    }
+
+    document.getElementById('portfolioMailForm').addEventListener('submit', () => {
+      const st = document.getElementById('pMailStatus');
+      st.classList.remove('hidden');
+      st.textContent = `✓ Enviando a ${OWNER_EMAIL}... (Recuerda activar FormSubmit en el primer envío).`;
+    });
+
+    function abrirGmailPortfolio() {
+      const n = document.getElementById('pMailName').value || 'Cliente';
+      const em = document.getElementById('pMailFrom').value || '';
+      const msg = document.getElementById('pMailBody').value || 'Hola Samuel, me interesa una web.';
+      const body = `Nombre: ${n}\nEmail: ${em}\n\n${msg}`;
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${OWNER_EMAIL}&su=${encodeURIComponent('Proyecto Web - ' + n)}&body=${encodeURIComponent(body)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 4. PANEL PRIVADO DEL BOT (CSV -> TARJETAS -> 1-CLIC WHATSAPP)
+    // =========================================================================
+    const DEFAULT_PORT_URL = window.location.href.split('#')[0].split('?')[0];
+    const DEFAULT_BOT_MSG = 'Hola, buenas. Soy Samuel, vi la ficha de {negocio} en Google Maps y tenéis muy buenas reseñas, pero noté que aún no tenéis página web propia. Me dedico al diseño web para negocios locales y tengo ejemplos visuales de cómo quedaría vuestra web para captar más clientes: {link}';
+
+    let leads = [];
+    let filtro = 'pendientes';
+    let contactados = JSON.parse(localStorage.getItem('braruu_contactados') || '{}');
+
+    document.getElementById('demoLinkInput').value = localStorage.getItem('braruu_link') || DEFAULT_PORT_URL;
+    document.getElementById('plantillaMsg').value = localStorage.getItem('braruu_msg') || DEFAULT_BOT_MSG;
+
+    function guardarPlantilla() {
+      localStorage.setItem('braruu_link', document.getElementById('demoLinkInput').value.trim());
+      localStorage.setItem('braruu_msg', document.getElementById('plantillaMsg').value);
+      render();
+    }
+
+    function cambiarVista(vista) {
+      const esPort = vista === 'portfolio';
+      document.getElementById('vistaPortfolio').classList.toggle('hidden', !esPort);
+      document.getElementById('vistaBot').classList.toggle('hidden', esPort);
+      document.getElementById('desktopNavLinks').classList.toggle('lg:hidden', !esPort);
+
+      document.getElementById('tabPortfolio').className = esPort
+        ? 'px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 transition shadow'
+        : 'px-3 sm:px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 transition';
+
+      document.getElementById('tabBot').className = !esPort
+        ? 'px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 flex items-center gap-1.5 transition shadow'
+        : 'px-3 sm:px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirPanelBot() {
+      if (sessionStorage.getItem('braruu_auth') === '1') {
+        cambiarVista('bot');
+        if (!leads.length) cargarCSVAutomatico();
+        return;
+      }
+      const p = prompt('PIN del Panel Privado (por defecto 1234):');
+      if (p === PIN_ACCESO) {
+        sessionStorage.setItem('braruu_auth', '1');
+        cambiarVista('bot');
+        cargarCSVAutomatico();
+      } else if (p !== null) {
+        alert('PIN incorrecto.');
+      }
+    }
+
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, '').trim();
+      if (!clean) return [];
+      const lines = clean.split(/\r?\n/);
+      const delim = lines[0].includes(';') ? ';' : ',';
+
+      function splitLine(line) {
+        const res = [];
+        let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQ = !inQ;
+          } else if (ch === delim && !inQ) {
+            res.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        res.push(cur.trim());
+        return res;
+      }
+
+      const headers = splitLine(lines[0]);
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        const vals = splitLine(lines[i]);
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = vals[idx] || '');
+        if (obj.Negocio) rows.push(obj);
+      }
+      return rows;
+    }
+
+    async function cargarCSVAutomatico() {
+      const status = document.getElementById('statusMsg');
+      status.textContent = 'Buscando clientes_sin_web.csv...';
+      try {
+        const res = await fetch('clientes_sin_web.csv?t=' + Date.now());
+        if (!res.ok) throw new Error('No encontrado');
+        cargarDatos(parseCSV(await res.text()));
+      } catch {
+        status.innerHTML = '⚠️ En local pulsa <strong>"📂 Subir CSV"</strong> arriba. En GitHub Pages carga automáticamente.';
+      }
+    }
+
+    document.getElementById('csvManual').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => cargarDatos(parseCSV(ev.target.result));
+      reader.readAsText(file, 'utf-8');
+    });
+
+    function cargarDatos(rows) {
+      leads = rows;
+      const select = document.getElementById('sectorFilter');
+      const busquedas = [...new Set(leads.map(l => l.Busqueda).filter(Boolean))].sort();
+      select.innerHTML = '<option value="all">Todas las búsquedas (' + busquedas.length + ')</option>' +
+        busquedas.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+      document.getElementById('statusMsg').textContent = `✅ ${leads.length} negocios cargados y organizados.`;
+      render();
+    }
+
+    function setFiltro(f, btn) {
+      filtro = f;
+      document.querySelectorAll('.f-btn').forEach(b => b.className = 'f-btn bg-slate-800 text-slate-300 font-bold px-3.5 py-2 rounded-xl');
+      btn.className = 'f-btn bg-emerald-500 text-slate-950 font-extrabold px-3.5 py-2 rounded-xl';
+      render();
+    }
+
+    function toggleContactado(tel) {
+      if (contactados[tel]) delete contactados[tel];
+      else contactados[tel] = true;
+      localStorage.setItem('braruu_contactados', JSON.stringify(contactados));
+      render();
+    }
+
+    function enviarWhatsAppLead(idx) {
+      const l = window._filtrados[idx];
+      if (!l) return;
+      const link = document.getElementById('demoLinkInput').value.trim() || DEFAULT_PORT_URL;
+      const tpl = document.getElementById('plantillaMsg').value || DEFAULT_BOT_MSG;
+      const texto = tpl.replace(/\{negocio\}/g, l.Negocio).replace(/\{link\}/g, link);
+
+      contactados[l.Telefono] = true;
+      localStorage.setItem('braruu_contactados', JSON.stringify(contactados));
+      render();
+
+      window.open(`https://wa.me/${l.Telefono}?text=${encodeURIComponent(texto)}`, '_blank');
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function render() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const sec = document.getElementById('sectorFilter').value;
+
+      const total = leads.length;
+      const totalWa = leads.filter(l => (l.Tipo || '').toLowerCase().includes('whatsapp')).length;
+      const totalDone = leads.filter(l => contactados[l.Telefono]).length;
+      document.getElementById('cntTotal').textContent = total;
+      document.getElementById('cntWa').textContent = totalWa;
+      document.getElementById('cntDone').textContent = totalDone;
+      document.getElementById('cntPend').textContent = total - totalDone;
+
+      const filtrados = leads.filter(l => {
+        const esWa = (l.Tipo || '').toLowerCase().includes('whatsapp');
+        const hecho = !!contactados[l.Telefono];
+        if (filtro === 'pendientes' && hecho) return false;
+        if (filtro === 'contactados' && !hecho) return false;
+        if (filtro === 'wa' && !esWa) return false;
+        if (filtro === 'fijo' && esWa) return false;
+        if (sec !== 'all' && l.Busqueda !== sec) return false;
+        if (q && !(l.Negocio + ' ' + l.Busqueda + ' ' + l.Telefono).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      window._filtrados = filtrados;
+      const grid = document.getElementById('leadsGrid');
+      if (!filtrados.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-500 text-sm">No hay negocios en este filtro.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtrados.map((l, idx) => {
+        const esWa = (l.Tipo || '').toLowerCase().includes('whatsapp');
+        const hecho = !!contactados[l.Telefono];
+
+        return `
+          <div class="bg-slate-900 border ${hecho ? 'border-sky-500/40 opacity-75' : 'border-slate-800'} rounded-2xl p-4 flex flex-col justify-between gap-4 shadow-lg">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${esWa ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-300'}">
+                  ${esWa ? '💬 WhatsApp' : '📞 Fijo'}
+                </span>
+                ${l.Valoracion ? `<span class="text-xs font-bold text-amber-400">★ ${esc(l.Valoracion)}</span>` : ''}
+              </div>
+              <h3 class="font-bold text-base text-white leading-snug">${esc(l.Negocio)}</h3>
+              <p class="text-[11px] text-slate-400 mt-1">${esc(l.Busqueda)}</p>
+              <p class="font-mono-tech text-xs text-sky-400 mt-2">+${esc(l.Telefono)}</p>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-slate-800">
+              ${esWa
+                ? `<button onclick="enviarWhatsAppLead(${idx})" class="w-full bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-extrabold text-xs py-3 rounded-xl transition active:scale-95">
+                    💬 Enviar WhatsApp (1-Clic)
+                   </button>`
+                : `<a href="tel:+${esc(l.Telefono)}" onclick="toggleContactado('${esc(l.Telefono)}')" class="block text-center w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs py-3 rounded-xl transition">
+                    📞 Llamar Fijo
+                   </a>`
+              }
+              <div class="grid grid-cols-2 gap-2">
+                <a href="${esc(l.Maps_URL)}" target="_blank" class="text-center bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs py-2 rounded-xl transition">
+                  📍 Maps
+                </a>
+                <button onclick="toggleContactado('${esc(l.Telefono)}')" class="${hecho ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-slate-800 text-slate-300'} font-semibold text-xs py-2 rounded-xl transition">
+                  ${hecho ? '✓ Hecho' : 'Marcar hecho'}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

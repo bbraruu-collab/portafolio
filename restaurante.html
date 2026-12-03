@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <title>Ember & Oak • Wood-Fired Steakhouse London</title>
+  <!-- Custom Luxury Flame Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B0B0E' stroke='%23F59E0B' stroke-width='4'/%3E%3Cpath d='M33 12c2 9-7 13-7 22 0 5 3.5 9 8.5 9 5.5 0 9.5-4.5 9.5-10.5 0-6.5-4.5-12-11-20.5zm-1 26c-2.5 0-4.2-1.8-4.2-4.2 0-2.8 2.2-4.8 4.4-7.8 2 2.8 3.8 5 3.8 7.8 0 2.4-1.6 4.2-4 4.2z' fill='%23F59E0B'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-color: #09090B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* Hide scrollbar for smooth mobile horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes emberPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.06); }
+    }
+    @keyframes shimmerGold {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-ember { animation: emberPulse 6s ease-in-out infinite; }
+    .animate-chat-open { animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animate-menu-open { animation: slideDown 0.2s ease-out; }
+
+    .btn-ember {
+      background: linear-gradient(110deg, #D97706 35%, #FBBF24 50%, #D97706 65%);
+      background-size: 200% 100%;
+      animation: shimmerGold 4.5s infinite linear;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Touch-friendly Range Slider */
+    input[type="range"].ember-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #27272A;
+      height: 10px;
+      border-radius: 999px;
+      touch-action: pan-y;
+    }
+    input[type="range"].ember-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 3px solid #FEF3C7;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].ember-slider::-webkit-slider-thumb:active,
+    input[type="range"].ember-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="bg-[#09090B] text-stone-200 antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- Top Ember Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-amber-700 via-amber-400 to-orange-500 z-[60] w-0 transition-all duration-150"></div>
+
+  <!-- Top Announcement Banner -->
+  <div class="bg-[#141418] border-b border-white/10 text-stone-300 text-[11px] sm:text-xs py-2 px-3 text-center tracking-wide leading-snug">
+    <span class="text-amber-400 font-bold">MICHELIN GUIDE 2026:</span> 7-Course Wagyu Tasting Open <span class="hidden sm:inline">• Crafted by <strong class="text-white">Samuel (braruu)</strong></span>
+  </div>
+
+  <!-- Sticky Responsive Navbar -->
+  <header class="sticky top-0 w-full z-40 bg-[#09090B]/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-amber-500/15 border border-amber-500/50 flex items-center justify-center text-amber-400 group-hover:scale-110 transition">
+          <i data-lucide="flame" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-amber-400 block leading-none">EMBER & OAK</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-stone-400 font-semibold">Mayfair • Samuel (braruu)</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-widest font-semibold text-stone-300">
+        <a href="#menu" class="hover:text-amber-400 transition">Menu</a>
+        <a href="#sommelier" class="hover:text-amber-400 transition">Sommelier Quiz</a>
+        <a href="#calculator" class="hover:text-amber-400 transition flex items-center gap-1.5 text-amber-400">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> Dining Planner
+        </a>
+        <a href="#experiences" class="hover:text-amber-400 transition">Private Dining</a>
+        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+      </nav>
+
+      <!-- Right Actions + Mobile Hamburger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#contact" class="hidden md:flex items-center gap-1.5 text-xs font-semibold text-stone-300 hover:text-amber-400 px-2 py-2">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-amber-500"></i> bbraruu@gmail.com
+        </a>
+        <button onclick="openResModal()" class="btn-ember text-black font-extrabold text-[11px] sm:text-xs uppercase tracking-wider px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-sm transition shadow-lg shadow-amber-900/30 active:scale-95">
+          Reserve
+        </button>
+        <button onclick="toggleMobileNav()" id="mobileMenuBtn" aria-label="Open menu" class="lg:hidden p-2.5 rounded-lg bg-white/5 border border-white/10 text-stone-200 hover:text-amber-400 active:scale-95 transition">
+          <i data-lucide="menu" id="menuIconOpen" class="w-5 h-5"></i>
+          <i data-lucide="x" id="menuIconClose" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden animate-menu-open bg-[#0E0E12]/98 backdrop-blur-xl border-b border-amber-500/20 px-5 py-5 space-y-2 shadow-2xl">
+      <a href="#menu" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-stone-200 border-b border-white/5">
+        <span>Evening Hearth Menu</span> <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
+      </a>
+      <a href="#sommelier" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-stone-200 border-b border-white/5">
+        <span>Sommelier Pairing Quiz</span> <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
+      </a>
+      <a href="#calculator" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5 text-sm font-bold text-amber-400 border-b border-white/5">
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Dining Budget Planner</span> <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
+      </a>
+      <a href="#experiences" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-stone-200 border-b border-white/5">
+        <span>Private Oak Cellar & Spaces</span> <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
+      </a>
+      <a href="#contact" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/5 text-sm font-semibold text-stone-200">
+        <span>Contact Samuel (bbraruu@gmail.com)</span> <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- Dramatic Responsive Hero Section -->
+  <section class="relative min-h-[85vh] lg:min-h-[92vh] flex items-center px-4 sm:px-6 py-12 sm:py-20 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=85" alt="Wood fired dry aged steak" class="absolute inset-0 w-full h-full object-cover opacity-35 scale-105">
+    <div class="absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r from-[#09090B] via-[#09090B]/85 to-[#09090B]/50"></div>
+    <div class="animate-ember absolute -bottom-24 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-amber-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10 w-full">
+      <div class="lg:col-span-7 reveal active">
+        <div class="inline-flex items-center gap-2 bg-white/5 border border-amber-500/30 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-amber-300 mb-5 backdrop-blur-md">
+          <span>★★★★★</span>
+          <span class="text-stone-200">4.9/5 • 680+ London Diners</span>
+        </div>
+
+        <h1 class="text-[2.65rem] sm:text-6xl lg:text-7xl font-bold text-white leading-[1.03] mb-5">
+          Dry-aged cuts, kissed by <span class="italic font-medium text-amber-400">oak flame.</span>
+        </h1>
+        <p class="text-stone-300 text-base sm:text-lg mb-7 max-w-xl leading-relaxed font-light">
+          45-day Himalayan salt-aged British beef, hearth-roasted wild fish, and smoked vintage cocktails in an intimate candlelit Mayfair cellar.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-10">
+          <button onclick="openResModal()" class="btn-ember text-black font-extrabold px-7 py-4 text-xs uppercase tracking-widest rounded-sm transition shadow-xl flex items-center justify-center gap-2 active:scale-[0.98]">
+            Book Your Table <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <a href="#calculator" class="bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold px-7 py-4 text-xs uppercase tracking-widest rounded-sm transition flex items-center justify-center gap-2 backdrop-blur-sm">
+            <i data-lucide="calculator" class="w-4 h-4 text-amber-400"></i> Plan Tasting Budget
+          </a>
+        </div>
+
+        <!-- Animated Culinary Stats -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-5 border-t border-white/10 max-w-lg">
+          <div>
+            <p class="text-2xl sm:text-3xl font-serif font-bold text-amber-400"><span class="counter" data-target="45">0</span>d</p>
+            <p class="text-[11px] sm:text-xs text-stone-400 leading-tight">Salt-Aged Beef</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-serif font-bold text-white"><span class="counter" data-target="420">0</span>+</p>
+            <p class="text-[11px] sm:text-xs text-stone-400 leading-tight">Cellar Labels</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-serif font-bold text-amber-400"><span class="counter" data-target="100">0</span>%</p>
+            <p class="text-[11px] sm:text-xs text-stone-400 leading-tight">Oak Embers</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chef Feature Card (Now optimized & visible on Mobile + Desktop!) -->
+      <div class="lg:col-span-5 relative reveal active">
+        <div class="lg:animate-float bg-[#141418]/92 backdrop-blur-xl border border-amber-500/25 p-5 sm:p-7 rounded-2xl shadow-2xl">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3.5 mb-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-amber-400 font-bold">Tonight's Hearth Cut</p>
+              <h3 class="text-2xl font-bold text-white mt-0.5">Kagoshima A5 Wagyu</h3>
+            </div>
+            <span class="text-xl font-serif font-bold text-amber-400">£78</span>
+          </div>
+          <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=85" alt="Seared Wagyu Steak" class="w-full h-44 sm:h-52 object-cover rounded-xl mb-4 border border-white/10">
+          <p class="text-xs text-stone-300 leading-relaxed mb-4">Seared over white-hot English oak embers, finished with bone marrow jus, charred shallot & freshly shaved Périgord truffle.</p>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-emerald-400 font-semibold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 4 Cuts Remaining</span>
+            <button onclick="openResModal('Table + Kagoshima A5 Wagyu Pre-Order (£78)')" class="text-amber-400 hover:underline font-bold py-1">Reserve Cut →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Tabbed Menu + Dietary Filters (Mobile Scrollable Tabs) -->
+  <section id="menu" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#0E0E12] border-y border-white/5">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="text-center mb-8 sm:mb-12">
+        <p class="text-xs uppercase tracking-[0.25em] text-amber-400 font-bold mb-2">Culinary Craft</p>
+        <h2 class="text-3xl sm:text-5xl font-bold text-white mb-3">Evening Hearth Menu</h2>
+        <p class="text-xs sm:text-sm text-stone-400 max-w-xl mx-auto">Switch courses or filter by dietary preference to curate your evening.</p>
+      </div>
+
+      <!-- Swipeable Course Tabs on Mobile -->
+      <div class="flex sm:justify-center gap-2 sm:gap-4 mb-5 border-b border-white/10 pb-3 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+        <button onclick="showMenuTab('starters', this)" class="menu-tab-btn shrink-0 px-4 sm:px-5 py-2 text-xs uppercase tracking-widest font-bold text-amber-400 border-b-2 border-amber-500 transition">Starters</button>
+        <button onclick="showMenuTab('mains', this)" class="menu-tab-btn shrink-0 px-4 sm:px-5 py-2 text-xs uppercase tracking-widest font-bold text-stone-400 hover:text-white transition">Wood-Fired Mains</button>
+        <button onclick="showMenuTab('cocktails', this)" class="menu-tab-btn shrink-0 px-4 sm:px-5 py-2 text-xs uppercase tracking-widest font-bold text-stone-400 hover:text-white transition">Cocktails</button>
+        <button onclick="showMenuTab('desserts', this)" class="menu-tab-btn shrink-0 px-4 sm:px-5 py-2 text-xs uppercase tracking-widest font-bold text-stone-400 hover:text-white transition">Desserts</button>
+      </div>
+
+      <!-- Dietary Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10">
+        <button onclick="filterDiet('all', this)" class="diet-btn text-[11px] font-bold px-3.5 py-2 rounded-full bg-amber-500 text-black transition">All Dishes</button>
+        <button onclick="filterDiet('sig', this)" class="diet-btn text-[11px] font-bold px-3.5 py-2 rounded-full bg-white/5 text-stone-300 hover:bg-white/10 transition">★ Signature</button>
+        <button onclick="filterDiet('gf', this)" class="diet-btn text-[11px] font-bold px-3.5 py-2 rounded-full bg-white/5 text-stone-300 hover:bg-white/10 transition">GF • Gluten-Free</button>
+        <button onclick="filterDiet('v', this)" class="diet-btn text-[11px] font-bold px-3.5 py-2 rounded-full bg-white/5 text-stone-300 hover:bg-white/10 transition">V • Vegetarian</button>
+      </div>
+
+      <!-- Starters -->
+      <div id="starters" class="menu-pane grid md:grid-cols-2 gap-4 sm:gap-6">
+        <div data-tags="gf sig" class="dish-item bg-[#141418] border border-white/10 hover:border-amber-500/40 p-5 sm:p-6 rounded-2xl transition flex justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Charred Bone Marrow</h3>
+              <span class="text-[10px] font-bold bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded">GF</span>
+              <span class="text-[10px] font-bold bg-white/10 text-stone-200 px-1.5 py-0.5 rounded">★ SIG</span>
+            </div>
+            <p class="text-xs text-stone-400 leading-relaxed">Parsley shallot gremolata, toasted sourdough crumb, smoked Maldon sea salt.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£16</span>
+        </div>
+
+        <div data-tags="v gf" class="dish-item bg-[#141418] border border-white/10 hover:border-amber-500/40 p-5 sm:p-6 rounded-2xl transition flex justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Burrata & Ember Peach</h3>
+              <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">V</span>
+              <span class="text-[10px] font-bold bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded">GF</span>
+            </div>
+            <p class="text-xs text-stone-400 leading-relaxed">25-year aged Modena balsamic, roasted Sicilian pistachios, cold-pressed basil oil.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£15</span>
+        </div>
+
+        <div data-tags="gf" class="dish-item bg-[#141418] border border-white/10 hover:border-amber-500/40 p-5 sm:p-6 rounded-2xl transition flex justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Hand-Dived Orkney Scallops</h3>
+              <span class="text-[10px] font-bold bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded">GF</span>
+            </div>
+            <p class="text-xs text-stone-400 leading-relaxed">Wood-roasted in the shell with smoked nduja butter & crispy capers.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£21</span>
+        </div>
+
+        <div data-tags="v sig" class="dish-item bg-[#141418] border border-white/10 hover:border-amber-500/40 p-5 sm:p-6 rounded-2xl transition flex justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Black Truffle Arancini</h3>
+              <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">V</span>
+              <span class="text-[10px] font-bold bg-white/10 text-stone-200 px-1.5 py-0.5 rounded">★ SIG</span>
+            </div>
+            <p class="text-xs text-stone-400 leading-relaxed">36-month Parmigiano foam, freshly shaved Umbrian black truffle.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£17</span>
+        </div>
+      </div>
+
+      <!-- Mains -->
+      <div id="mains" class="menu-pane hidden grid md:grid-cols-2 gap-4 sm:gap-6">
+        <div data-tags="gf sig" class="dish-item bg-[#141418] border border-white/10 p-5 sm:p-6 rounded-2xl flex justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">45-Day Dry-Aged Ribeye</h3>
+              <span class="text-[10px] font-bold bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded">GF</span>
+              <span class="text-[10px] font-bold bg-white/10 text-stone-200 px-1.5 py-0.5 rounded">★ SIG</span>
+            </div>
+            <p class="text-xs text-stone-400 leading-relaxed">350g grass-fed Hereford beef, confit garlic bulb, Kampot peppercorn jus.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£46</span>
+        </div>
+
+        <div data-tags="gf sig" class="dish-item bg-[#141418] border border-white/10 p-5 sm:p-6 rounded-2xl flex justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Chateaubriand for Two</h3>
+              <span class="text-[10px] font-bold bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded">GF</span>
+            </div>
+            <p class="text-xs text-stone-400 leading-relaxed">650g carved tableside with smoked Béarnaise, beef-dripping fries & greens.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£96</span>
+        </div>
+
+        <div data-tags="gf" class="dish-item bg-[#141418] border border-white/10 p-5 sm:p-6 rounded-2xl flex justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Oak-Roasted Wild Sea Bass</h3>
+              <span class="text-[10px] font-bold bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded">GF</span>
+            </div>
+            <p class="text-xs text-stone-400 leading-relaxed">Fennel pollen crust, charred Amalfi lemon, Cornish saffron butter emulsion.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£36</span>
+        </div>
+
+        <div data-tags="v gf" class="dish-item bg-[#141418] border border-white/10 p-5 sm:p-6 rounded-2xl flex justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Coal-Baked Hispi Cabbage</h3>
+              <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">V</span>
+              <span class="text-[10px] font-bold bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded">GF</span>
+            </div>
+            <p class="text-xs text-stone-400 leading-relaxed">Smoked hazelnut miso glaze, pickled chanterelles, black garlic puree.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£26</span>
+        </div>
+      </div>
+
+      <!-- Cocktails -->
+      <div id="cocktails" class="menu-pane hidden grid md:grid-cols-2 gap-4 sm:gap-6">
+        <div data-tags="gf v sig" class="dish-item bg-[#141418] border border-white/10 p-5 sm:p-6 rounded-2xl flex justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">Smoked Oak Old Fashioned <span class="text-[10px] font-sans bg-white/10 text-amber-400 px-1.5 py-0.5 rounded ml-1">★ SIG</span></h3>
+            <p class="text-xs text-stone-400 mt-1">Woodford Reserve, maple bitters, smoked under glass with rosemary.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£17</span>
+        </div>
+        <div data-tags="gf v" class="dish-item bg-[#141418] border border-white/10 p-5 sm:p-6 rounded-2xl flex justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">Black Fig & Ember Negroni</h3>
+            <p class="text-xs text-stone-400 mt-1">London dry gin, fig-infused Campari, aged Carpano Antica.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£16</span>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div id="desserts" class="menu-pane hidden grid md:grid-cols-2 gap-4 sm:gap-6">
+        <div data-tags="v sig" class="dish-item bg-[#141418] border border-white/10 p-5 sm:p-6 rounded-2xl flex justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">Burnt Basque Cheesecake <span class="text-[10px] font-sans bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded ml-1">V</span></h3>
+            <p class="text-xs text-stone-400 mt-1">Caramelized crust, Pedro Ximénez sherry reduction, roasted figs.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£13</span>
+        </div>
+        <div data-tags="v gf" class="dish-item bg-[#141418] border border-white/10 p-5 sm:p-6 rounded-2xl flex justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">Valrhona 70% Fondant <span class="text-[10px] font-sans bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded ml-1">GF</span></h3>
+            <p class="text-xs text-stone-400 mt-1">Salted espresso caramel, Madagascar vanilla bean gelato.</p>
+          </div>
+          <span class="text-lg font-serif font-bold text-amber-400 shrink-0">£14</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Sommelier Palate Matcher Quiz -->
+  <section id="sommelier" class="py-14 sm:py-16 px-4 sm:px-6 bg-[#09090B]">
+    <div class="max-w-4xl mx-auto bg-gradient-to-br from-[#18181D] to-[#111115] border border-amber-500/25 rounded-3xl p-6 sm:p-10 reveal shadow-2xl">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Interactive Head Sommelier</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">Find your perfect cut & wine pairing</h2>
+        </div>
+        <span id="sommBadge" class="text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 px-3 py-1 rounded-full shrink-0">1-Click Pairing</span>
+      </div>
+
+      <div id="sommBody">
+        <p class="text-sm text-stone-300 mb-4">What flavor profile are you craving tonight?</p>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <button onclick="selectPalate('45-Day Ribeye + 2018 Barolo Reserve', '115')" class="p-4 rounded-2xl bg-white/5 hover:bg-amber-500 hover:text-black border border-white/10 text-left transition group active:scale-[0.98]">
+            <p class="font-bold text-sm mb-1">🔥 Rich & Smoky</p>
+            <p class="text-xs text-stone-400 group-hover:text-black/80">Deep marbling & full-bodied Italian red</p>
+          </button>
+          <button onclick="selectPalate('Kagoshima A5 Wagyu + Vintage Champagne', '165')" class="p-4 rounded-2xl bg-white/5 hover:bg-amber-500 hover:text-black border border-white/10 text-left transition group active:scale-[0.98]">
+            <p class="font-bold text-sm mb-1">✨ Ultra-Indulgent</p>
+            <p class="text-xs text-stone-400 group-hover:text-black/80">Melt-in-mouth Wagyu & crisp Brut</p>
+          </button>
+          <button onclick="selectPalate('Wild Sea Bass + Chablis Premier Cru', '85')" class="p-4 rounded-2xl bg-white/5 hover:bg-amber-500 hover:text-black border border-white/10 text-left transition group active:scale-[0.98]">
+            <p class="font-bold text-sm mb-1">🍋 Refined & Bright</p>
+            <p class="text-xs text-stone-400 group-hover:text-black/80">Oak-kissed seafood & mineral white</p>
+          </button>
+        </div>
+      </div>
+
+      <div id="sommResult" class="hidden bg-black/50 border border-amber-500/30 rounded-2xl p-5 sm:p-6 mt-2">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase text-amber-400">Sommelier Recommendation</span>
+            <h3 id="sommTitle" class="text-2xl font-bold text-white mt-1"></h3>
+            <p class="text-xs text-stone-400 mt-1">Complimentary welcome glass of Franciacorta included when booked online.</p>
+          </div>
+          <div class="flex w-full sm:w-auto gap-2">
+            <button onclick="applySommToPlanner()" class="flex-1 sm:flex-none btn-ember text-black text-xs font-extrabold px-5 py-3 rounded-lg transition">Calculate Evening →</button>
+            <button onclick="resetSomm()" class="text-xs font-semibold text-stone-400 hover:text-white px-3 py-3">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Tasting & Private Dining Budget Optimizer -->
+  <section id="calculator" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#0E0E12] border-y border-white/5">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Smart Dining & Event Optimizer
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold text-white mb-3">Plan your tasting or private dinner</h2>
+        <p class="text-stone-400 text-xs sm:text-sm">Customize your menu tier, guest count, and sommelier pairing for transparent pricing.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 bg-[#141418] p-5 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-white/10 shadow-2xl">
+        <!-- Controls -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">1. Dining Experience</label>
+            <select id="expTier" onchange="calcDining()" class="w-full bg-[#09090B] border border-white/15 rounded-xl px-4 py-3.5 text-base sm:text-sm font-semibold text-white focus:outline-none focus:border-amber-500">
+              <option value="85" data-name="3-Course Hearth À La Carte">3-Course Hearth À La Carte (£85 / guest)</option>
+              <option value="115" data-name="5-Course Chef's Tasting Menu" selected>5-Course Chef's Tasting Menu (£115 / guest)</option>
+              <option value="165" data-name="7-Course Wagyu & Truffle Experience">7-Course Wagyu & Truffle Experience (£165 / guest)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="text-xs font-bold uppercase tracking-wider text-stone-400">2. Party Size</label>
+              <span id="guestLabel" class="text-xs font-extrabold text-black bg-amber-400 px-3 py-1 rounded-full">4 Guests</span>
+            </div>
+            <input id="guestSlider" type="range" min="2" max="16" step="1" value="4" oninput="calcDining()" class="w-full ember-slider">
+            <div class="flex justify-between text-[10px] sm:text-[11px] font-semibold text-stone-500 mt-2">
+              <span>2 (Date)</span>
+              <span>6 (Group)</span>
+              <span>10+ (Cellar)</span>
+              <span>16 Max</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">3. Wine & Cocktail Pairing</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              <button type="button" onclick="setPairing(0, this)" class="pair-btn py-3 px-4 rounded-xl border border-white/15 bg-[#09090B] text-stone-300 text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center hover:border-amber-500/50 transition">
+                <span>No Pairing</span><span class="font-normal text-stone-500">Order at table</span>
+              </button>
+              <button type="button" onclick="setPairing(45, this)" class="pair-btn py-3 px-4 rounded-xl border border-amber-500 bg-amber-500/15 text-amber-300 text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center transition">
+                <span>Sommelier Flight</span><span class="font-normal text-amber-200">+£45 / guest</span>
+              </button>
+              <button type="button" onclick="setPairing(85, this)" class="pair-btn py-3 px-4 rounded-xl border border-white/15 bg-[#09090B] text-stone-300 text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center hover:border-amber-500/50 transition">
+                <span>Grand Cru Reserve</span><span class="font-normal text-amber-400">+£85 / guest</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 bg-[#09090B] p-4 rounded-xl border border-white/10">
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-white flex flex-wrap items-center gap-2">
+                Ember Cellar Member Perk <span class="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded-full font-extrabold">SAVE 15%</span>
+              </p>
+              <p class="text-[11px] sm:text-xs text-stone-400 mt-0.5">15% off tasting menus + welcome Champagne</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="cellarToggle" type="checkbox" onchange="calcDining()" class="sr-only peer" checked>
+              <div class="w-11 h-6 bg-stone-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Estimate Card -->
+        <div class="lg:col-span-5 bg-gradient-to-b from-[#1C1917] to-[#0B0B0D] border border-amber-500/30 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-amber-500/15 rounded-full blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="flex justify-between items-center gap-2 border-b border-white/10 pb-4 mb-5">
+              <span class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">Curated Estimate</span>
+              <span id="roomBadge" class="text-[10px] sm:text-[11px] bg-white/10 px-2.5 py-1 rounded-full font-semibold">Main Dining</span>
+            </div>
+
+            <div class="mb-5">
+              <p class="text-xs text-stone-400 mb-1">Estimated Per Guest</p>
+              <div class="flex items-baseline gap-1.5">
+                <span id="perGuestOut" class="text-5xl font-serif font-bold text-white">£136</span>
+                <span class="text-xs text-stone-400">/person</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-sm border-t border-white/10 pt-4">
+              <div class="flex justify-between text-stone-400">
+                <span>Standard Total</span>
+                <span id="rawTotalOut" class="line-through">£640</span>
+              </div>
+              <div class="flex justify-between text-emerald-400 font-semibold">
+                <span>Member / Group Savings</span>
+                <span id="diningSavingsOut">-£96</span>
+              </div>
+              <div class="flex justify-between text-white font-bold text-base pt-2 border-t border-white/10">
+                <span>Estimated Total</span>
+                <span id="finalDiningOut" class="text-amber-400">£544</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="lockDiningAndBook()" class="mt-7 w-full btn-ember text-black font-extrabold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 text-xs uppercase tracking-widest active:scale-[0.98]">
+            Lock Plan & Reserve <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Dining Spaces -->
+  <section id="experiences" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#09090B]">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Distinctive Spaces</p>
+        <h2 class="text-3xl sm:text-5xl font-bold text-white mb-2">Choose your atmosphere</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7 items-center">
+        <div class="bg-[#141418] rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-amber-500/40 transition">
+          <h3 class="text-2xl font-bold text-white">Candlelit Main Room</h3>
+          <p class="text-xs text-stone-400 mt-1 mb-5">Intimate velvet booths for 2–6 guests</p>
+          <p class="text-4xl font-serif font-bold text-amber-400 mb-6">£85 <span class="text-xs font-sans font-normal text-stone-400">avg/guest</span></p>
+          <ul class="space-y-3 text-xs text-stone-300 mb-7">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Full À La Carte & Steak Cuts</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Tableside Smoked Cocktail Trolley</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Live Acoustic Jazz (Thu–Sat)</li>
+          </ul>
+          <button onclick="openResModal('Candlelit Main Room')" class="w-full py-3.5 rounded-xl border border-white/20 hover:border-amber-400 text-white font-bold text-xs uppercase tracking-wider transition">Book Main Room</button>
+        </div>
+
+        <div class="mt-3 md:mt-0 bg-gradient-to-b from-[#231D15] to-[#141418] rounded-3xl p-6 sm:p-8 border-2 border-amber-500 shadow-2xl relative md:-translate-y-3">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-amber-500 text-black text-[10px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full">Chef's Theater • 8 Seats</span>
+          <h3 class="text-3xl font-bold text-white">The Fire Counter</h3>
+          <p class="text-xs text-stone-300 mt-1 mb-5">Front-row seats facing the oak hearth</p>
+          <p class="text-4xl font-serif font-bold text-amber-400 mb-6">£145 <span class="text-xs font-sans font-normal text-stone-300">/guest</span></p>
+          <ul class="space-y-3 text-xs text-stone-200 mb-7">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> 6-Course Bespoke Tasting Menu</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Direct Interaction with Head Chef</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Exclusive Off-Menu Wagyu Cuts</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Welcome Glass of Vintage Brut</li>
+          </ul>
+          <button onclick="openResModal('The Fire Counter (£145/guest)')" class="w-full py-3.5 rounded-xl btn-ember text-black font-extrabold text-xs uppercase tracking-wider transition shadow-lg">Reserve Fire Counter</button>
+        </div>
+
+        <div class="bg-[#141418] rounded-3xl p-6 sm:p-8 border border-white/10 hover:border-amber-500/40 transition">
+          <h3 class="text-2xl font-bold text-white">Private Oak Cellar</h3>
+          <p class="text-xs text-stone-400 mt-1 mb-5">Exclusive vault for 8–16 guests</p>
+          <p class="text-4xl font-serif font-bold text-amber-400 mb-6">£1,200 <span class="text-xs font-sans font-normal text-stone-400">min spend</span></p>
+          <ul class="space-y-3 text-xs text-stone-300 mb-7">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Dedicated Sommelier & Server</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Custom Printed Menus & Audio</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> Zero Room Hire Fee</li>
+          </ul>
+          <button onclick="openResModal('Private Oak Cellar (8-16 Guests)')" class="w-full py-3.5 rounded-xl border border-white/20 hover:border-amber-400 text-white font-bold text-xs uppercase tracking-wider transition">Inquire Private Vault</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atmosphere Gallery -->
+  <section class="py-10 sm:py-12 px-4 sm:px-6 bg-[#0E0E12]">
+    <div class="max-w-7xl mx-auto grid sm:grid-cols-3 gap-4 sm:gap-6 reveal">
+      <div class="relative group overflow-hidden rounded-2xl border border-white/10 h-56 sm:h-72">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80" alt="Candlelit dining room" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+          <p class="font-serif text-xl text-white">Mayfair Candlelit Lounge</p>
+        </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-2xl border border-white/10 h-56 sm:h-72">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80" alt="Open fire oak grill" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+          <p class="font-serif text-xl text-white">Live English Oak Hearth</p>
+        </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-2xl border border-white/10 h-56 sm:h-72">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80" alt="Smoked craft cocktail" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+          <p class="font-serif text-xl text-white">Smoked Apothecary Bar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Contact Section (Connected to bbraruu@gmail.com) -->
+  <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#09090B] border-t border-white/10">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-start bg-[#141418] border border-amber-500/20 rounded-3xl sm:rounded-[2.2rem] p-5 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Left Info -->
+        <div class="lg:col-span-5 space-y-5 relative z-10">
+          <span class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1.5 rounded-full text-[11px] font-bold text-amber-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Direct Concierge & Web Inquiries
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Connect with <span class="text-amber-400 italic">Samuel (braruu)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+            Inquiring about private cellar buyouts, dietary requests, or want a luxury interactive website like this built for your restaurant? Message my inbox directly.
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <div class="flex items-center justify-between gap-2 bg-[#09090B] border border-white/10 p-3.5 sm:p-4 rounded-2xl">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Direct Email</p>
+                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bbraruu@gmail.com" target="_blank" class="text-xs sm:text-sm font-bold text-white hover:text-amber-400 transition block truncate">bbraruu@gmail.com</a>
+                </div>
+              </div>
+              <button type="button" onclick="copyEmail()" id="copyEmailBtn" class="text-xs font-bold bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-lg transition shrink-0">Copy</button>
+            </div>
+
+            <div class="flex items-center gap-3 bg-[#09090B] border border-white/10 p-3.5 sm:p-4 rounded-2xl">
+              <div class="w-10 h-10 rounded-xl bg-white/5 text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Designer & Developer</p>
+                <p class="text-xs sm:text-sm font-bold text-white">Samuel • Fiverr: @braruu</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Contact Form (16px inputs on mobile prevent iOS auto-zoom) -->
+        <div class="lg:col-span-7 bg-[#0B0B0E] border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl relative z-10">
+          <h3 class="text-2xl sm:text-3xl font-bold text-white mb-1">Send a Direct Message</h3>
+          <p class="text-xs text-stone-400 mb-5">Delivered straight to <strong class="text-amber-400">bbraruu@gmail.com</strong>.</p>
+
+          <form id="directContactForm" action="https://formsubmit.co/bbraruu@gmail.com" method="POST" target="_blank" class="space-y-4">
+            <input type="hidden" name="_subject" value="New Message from Ember & Oak Website (braruu)">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-400 mb-1.5">Your Name</label>
+                <input type="text" id="contactName" name="Name" required placeholder="James Miller" class="w-full bg-[#141418] border border-white/15 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-400 mb-1.5">Your Email</label>
+                <input type="email" id="contactEmail" name="Email" required placeholder="james@example.com" class="w-full bg-[#141418] border border-white/15 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-500">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-400 mb-1.5">Inquiry Type</label>
+              <select id="contactTopic" name="Inquiry_Type" class="w-full bg-[#141418] border border-white/15 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-500">
+                <option value="Custom Restaurant Website Inquiry (braruu)">I want a luxury website like this (Fiverr / braruu)</option>
+                <option value="Private Oak Cellar Event Inquiry">Private Oak Cellar Event (8–16 Guests)</option>
+                <option value="Allergies & Special Tasting Request">Dietary / Tasting Menu Question</option>
+                <option value="General Inquiry">General Message</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-400 mb-1.5">Message</label>
+              <textarea id="contactMessage" name="Message" rows="4" required placeholder="Tell us about your evening or web project..." class="w-full bg-[#141418] border border-white/15 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <button type="submit" class="btn-ember text-black font-extrabold py-3.5 px-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 text-xs uppercase tracking-wider active:scale-[0.98]">
+                <i data-lucide="send" class="w-4 h-4"></i> Send Automatically
+              </button>
+              <button type="button" onclick="sendViaGmailDirect()" class="bg-white/10 hover:bg-white/15 text-white font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider active:scale-[0.98]">
+                <i data-lucide="mail-plus" class="w-4 h-4 text-amber-400"></i> Send via Gmail Web
+              </button>
+            </div>
+          </form>
+
+          <div id="contactStatus" class="hidden mt-4 p-4 rounded-2xl text-xs font-semibold"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Extra bottom padding on mobile so floating 3D bot never overlaps text) -->
+  <footer class="bg-[#060608] text-stone-400 pt-12 pb-32 sm:pb-14 px-4 sm:px-6 border-t border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-5 text-sm">
+      <div>
+        <p class="font-serif text-2xl font-bold text-amber-400 mb-1">EMBER & OAK</p>
+        <p class="text-xs">18 Mount Street, Mayfair, London W1K 2RN • Tue–Sun: 5:30 PM – 11:30 PM</p>
+      </div>
+      <div class="md:text-right">
+        <p class="text-white font-semibold text-xs">Designed & Developed by <span class="text-amber-400">Samuel (braruu)</span> • <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bbraruu@gmail.com" target="_blank" class="underline hover:text-amber-400">bbraruu@gmail.com</a></p>
+        <p class="text-[11px] text-stone-500 mt-1">© 2026 Ember & Oak London • Responsive Showcase</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile-Safe Scrollable Reservation Modal -->
+  <div id="resModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#141418] border border-amber-500/30 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative shadow-2xl text-white">
+      <button onclick="closeResModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+
+      <div id="resFormWrap">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Mayfair Reservations</span>
+        <h3 class="text-3xl font-bold text-white mb-1">Reserve Your Table</h3>
+        <p class="text-xs text-stone-400 mb-4">Instant confirmation with complimentary welcome aperitif.</p>
+
+        <div id="resPlanBanner" class="hidden mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200 font-semibold"></div>
+
+        <form id="resForm" action="https://formsubmit.co/bbraruu@gmail.com" method="POST" target="_blank" class="space-y-3.5">
+          <input type="hidden" name="_subject" value="New Table Reservation (Ember & Oak)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" id="resPlanInput" name="Selected_Experience" value="Main Dining">
+
+          <input type="text" id="resName" name="Guest_Name" required placeholder="Full Name" class="w-full bg-[#09090B] border border-white/15 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-500">
+          <input type="email" id="resEmail" name="Guest_Email" required placeholder="Email Address" class="w-full bg-[#09090B] border border-white/15 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-500">
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="resGuests" name="Party_Size" class="bg-[#09090B] border border-white/15 rounded-xl px-3 py-3 text-base sm:text-sm text-white">
+              <option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8+ Private Cellar</option>
+            </select>
+            <select id="resTime" name="Time_Slot" class="bg-[#09090B] border border-white/15 rounded-xl px-3 py-3 text-base sm:text-sm text-white">
+              <option>6:30 PM</option><option>7:30 PM</option><option>8:30 PM</option><option>9:30 PM</option>
+            </select>
+          </div>
+          <input type="date" id="resDate" name="Date" required class="w-full bg-[#09090B] border border-white/15 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-500">
+          <button type="submit" class="w-full btn-ember text-black font-extrabold py-3.5 rounded-xl text-xs uppercase tracking-widest transition">Confirm Reservation</button>
+        </form>
+      </div>
+
+      <div id="resSuccess" class="hidden text-center py-6">
+        <div class="w-14 h-14 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h4 class="text-2xl font-serif font-bold text-amber-400">Table Reserved</h4>
+        <p id="resConfirmDetails" class="text-sm text-stone-300 mt-1.5"></p>
+        <p class="text-xs text-stone-500 mt-3">Confirmation forwarded to bbraruu@gmail.com.</p>
+        <button onclick="closeResModal()" class="mt-5 px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE-RESPONSIVE FLOATING 3D MAÎTRE D' BOT + HYBRID AI CHAT -->
+  <div class="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50 flex flex-col items-end">
+
+    <!-- Responsive Luxury Chat Window -->
+    <div id="chatWindow" class="hidden animate-chat-open mb-2 w-[calc(100vw-1.5rem)] max-w-[385px] max-h-[78vh] bg-[#141418] rounded-3xl shadow-2xl border border-amber-500/30 overflow-hidden flex flex-col">
+      <!-- Chat Header -->
+      <div class="bg-[#0B0B0E] border-b border-white/10 text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/60 flex items-center justify-center text-amber-400 relative">
+            <i data-lucide="flame" class="w-4 h-4"></i>
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#0B0B0E]"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <p class="text-sm font-bold leading-none">Maître Ember 3D AI</p>
+              <span id="aiModeBadge" class="text-[9px] font-extrabold uppercase tracking-wider bg-amber-500 text-black px-1.5 py-0.5 rounded-full">Sommelier AI</span>
+            </div>
+            <p class="text-[11px] text-stone-400 mt-1">Menu, Wine & Bookings • EN / ES</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="toggleApiSettings()" title="Connect Live Gemini AI Key" class="text-stone-400 hover:text-amber-400 p-1.5 rounded-lg transition">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+          <button onclick="toggleChat()" class="text-stone-400 hover:text-white p-1.5 rounded-lg transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Live Gemini Key Panel -->
+      <div id="apiSettingsPanel" class="hidden bg-black text-white p-3.5 text-xs border-b border-white/10 shrink-0">
+        <p class="font-bold text-amber-400 mb-1">Connect Live Gemini AI (Optional)</p>
+        <p class="text-[11px] text-stone-400 mb-2">Paste a Google AI Studio key for unlimited live answers:</p>
+        <div class="flex gap-1.5">
+          <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." class="flex-1 bg-[#141418] border border-white/15 rounded-lg px-2.5 py-2 text-base sm:text-xs text-white focus:outline-none focus:border-amber-500">
+          <button onclick="saveGeminiKey()" class="bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg">Save</button>
+        </div>
+        <p id="apiKeyStatus" class="text-[10px] text-emerald-400 mt-1.5 hidden"></p>
+      </div>
+
+      <!-- Messages -->
+      <div id="chatMessages" class="p-3.5 sm:p-4 flex-1 min-h-[210px] max-h-[42vh] overflow-y-auto space-y-3 bg-[#0E0E12] text-sm">
+        <div class="flex gap-2">
+          <div class="bg-[#18181E] border border-white/10 text-stone-200 p-3 rounded-2xl rounded-tl-sm shadow-sm text-xs leading-relaxed">
+            Good evening! 🍷 I'm <strong>Maître Ember AI</strong>. Ask me anything in English or Spanish: Wagyu cuts, wine pairings, dress code, vegan/GF options, private cellar, or contacting <strong>Samuel (braruu)</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Reply Chips (Scrollable single row on mobile for compact UX) -->
+      <div class="px-3 py-2 bg-[#141418] border-t border-white/10 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button onclick="sendQuickReply('Best steak & wine pairing?')" class="shrink-0 text-[11px] font-semibold bg-white/5 hover:bg-amber-500 hover:text-black text-stone-200 px-2.5 py-1.5 rounded-full transition">🥩 Best Steak</button>
+        <button onclick="sendQuickReply('Gluten-free or vegetarian options?')" class="shrink-0 text-[11px] font-semibold bg-white/5 hover:bg-amber-500 hover:text-black text-stone-200 px-2.5 py-1.5 rounded-full transition">🥗 GF / Veg</button>
+        <button onclick="sendQuickReply('Dress code & hours')" class="shrink-0 text-[11px] font-semibold bg-white/5 hover:bg-amber-500 hover:text-black text-stone-200 px-2.5 py-1.5 rounded-full transition">🎩 Dress Code</button>
+        <button onclick="sendQuickReply('Contact Samuel (braruu)')" class="shrink-0 text-[11px] font-semibold bg-amber-500/20 hover:bg-amber-500 hover:text-black text-amber-300 px-2.5 py-1.5 rounded-full transition">💻 Samuel</button>
+      </div>
+
+      <!-- Chat Input (16px on mobile avoids iOS zoom) -->
+      <form id="chatForm" class="p-2.5 sm:p-3 bg-[#0B0B0E] border-t border-white/10 flex gap-2 shrink-0">
+        <input id="chatInput" type="text" placeholder="Ask Maître Ember (EN / ES)..." autocomplete="off" class="flex-1 bg-[#18181E] text-white rounded-xl px-3.5 py-2.5 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+        <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-black p-2.5 rounded-xl transition shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Responsive 3D Floating Maître D' Bot Trigger -->
+    <div onclick="toggleChat()" class="group relative cursor-pointer flex flex-col items-center select-none" title="Click to talk with Maître Ember 3D AI">
+      <div class="mb-0.5 sm:mb-1 bg-[#141418]/95 backdrop-blur-md text-amber-400 border border-amber-500/40 shadow-lg px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-extrabold flex items-center gap-1.5 group-hover:-translate-y-1 transition">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        <span>3D Sommelier AI</span>
+      </div>
+      <!-- Auto-resizes: 86px on mobile, 116px on desktop -->
+      <div id="bot3dContainer" class="w-[86px] h-[86px] sm:w-[116px] sm:h-[116px] relative flex items-center justify-center drop-shadow-[0_12px_18px_rgba(245,158,11,0.3)] hover:scale-105 active:scale-95 transition-transform duration-300"></div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    const OWNER_EMAIL = 'bbraruu@gmail.com';
+
+    // Mobile Navigation Drawer
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobileNav');
+      const isHidden = nav.classList.toggle('hidden');
+      document.getElementById('menuIconOpen').classList.toggle('hidden', !isHidden);
+      document.getElementById('menuIconClose').classList.toggle('hidden', isHidden);
+    }
+    function closeMobileNav() {
+      document.getElementById('mobileNav').classList.add('hidden');
+      document.getElementById('menuIconOpen').classList.remove('hidden');
+      document.getElementById('menuIconClose').classList.add('hidden');
+    }
+
+    // ====================================================
+    // 1. RESPONSIVE 3D MAÎTRE D' BOT (THREE.JS + TOUCH IDLE)
+    // ====================================================
+    (function init3DSommelierBot() {
+      const container = document.getElementById('bot3dContainer');
+      if (typeof THREE === 'undefined') {
+        container.innerHTML = `<div class="w-14 h-14 rounded-full bg-[#141418] border-2 border-amber-500 flex items-center justify-center text-amber-400 shadow-2xl"><i data-lucide="flame" class="w-7 h-7"></i></div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      camera.position.set(0, 0.12, 4.5);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      function resizeBotCanvas() {
+        const size = container.clientWidth || 96;
+        renderer.setSize(size, size);
+        camera.aspect = 1;
+        camera.updateProjectionMatrix();
+      }
+      resizeBotCanvas();
+      window.addEventListener('resize', resizeBotCanvas);
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const warmKey = new THREE.DirectionalLight(0xfffbeb, 1.3);
+      warmKey.position.set(3, 5, 4);
+      scene.add(warmKey);
+
+      const fireRim = new THREE.PointLight(0xf97316, 2.2, 10);
+      fireRim.position.set(-2.5, -1, 2.5);
+      scene.add(fireRim);
+
+      const goldTop = new THREE.PointLight(0xfbbf24, 1.6, 8);
+      goldTop.position.set(2, 3, 2);
+      scene.add(goldTop);
+
+      // Materials
+      const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.18, metalness: 0.65 });
+      const tuxedoMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.25, metalness: 0.5 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.2, metalness: 0.9 });
+      const emberEyeMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+
+      const botGroup = new THREE.Group();
+      scene.add(botGroup);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.y = 0.34;
+      botGroup.add(headGroup);
+
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.68, 32, 32), obsidianMat);
+      headMesh.scale.set(1.04, 0.92, 0.94);
+      headGroup.add(headMesh);
+
+      const visorBand = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.04, 16, 48), goldMat);
+      visorBand.scale.set(1.08, 0.68, 0.8);
+      visorBand.position.set(0, 0.02, 0.34);
+      headGroup.add(visorBand);
+
+      const eyeGeo = new THREE.SphereGeometry(0.105, 20, 20);
+      const leftEye = new THREE.Mesh(eyeGeo, emberEyeMat);
+      leftEye.scale.set(1.2, 0.82, 0.5);
+      leftEye.position.set(-0.22, 0.03, 0.65);
+      headGroup.add(leftEye);
+
+      const rightEye = new THREE.Mesh(eyeGeo, emberEyeMat);
+      rightEye.scale.set(1.2, 0.82, 0.5);
+      rightEye.position.set(0.22, 0.03, 0.65);
+      headGroup.add(rightEye);
+
+      const crownRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.038, 16, 36), goldMat);
+      crownRing.rotation.x = Math.PI / 2;
+      crownRing.position.set(0, 0.72, 0);
+      headGroup.add(crownRing);
+
+      const torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, 0.72, 32), tuxedoMat);
+      torsoMesh.position.set(0, -0.68, 0);
+      botGroup.add(torsoMesh);
+
+      const bowLeft = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.24, 4), goldMat);
+      bowLeft.rotation.z = -Math.PI / 2;
+      bowLeft.position.set(-0.13, -0.35, 0.38);
+      botGroup.add(bowLeft);
+
+      const bowRight = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.24, 4), goldMat);
+      bowRight.rotation.z = Math.PI / 2;
+      bowRight.position.set(0.13, -0.35, 0.38);
+      botGroup.add(bowRight);
+
+      const bowKnot = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 16), goldMat);
+      bowKnot.position.set(0, -0.35, 0.4);
+      botGroup.add(bowKnot);
+
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.025, 16, 64), goldMat);
+      ring1.rotation.x = Math.PI / 2.6;
+      ring1.position.y = -0.15;
+      botGroup.add(ring1);
+
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.018, 16, 64), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+      ring2.rotation.x = -Math.PI / 2.8;
+      ring2.rotation.y = 0.5;
+      ring2.position.y = -0.15;
+      botGroup.add(ring2);
+
+      let targetX = 0, targetY = 0;
+      let hasPointer = false;
+      window.addEventListener('mousemove', (e) => {
+        hasPointer = true;
+        targetX = ((e.clientX / window.innerWidth) * 2 - 1) * 0.55;
+        targetY = -((e.clientY / window.innerHeight) * 2 - 1) * 0.35;
+      });
+
+      let clock = 0, blinkTimer = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        clock += 0.028;
+        blinkTimer += 0.016;
+
+        botGroup.position.y = Math.sin(clock * 1.35) * 0.14;
+        ring1.rotation.z = clock * 0.65;
+        ring2.rotation.z = -clock * 0.85;
+        crownRing.position.y = 0.72 + Math.sin(clock * 2) * 0.04;
+
+        // Smooth ambient glance on mobile touchscreens when no mouse is present
+        const lookX = hasPointer ? targetX : Math.sin(clock * 0.55) * 0.35;
+        const lookY = hasPointer ? targetY : Math.cos(clock * 0.4) * 0.15;
+
+        headGroup.rotation.y += (lookX - headGroup.rotation.y) * 0.08;
+        headGroup.rotation.x += (-lookY - headGroup.rotation.x) * 0.08;
+        botGroup.rotation.y = headGroup.rotation.y * 0.3;
+
+        if (blinkTimer > 3.8) {
+          const p = (blinkTimer - 3.8) * 14;
+          const sy = p < Math.PI ? Math.max(0.08, Math.cos(p) * 0.82) : 0.82;
+          leftEye.scale.y = sy;
+          rightEye.scale.y = sy;
+          if (p >= Math.PI * 2) { leftEye.scale.y = 0.82; rightEye.scale.y = 0.82; blinkTimer = 0; }
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // ====================================================
+    // 2. SCROLL, COUNTERS, MENU TABS & DIETARY FILTER
+    // ====================================================
+    window.addEventListener('scroll', () => {
+      const top = window.scrollY;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0) document.getElementById('scrollProgress').style.width = ((top / h) * 100) + '%';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.counter').forEach(c => {
+      const target = +c.getAttribute('data-target');
+      let cur = 0;
+      const step = Math.ceil(target / 40);
+      const t = setInterval(() => {
+        cur += step;
+        if (cur >= target) { c.textContent = target; clearInterval(t); }
+        else c.textContent = cur;
+      }, 32);
+    });
+
+    let activeDiet = 'all';
+    function showMenuTab(id, btn) {
+      document.querySelectorAll('.menu-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('.menu-tab-btn').forEach(b => b.className = 'menu-tab-btn shrink-0 px-4 sm:px-5 py-2 text-xs uppercase tracking-widest font-bold text-stone-400 hover:text-white transition');
+      btn.className = 'menu-tab-btn shrink-0 px-4 sm:px-5 py-2 text-xs uppercase tracking-widest font-bold text-amber-400 border-b-2 border-amber-500 transition';
+      applyDietVisibility();
+    }
+    function filterDiet(tag, btn) {
+      activeDiet = tag;
+      document.querySelectorAll('.diet-btn').forEach(b => b.className = 'diet-btn text-[11px] font-bold px-3.5 py-2 rounded-full bg-white/5 text-stone-300 hover:bg-white/10 transition');
+      btn.className = 'diet-btn text-[11px] font-bold px-3.5 py-2 rounded-full bg-amber-500 text-black transition';
+      applyDietVisibility();
+    }
+    function applyDietVisibility() {
+      document.querySelectorAll('.dish-item').forEach(item => {
+        const tags = item.getAttribute('data-tags') || '';
+        item.classList.toggle('hidden', !(activeDiet === 'all' || tags.includes(activeDiet)));
+      });
+    }
+
+    // ====================================================
+    // 3. SOMMELIER QUIZ & DINING BUDGET OPTIMIZER
+    // ====================================================
+    let matchedTierVal = '115';
+    function selectPalate(title, tierVal) {
+      matchedTierVal = tierVal;
+      document.getElementById('sommBody').classList.add('hidden');
+      document.getElementById('sommResult').classList.remove('hidden');
+      document.getElementById('sommTitle').textContent = title;
+      document.getElementById('sommBadge').textContent = 'Pairing Matched ✓';
+    }
+    function resetSomm() {
+      document.getElementById('sommBody').classList.remove('hidden');
+      document.getElementById('sommResult').classList.add('hidden');
+      document.getElementById('sommBadge').textContent = '1-Click Pairing';
+    }
+    function applySommToPlanner() {
+      document.getElementById('expTier').value = matchedTierVal;
+      calcDining();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    let pairingFee = 45;
+    function setPairing(fee, btn) {
+      pairingFee = fee;
+      document.querySelectorAll('.pair-btn').forEach(b => b.className = 'pair-btn py-3 px-4 rounded-xl border border-white/15 bg-[#09090B] text-stone-300 text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center hover:border-amber-500/50 transition');
+      btn.className = 'pair-btn py-3 px-4 rounded-xl border border-amber-500 bg-amber-500/15 text-amber-300 text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center transition';
+      calcDining();
+    }
+    function calcDining() {
+      const basePerGuest = Number(document.getElementById('expTier').value);
+      const guests = Number(document.getElementById('guestSlider').value);
+      const cellarVip = document.getElementById('cellarToggle').checked;
+
+      const rawTotal = (basePerGuest + pairingFee) * guests;
+      const discountRate = (cellarVip ? 0.15 : 0) + (guests >= 10 ? 0.05 : 0);
+      const savings = Math.round(rawTotal * discountRate);
+      const finalTotal = rawTotal - savings;
+      const perGuest = Math.round(finalTotal / guests);
+
+      document.getElementById('guestLabel').textContent = `${guests} Guests`;
+      document.getElementById('roomBadge').textContent = guests >= 10 ? 'Private Cellar (-5%)' : 'Main Dining';
+      document.getElementById('perGuestOut').textContent = `£${perGuest}`;
+      document.getElementById('rawTotalOut').textContent = `£${rawTotal.toLocaleString()}`;
+      document.getElementById('diningSavingsOut').textContent = `-£${savings.toLocaleString()}`;
+      document.getElementById('finalDiningOut').textContent = `£${finalTotal.toLocaleString()}`;
+    }
+    calcDining();
+
+    // ====================================================
+    // 4. CONTACT FORM & RESERVATION MODAL (bbraruu@gmail.com)
+    // ====================================================
+    document.getElementById('directContactForm').addEventListener('submit', function() {
+      const status = document.getElementById('contactStatus');
+      status.classList.remove('hidden');
+      status.className = 'mt-4 p-4 rounded-2xl text-xs font-semibold bg-amber-500/15 text-amber-200 border border-amber-500/30';
+      if (window.location.protocol === 'file:') {
+        status.innerHTML = `⚠️ Opened locally (<code>file://</code>). Use <strong>VS Code Live Server</strong> for automatic delivery, or click <strong>"Send via Gmail Web"</strong>.`;
+      } else {
+        status.innerHTML = `✓ Sent to <strong>${OWNER_EMAIL}</strong>! (On your first test, activate the FormSubmit link in your Gmail inbox.)`;
+      }
+    });
+
+    function sendViaGmailDirect() {
+      const name = document.getElementById('contactName').value || 'Guest';
+      const email = document.getElementById('contactEmail').value || 'Not provided';
+      const topic = document.getElementById('contactTopic').value;
+      const msg = document.getElementById('contactMessage').value || 'Hi Samuel, I would love more info!';
+      const body = `Name: ${name}\nReply Email: ${email}\nInquiry: ${topic}\n\nMessage:\n${msg}`;
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${OWNER_EMAIL}&su=${encodeURIComponent('[Ember & Oak] ' + topic)}&body=${encodeURIComponent(body)}`, '_blank');
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText(OWNER_EMAIL);
+      const btn = document.getElementById('copyEmailBtn');
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    }
+
+    function openResModal(preset = '') {
+      closeMobileNav();
+      const m = document.getElementById('resModal');
+      document.getElementById('resFormWrap').classList.remove('hidden');
+      document.getElementById('resSuccess').classList.add('hidden');
+      document.getElementById('resPlanInput').value = preset || 'Main Dining Table';
+      const banner = document.getElementById('resPlanBanner');
+      if (preset) { banner.textContent = '✓ Selected: ' + preset; banner.classList.remove('hidden'); }
+      else banner.classList.add('hidden');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function lockDiningAndBook() {
+      const sel = document.getElementById('expTier');
+      const name = sel.options[sel.selectedIndex].getAttribute('data-name');
+      const guests = document.getElementById('guestLabel').textContent;
+      const total = document.getElementById('finalDiningOut').textContent;
+      openResModal(`${name} • ${guests} • Est. ${total}`);
+    }
+    function closeResModal() {
+      document.getElementById('resModal').classList.add('hidden');
+      document.getElementById('resModal').classList.remove('flex');
+    }
+    document.getElementById('resForm').addEventListener('submit', function() {
+      const name = document.getElementById('resName').value;
+      const guests = document.getElementById('resGuests').value;
+      const date = document.getElementById('resDate').value;
+      const time = document.getElementById('resTime').value;
+      setTimeout(() => {
+        document.getElementById('resFormWrap').classList.add('hidden');
+        document.getElementById('resConfirmDetails').textContent = `We look forward to welcoming you, ${name} (${guests} on ${date} at ${time}).`;
+        document.getElementById('resSuccess').classList.remove('hidden');
+      }, 250);
+    });
+
+    // ====================================================
+    // 5. HYBRID AI SOMMELIER (BUILT-IN EN/ES + LIVE GEMINI)
+    // ====================================================
+    let geminiApiKey = localStorage.getItem('ember_gemini_key') || '';
+    const chatHistory = [];
+
+    function updateAiBadge() {
+      if (geminiApiKey) {
+        const b = document.getElementById('aiModeBadge');
+        b.textContent = 'Live Gemini AI';
+        b.className = 'text-[9px] font-extrabold uppercase tracking-wider bg-emerald-400 text-black px-1.5 py-0.5 rounded-full';
+      }
+    }
+    updateAiBadge();
+
+    function toggleChat() { document.getElementById('chatWindow').classList.toggle('hidden'); }
+    function toggleApiSettings() {
+      document.getElementById('apiSettingsPanel').classList.toggle('hidden');
+      document.getElementById('geminiKeyInput').value = geminiApiKey;
+    }
+    function saveGeminiKey() {
+      geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+      localStorage.setItem('ember_gemini_key', geminiApiKey);
+      const s = document.getElementById('apiKeyStatus');
+      s.classList.remove('hidden');
+      s.textContent = geminiApiKey ? '✓ Live Gemini AI active!' : 'Key cleared — using Smart Sommelier AI.';
+      updateAiBadge();
+    }
+
+    function appendMessage(text, isUser = false, actionHtml = '') {
+      const box = document.getElementById('chatMessages');
+      const wrap = document.createElement('div');
+      wrap.className = isUser ? 'flex justify-end' : 'flex justify-start';
+      wrap.innerHTML = isUser
+        ? `<div class="bg-amber-500 text-black font-semibold px-3.5 py-2.5 rounded-2xl rounded-tr-sm text-xs max-w-[82%] shadow-sm">${text}</div>`
+        : `<div class="bg-[#18181E] border border-white/10 text-stone-200 px-3.5 py-2.5 rounded-2xl rounded-tl-sm text-xs max-w-[88%] shadow-sm leading-relaxed">${text}${actionHtml}</div>`;
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function callLiveGemini(userText) {
+      const sys = `You are Maître Ember AI, the refined head sommelier & concierge for Ember & Oak, a luxury wood-fired steakhouse in Mayfair, London (18 Mount Street, Tue-Sun 5:30 PM - 11:30 PM), designed by Samuel (Fiverr: @braruu, email: bbraruu@gmail.com). Reply warmly and concisely in the user's language (EN/ES). Highlights: 45-Day Ribeye (£46), Chateaubriand for Two (£96), Kagoshima A5 Wagyu (£78), Wild Sea Bass (£36), Coal-Baked Hispi Cabbage (£26, V/GF), 5-Course Tasting (£115), 7-Course Wagyu Tasting (£165), Private Oak Cellar (8-16 guests, £1,200 min spend), Smart Casual dress code.`;
+      chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents: chatHistory.slice(-8) })
+      });
+      if (!res.ok) throw new Error('API Error');
+      const data = await res.json();
+      const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || 'How may I assist with your evening?';
+      chatHistory.push({ role: 'model', parts: [{ text: txt }] });
+      return txt.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    }
+
+    function getSmartLocalAI(raw) {
+      const q = raw.toLowerCase();
+      const isEs = /[áéíóúñ¿¡]|hola|carne|vino|precio|reserva|mesa|gluten|vegano|vestir|horario|donde|contacto/.test(q);
+
+      if (q.includes('samuel') || q.includes('braruu') || q.includes('web') || q.includes('fiverr') || q.includes('hire') || q.includes('contacto')) {
+        return {
+          text: isEs
+            ? `Esta web fue diseñada por <strong>Samuel (braruu)</strong>. Escríbele directo a <strong>bbraruu@gmail.com</strong> o usa el formulario para encargar una web de este nivel.`
+            : `This website was designed & coded by <strong>Samuel (braruu)</strong>. Email him at <strong>bbraruu@gmail.com</strong> or jump to the contact form below!`,
+          action: `<div class="mt-2"><a href="#contact" onclick="toggleChat()" class="inline-block bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Ir a Contacto →' : 'Contact Samuel →'}</a></div>`
+        };
+      }
+      if (q.includes('steak') || q.includes('wagyu') || q.includes('ribeye') || q.includes('wine') || q.includes('carne') || q.includes('vino') || q.includes('best')) {
+        return {
+          text: isEs
+            ? `Nuestras joyas: <strong>Ribeye madurado 45 días (£46)</strong> con Barolo 2018, o nuestro <strong>Wagyu A5 Kagoshima (£78)</strong>. Para dos, el <strong>Chateaubriand (£96)</strong> trinchado en mesa es inolvidable.`
+            : `Our crown jewels are the <strong>45-Day Dry-Aged Ribeye (£46)</strong> paired with 2018 Barolo, or our limited <strong>Kagoshima A5 Wagyu (£78)</strong>. Sharing? Try the tableside <strong>Chateaubriand (£96)</strong>!`,
+          action: `<div class="mt-2"><a href="#menu" onclick="toggleChat()" class="inline-block bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Ver Carta →' : 'View Menu →'}</a></div>`
+        };
+      }
+      if (q.includes('gf') || q.includes('gluten') || q.includes('veg') || q.includes('allerg') || q.includes('celiac')) {
+        return {
+          text: isEs
+            ? `Casi toda nuestra parrilla es <strong>Sin Gluten (GF)</strong> y contamos con platos vegetarianos de autor como la <strong>Burrata al Carbón</strong> y <strong>Col Hispi a la Brasa (£26)</strong>. Usa los filtros en la carta.`
+            : `Nearly all hearth cuts are <strong>Gluten-Free (GF)</strong>, and we craft signature vegetarian dishes like <strong>Burrata & Ember Peach</strong> and <strong>Coal-Baked Hispi Cabbage (£26)</strong>. Use our live dietary filters in the menu!`,
+          action: ''
+        };
+      }
+      if (q.includes('dress') || q.includes('hour') || q.includes('open') || q.includes('where') || q.includes('vestir') || q.includes('horario')) {
+        return {
+          text: isEs
+            ? `<strong>Código de vestimenta:</strong> Smart Casual elegante. Estamos en <strong>18 Mount Street, Mayfair, Londres</strong>. Abierto Mar–Dom de 17:30 a 23:30.`
+            : `<strong>Dress Code:</strong> Smart Elegant (no sportswear). Located at <strong>18 Mount Street, Mayfair, London</strong>. Open Tue–Sun, 5:30 PM – 11:30 PM.`,
+          action: ''
+        };
+      }
+      if (q.includes('private') || q.includes('group') || q.includes('pric') || q.includes('cost') || q.includes('precio') || q.includes('evento')) {
+        return {
+          text: isEs
+            ? `Nuestra <strong>Bodega Privada de Roble</strong> acoge de 8 a 16 personas sin coste de alquiler (£1,200 consumo mínimo). Calcula tu cena en el Optimizador arriba.`
+            : `Our <strong>Private Oak Cellar</strong> hosts 8–16 guests with zero room hire fee (£1,200 min spend). Try our Dining Planner to estimate your exact evening!`,
+          action: `<div class="mt-2"><a href="#calculator" onclick="toggleChat()" class="inline-block bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg text-[11px]">Open Dining Planner →</a></div>`
+        };
+      }
+      if (q.includes('book') || q.includes('table') || q.includes('reserv') || q.includes('mesa')) {
+        return {
+          text: isEs
+            ? `¡Con mucho gusto! Reserva ahora tu mesa en el Salón Principal o en la Barra del Fuego con copa de bienvenida incluida.`
+            : `Delighted to help! Reserve your table in our Candlelit Room or 8-seat Fire Counter right now with a complimentary welcome aperitif.`,
+          action: `<div class="mt-2"><button onclick="toggleChat(); openResModal()" class="bg-amber-500 text-black font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Reservar Mesa →' : 'Reserve Table →'}</button></div>`
+        };
+      }
+      return {
+        text: isEs
+          ? `¡Excelente pregunta! Puedo recomendarte <strong>cortes, vinos, opciones GF/V, eventos privados</strong> o pasarte con <strong>Samuel (bbraruu@gmail.com)</strong>. (Pulsa ⚙️ arriba si quieres activar Gemini AI en vivo).`
+          : `Splendid question! Ask me about <strong>steaks, wine pairings, GF/vegetarian options, dress code, private dining</strong>, or reaching <strong>Samuel (bbraruu@gmail.com)</strong>. (Click ⚙️ above to plug in a live Gemini API key!).`,
+        action: `<div class="mt-2 flex gap-1.5"><button onclick="toggleChat(); openResModal()" class="bg-amber-500 text-black font-bold px-2.5 py-1 rounded-lg text-[11px]">Book Table</button><a href="#contact" onclick="toggleChat()" class="bg-white/10 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">Contact Samuel</a></div>`
+      };
+    }
+
+    async function handleUserChat(text) {
+      if (!text.trim()) return;
+      appendMessage(text, true);
+      const box = document.getElementById('chatMessages');
+      const typing = document.createElement('div');
+      typing.className = 'flex justify-start';
+      typing.innerHTML = `<div class="bg-[#18181E] border border-white/10 text-stone-400 px-3.5 py-2 rounded-2xl text-xs">Consulting cellar...</div>`;
+      box.appendChild(typing);
+      box.scrollTop = box.scrollHeight;
+
+      if (geminiApiKey) {
+        try {
+          const live = await callLiveGemini(text);
+          typing.remove();
+          appendMessage(live, false);
+          return;
+        } catch (err) {}
+      }
+      setTimeout(() => {
+        typing.remove();
+        const r = getSmartLocalAI(text);
+        appendMessage(r.text, false, r.action);
+      }, 420);
+    }
+
+    function sendQuickReply(t) { handleUserChat(t); }
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      handleUserChat(inp.value);
+      inp.value = '';
+    });
+  </script>
+</body>
+</html>

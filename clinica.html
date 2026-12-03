@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F4C5C" />
+  <title>Lumière Dental Studio • Austin</title>
+  <!-- Custom Luxury Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F4C5C' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M32 13l4.3 13.7L50 31l-13.7 4.3L32 49l-4.3-13.7L14 31l13.7-4.3z' fill='%23D4AF37'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+    .animate-float-delayed { animation: floatDelayed 6s ease-in-out 1.5s infinite; }
+    .animate-chat-open { animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animate-menu-open { animation: slideDown 0.2s ease-out; }
+
+    .btn-shimmer {
+      background: linear-gradient(110deg, #0F4C5C 40%, #196b80 50%, #0F4C5C 60%);
+      background-size: 200% 100%;
+      animation: shimmer 4s infinite linear;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Touch-friendly Range Slider */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      touch-action: pan-y;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #0F4C5C;
+      border: 3px solid #D4AF37;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 76, 92, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb:active,
+    input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-[#0F4C5C] selection:text-white">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-[#0F4C5C] via-[#D4AF37] to-[#0F4C5C] z-[60] w-0 transition-all duration-150"></div>
+
+  <!-- Top Announcement Banner -->
+  <div class="bg-[#0B3945] text-white text-[11px] sm:text-xs py-2 px-3 text-center tracking-wide leading-snug">
+    <span class="text-[#D4AF37] font-bold">NEW PATIENT SPECIAL:</span> Free 3D Smile Preview ($350 Value) + 0% APR <span class="hidden sm:inline">• By <strong class="text-white">Samuel (braruu)</strong></span>
+  </div>
+
+  <!-- Responsive Sticky Navbar -->
+  <header id="navbar" class="sticky top-0 w-full z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/70 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0F4C5C] flex items-center justify-center text-[#D4AF37] shadow-md group-hover:rotate-12 transition-transform duration-300">
+          <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </div>
+        <div>
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#0F4C5C] block leading-none">Lumière Dental</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold">Samuel • braruu</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#services" class="hover:text-[#0F4C5C] transition">Treatments</a>
+        <a href="#results" class="hover:text-[#0F4C5C] transition">Before & After</a>
+        <a href="#optimizer" class="hover:text-[#0F4C5C] transition flex items-center gap-1.5 text-[#0F4C5C]">
+          <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-ping"></span> Payment Optimizer
+        </a>
+        <a href="#plans" class="hover:text-[#0F4C5C] transition">Care Plans</a>
+        <a href="#contact" class="hover:text-[#0F4C5C] transition">Contact</a>
+      </nav>
+
+      <!-- Actions + Mobile Hamburger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#contact" class="hidden md:flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#0F4C5C] px-2 py-2">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-[#D4AF37]"></i> bbraruu@gmail.com
+        </a>
+        <button onclick="openBookingModal()" class="btn-shimmer text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full transition shadow-lg active:scale-95">
+          Book Visit
+        </button>
+        <button onclick="toggleMobileNav()" aria-label="Open menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-[#0F4C5C] active:scale-95 transition">
+          <i data-lucide="menu" id="menuIconOpen" class="w-5 h-5"></i>
+          <i data-lucide="x" id="menuIconClose" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden animate-menu-open bg-white/98 backdrop-blur-xl border-b border-slate-200 px-5 py-4 space-y-1 shadow-xl">
+      <a href="#services" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 border-b border-slate-100">
+        <span>Signature Treatments</span> <i data-lucide="chevron-right" class="w-4 h-4 text-[#0F4C5C]"></i>
+      </a>
+      <a href="#quiz" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 border-b border-slate-100">
+        <span>15-Second Smile Quiz</span> <i data-lucide="chevron-right" class="w-4 h-4 text-[#0F4C5C]"></i>
+      </a>
+      <a href="#results" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 border-b border-slate-100">
+        <span>Before & After Gallery</span> <i data-lucide="chevron-right" class="w-4 h-4 text-[#0F4C5C]"></i>
+      </a>
+      <a href="#optimizer" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-slate-50 text-sm font-bold text-[#0F4C5C] border-b border-slate-100">
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span> 0% APR Payment Optimizer</span> <i data-lucide="chevron-right" class="w-4 h-4 text-[#D4AF37]"></i>
+      </a>
+      <a href="#plans" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 border-b border-slate-100">
+        <span>VIP Care Plans</span> <i data-lucide="chevron-right" class="w-4 h-4 text-[#0F4C5C]"></i>
+      </a>
+      <a href="#contact" onclick="closeMobileNav()" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700">
+        <span>Contact Samuel (bbraruu@gmail.com)</span> <i data-lucide="mail" class="w-4 h-4 text-[#D4AF37]"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-28 px-4 sm:px-6 overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -left-24 w-64 sm:w-80 h-64 sm:h-80 bg-[#0F4C5C]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+      <div class="lg:col-span-6 reveal active">
+        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-slate-700 shadow-sm mb-5">
+          <span class="flex text-[#D4AF37] text-sm">★★★★★</span>
+          <span>4.9/5 Rating • 340+ Austin Patients</span>
+        </div>
+        <h1 class="text-[2.45rem] sm:text-5xl lg:text-6xl font-bold text-[#0F4C5C] leading-[1.08] mb-5">
+          Artistry meets <span class="italic font-medium text-[#D4AF37]">precision</span> dentistry.
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg mb-7 max-w-xl leading-relaxed">
+          Bespoke porcelain veneers, Invisalign®, and laser whitening in a calm, spa-inspired sanctuary. Transparent pricing with instant 0% APR monthly plans.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-9">
+          <button onclick="openBookingModal()" class="bg-[#0F4C5C] hover:bg-[#0b3a47] text-white font-semibold px-7 py-4 rounded-full transition shadow-xl flex items-center justify-center gap-2 active:scale-[0.98]">
+            Reserve 3D Smile Preview <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <a href="#optimizer" class="bg-white hover:bg-slate-50 text-[#0F4C5C] border border-slate-200 font-semibold px-7 py-4 rounded-full transition flex items-center justify-center gap-2 shadow-sm">
+            <i data-lucide="calculator" class="w-4 h-4 text-[#D4AF37]"></i> Calculate Monthly Plan
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-slate-200/80">
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#0F4C5C]"><span class="counter" data-target="340">0</span>+</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium leading-tight">5-Star Reviews</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#0F4C5C]"><span class="counter" data-target="99">0</span>%</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium leading-tight">Pain-Free Score</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#D4AF37]">0%</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium leading-tight">APR Financing</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual + Mobile-Safe Badges -->
+      <div class="lg:col-span-6 relative reveal active">
+        <div class="relative rounded-3xl sm:rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=85" alt="Confident radiant smile" class="object-cover h-[340px] sm:h-[480px] lg:h-[500px] w-full hover:scale-105 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F4C5C]/45 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="lg:animate-float mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center justify-between sm:justify-start gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-[#0F4C5C] flex items-center justify-center shrink-0">
+              <i data-lucide="scan-face" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-slate-900">iTero® 3D Digital Scan</p>
+              <p class="text-[11px] sm:text-xs text-slate-500">Preview your new smile in 60s</p>
+            </div>
+          </div>
+          <span class="sm:hidden text-xs font-extrabold text-[#0F4C5C] bg-[#D4AF37]/20 px-2.5 py-1 rounded-full shrink-0">From $89/mo</span>
+        </div>
+
+        <div class="animate-float-delayed absolute top-6 -right-3 bg-[#0F4C5C] text-white p-4 rounded-2xl shadow-xl border border-white/15 hidden sm:block">
+          <div class="flex items-center gap-2 text-[#D4AF37] text-xs font-bold uppercase tracking-wider mb-1">
+            <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i> Smart Financing
+          </div>
+          <p class="text-lg font-extrabold">From $89/mo</p>
+          <p class="text-[11px] text-slate-300">Instant soft-credit approval</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Treatments with Scrollable Mobile Category Filter -->
+  <section id="services" class="py-16 sm:py-20 bg-white px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-5 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-2">Signature Treatments</p>
+          <h2 class="text-3xl lg:text-4xl font-bold text-[#0F4C5C]">Tailored care for every smile</h2>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+          <button onclick="filterServices('all', this)" class="srv-filter shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#0F4C5C] text-white transition">All Treatments</button>
+          <button onclick="filterServices('cosmetic', this)" class="srv-filter shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Cosmetic</button>
+          <button onclick="filterServices('alignment', this)" class="srv-filter shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Alignment</button>
+          <button onclick="filterServices('restorative', this)" class="srv-filter shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Restorative</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div data-cat="cosmetic" class="srv-card reveal group p-6 sm:p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200/70 hover:bg-[#0F4C5C] hover:text-white hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/10 text-[#0F4C5C] group-hover:text-[#D4AF37] flex items-center justify-center mb-4 shadow-sm transition">
+            <i data-lucide="gem" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Most Requested</span>
+          <h3 class="text-xl font-bold mt-1 mb-2">Porcelain Veneers</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-200 leading-relaxed mb-4">Ultra-thin, hand-layered veneers crafted to match your natural facial harmony.</p>
+          <p class="text-xs font-bold text-[#0F4C5C] group-hover:text-[#D4AF37]">From $145/mo • 2 Visits</p>
+        </div>
+
+        <div data-cat="alignment" class="srv-card reveal group p-6 sm:p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200/70 hover:bg-[#0F4C5C] hover:text-white hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/10 text-[#0F4C5C] group-hover:text-[#D4AF37] flex items-center justify-center mb-4 shadow-sm transition">
+            <i data-lucide="smile" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#D4AF37]">Diamond Provider</span>
+          <h3 class="text-xl font-bold mt-1 mb-2">Invisalign® Clear</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-200 leading-relaxed mb-4">Virtually invisible clear aligners with AI remote progress tracking.</p>
+          <p class="text-xs font-bold text-[#0F4C5C] group-hover:text-[#D4AF37]">From $129/mo • 6–12 Mos</p>
+        </div>
+
+        <div data-cat="cosmetic" class="srv-card reveal group p-6 sm:p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200/70 hover:bg-[#0F4C5C] hover:text-white hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/10 text-[#0F4C5C] group-hover:text-[#D4AF37] flex items-center justify-center mb-4 shadow-sm transition">
+            <i data-lucide="sun" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#D4AF37]">Instant Glow</span>
+          <h3 class="text-xl font-bold mt-1 mb-2">Laser Whitening</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-200 leading-relaxed mb-4">Up to 8 shades brighter in a single 60-minute zero-sensitivity session.</p>
+          <p class="text-xs font-bold text-[#0F4C5C] group-hover:text-[#D4AF37]">$490 Flat • 1 Hour</p>
+        </div>
+
+        <div data-cat="restorative" class="srv-card reveal group p-6 sm:p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200/70 hover:bg-[#0F4C5C] hover:text-white hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/10 text-[#0F4C5C] group-hover:text-[#D4AF37] flex items-center justify-center mb-4 shadow-sm transition">
+            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#D4AF37]">Lifetime Warranty</span>
+          <h3 class="text-xl font-bold mt-1 mb-2">3D Dental Implants</h3>
+          <p class="text-sm text-slate-600 group-hover:text-slate-200 leading-relaxed mb-4">Computer-guided titanium implants that look, feel, and function like natural teeth.</p>
+          <p class="text-xs font-bold text-[#0F4C5C] group-hover:text-[#D4AF37]">From $115/mo • Guided</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Smile Matcher Quiz -->
+  <section id="quiz" class="py-14 sm:py-16 px-4 sm:px-6 bg-[#0F4C5C] text-white">
+    <div class="max-w-4xl mx-auto bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-10 reveal">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#D4AF37]">Interactive Assessment</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Find your ideal smile treatment in 15s</h2>
+        </div>
+        <span id="quizStepBadge" class="text-[11px] font-bold bg-white/15 px-3 py-1 rounded-full shrink-0">Step 1 of 2</span>
+      </div>
+
+      <div id="quizBody">
+        <p class="text-sm text-slate-200 mb-4 font-medium">What is your #1 smile goal right now?</p>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <button onclick="selectQuizGoal('Porcelain Veneers', 3600)" class="p-4 rounded-2xl bg-white/10 hover:bg-[#D4AF37] hover:text-slate-950 border border-white/15 text-left transition group active:scale-[0.98]">
+            <p class="font-bold text-sm mb-1">Complete Redesign</p>
+            <p class="text-xs text-slate-300 group-hover:text-slate-900">Fix chips, gaps & shade permanently</p>
+          </button>
+          <button onclick="selectQuizGoal('Invisalign® Clear Aligners', 4200)" class="p-4 rounded-2xl bg-white/10 hover:bg-[#D4AF37] hover:text-slate-950 border border-white/15 text-left transition group active:scale-[0.98]">
+            <p class="font-bold text-sm mb-1">Straighter Teeth</p>
+            <p class="text-xs text-slate-300 group-hover:text-slate-900">Discreet alignment without braces</p>
+          </button>
+          <button onclick="selectQuizGoal('In-Office Laser Whitening', 490)" class="p-4 rounded-2xl bg-white/10 hover:bg-[#D4AF37] hover:text-slate-950 border border-white/15 text-left transition group active:scale-[0.98]">
+            <p class="font-bold text-sm mb-1">Brighter & Fresh</p>
+            <p class="text-xs text-slate-300 group-hover:text-slate-900">Fast shade upgrade before an event</p>
+          </button>
+        </div>
+      </div>
+
+      <div id="quizResult" class="hidden bg-white text-slate-900 rounded-2xl p-5 sm:p-6 mt-2">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Recommended Match</span>
+            <h3 id="quizMatchTitle" class="text-2xl font-bold text-[#0F4C5C] mt-2">Porcelain Veneers</h3>
+            <p class="text-xs text-slate-500 mt-1">Includes complimentary 3D Digital Preview + $200 New Patient Credit unlocked.</p>
+          </div>
+          <div class="flex w-full sm:w-auto gap-2">
+            <button onclick="applyQuizToOptimizer()" class="flex-1 sm:flex-none bg-[#0F4C5C] hover:bg-[#0b3a47] text-white text-xs font-bold px-5 py-3 rounded-xl transition">
+              Optimize Plan →
+            </button>
+            <button onclick="resetQuiz()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-3 py-3">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Touch-Optimized Before/After Slider -->
+  <section id="results" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#F8FAFC]">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-2">Real Transformations</p>
+      <h2 class="text-3xl lg:text-4xl font-bold text-[#0F4C5C] mb-3">Slide to compare Before & After</h2>
+      <p class="text-slate-600 text-xs sm:text-sm mb-8 sm:mb-10">Upper 8 Minimal-Prep Porcelain Veneers — Completed in 2 visits with zero sensitivity.</p>
+
+      <div id="compareContainer" class="relative w-full h-[270px] sm:h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl select-none border-4 border-white touch-pan-y">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1100&q=85" alt="After smile makeover" class="absolute inset-0 w-full h-full object-cover">
+        <div id="beforeWrap" class="absolute inset-0 w-1/2 overflow-hidden">
+          <img id="beforeImg" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1100&q=85" alt="Before smile" class="h-full object-cover filter sepia-[.42] brightness-90 contrast-90 max-w-none">
+        </div>
+
+        <div id="sliderLine" class="absolute top-0 bottom-0 left-1/2 w-1 bg-white shadow-lg pointer-events-none z-10">
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#0F4C5C] border-2 border-[#D4AF37] text-white flex items-center justify-center shadow-xl">
+            <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <span class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-black/65 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full z-10">BEFORE</span>
+        <span class="absolute top-3 right-3 sm:top-4 sm:right-4 bg-[#0F4C5C]/90 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full z-10">AFTER (2 VISITS)</span>
+        <input id="compareSlider" type="range" min="5" max="95" value="50" aria-label="Compare before and after" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20">
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile-Friendly Financial & Payment Plan Optimizer -->
+  <section id="optimizer" class="py-16 sm:py-20 px-4 sm:px-6 bg-white border-y border-slate-200/70">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Smart Cost & Financing Optimizer
+        </span>
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#0F4C5C] mb-3">Customize your treatment budget</h2>
+        <p class="text-slate-600 text-xs sm:text-sm">Combine insurance benefits, VIP membership discounts, and 0% APR monthly plans instantly.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 bg-[#F8FAFC] p-5 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-slate-200 shadow-xl">
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Select Treatment</label>
+            <select id="optTreatment" onchange="calculateFinance()" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-base sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#0F4C5C]">
+              <option value="3600" data-name="Porcelain Veneers (4-Tooth Smile Refresh)">Porcelain Veneers — Smile Refresh ($3,600)</option>
+              <option value="4200" data-name="Invisalign® Complete Clear Aligners">Invisalign® Complete Package ($4,200)</option>
+              <option value="2800" data-name="Single 3D Guided Dental Implant">Single 3D Guided Dental Implant ($2,800)</option>
+              <option value="490" data-name="In-Office Laser Whitening">In-Office Laser Whitening ($490)</option>
+              <option value="6800" data-name="Full 8-Veneer Hollywood Makeover">Full 8-Veneer Smile Makeover ($6,800)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Dental Insurance Coverage</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              <button type="button" onclick="setInsurance(0, this)" class="ins-btn py-3 px-4 rounded-xl border-2 border-[#0F4C5C] bg-[#0F4C5C] text-white text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center transition">
+                <span>No Insurance</span><span class="font-normal opacity-80">Self-Pay</span>
+              </button>
+              <button type="button" onclick="setInsurance(0.25, this)" class="ins-btn py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center hover:border-slate-300 transition">
+                <span>Standard PPO</span><span class="font-normal text-emerald-600">-25% Est.</span>
+              </button>
+              <button type="button" onclick="setInsurance(0.40, this)" class="ins-btn py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center hover:border-slate-300 transition">
+                <span>Premier PPO</span><span class="font-normal text-emerald-600">-40% Est.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200">
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-slate-900 flex flex-wrap items-center gap-1.5">
+                Lumière VIP Club Discount <span class="text-[10px] bg-[#D4AF37]/20 text-[#9c7d1c] px-2 py-0.5 rounded-full font-extrabold">SAVE 15%</span>
+              </p>
+              <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Instant 15% savings + free whitening touch-ups</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="vipToggle" type="checkbox" onchange="calculateFinance()" class="sr-only peer" checked>
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0F4C5C]"></div>
+            </label>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center gap-2 mb-3">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Payment Term</label>
+              <span id="termLabel" class="text-[11px] sm:text-xs font-extrabold text-[#0F4C5C] bg-emerald-50 px-3 py-1 rounded-full text-right">12 Months (0% APR)</span>
+            </div>
+            <input id="termSlider" type="range" min="0" max="3" step="1" value="2" oninput="calculateFinance()" class="w-full gold-slider">
+            <div class="flex justify-between text-[10px] sm:text-[11px] font-semibold text-slate-400 mt-2">
+              <span>Full (-5%)</span>
+              <span>6m (0%)</span>
+              <span>12m (0%)</span>
+              <span>24m</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#0F4C5C] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-[#D4AF37]/15 rounded-full blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="flex justify-between items-center border-b border-white/15 pb-4 mb-5">
+              <span class="text-xs uppercase tracking-widest text-[#D4AF37] font-bold">Optimized Estimate</span>
+              <span id="aprBadge" class="text-[11px] bg-white/15 px-2.5 py-1 rounded-full font-semibold">0% APR</span>
+            </div>
+
+            <div class="mb-5">
+              <p class="text-xs text-slate-300 mb-1">Estimated Monthly Investment</p>
+              <div class="flex items-baseline gap-1">
+                <span id="monthlyOutput" class="text-5xl font-extrabold text-white tracking-tight">$255</span>
+                <span id="perMonthSuffix" class="text-sm text-slate-300">/month</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-sm border-t border-white/15 pt-4">
+              <div class="flex justify-between text-slate-300">
+                <span>Standard Fee</span>
+                <span id="basePriceOutput" class="line-through">$3,600</span>
+              </div>
+              <div class="flex justify-between text-emerald-300 font-semibold">
+                <span>Total Savings Applied</span>
+                <span id="savingsOutput">-$540</span>
+              </div>
+              <div class="flex justify-between text-white font-bold text-base pt-2 border-t border-white/15">
+                <span>Optimized Total</span>
+                <span id="finalTotalOutput">$3,060</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="lockQuoteAndBook()" class="mt-7 w-full bg-[#D4AF37] hover:bg-[#c59f2a] text-slate-950 font-extrabold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 text-sm active:scale-[0.98]">
+            Lock In This Plan & Book <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership & Care Plans -->
+  <section id="plans" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#F8FAFC]">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-2">Transparent Membership</p>
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#0F4C5C] mb-3">No insurance? Join Lumière Smile Club</h2>
+        <p class="text-slate-600 text-xs sm:text-sm">Preventive care included plus instant savings on cosmetic and restorative treatments.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7 items-center">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-xl transition">
+          <h3 class="text-xl font-bold text-slate-900">Essential Hygiene</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-5">Pay-as-you-go preventive visit</p>
+          <p class="text-4xl font-extrabold text-[#0F4C5C] mb-6">$189 <span class="text-xs font-normal text-slate-400">/visit</span></p>
+          <ul class="space-y-3 text-sm text-slate-600 mb-7">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Gentle Ultrasonic Cleaning</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Low-Dose Digital X-Rays</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Comprehensive Exam</li>
+          </ul>
+          <button onclick="openBookingModal('Essential Hygiene Visit ($189)')" class="w-full py-3.5 rounded-xl border border-slate-300 hover:border-[#0F4C5C] text-[#0F4C5C] font-bold text-sm transition">Schedule Visit</button>
+        </div>
+
+        <div class="mt-3 md:mt-0 bg-[#0F4C5C] text-white rounded-3xl p-6 sm:p-8 border-2 border-[#D4AF37] shadow-2xl relative md:-translate-y-3">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#D4AF37] text-slate-950 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full">Most Popular • Save $420/yr</span>
+          <h3 class="text-2xl font-bold">Lumière VIP Club</h3>
+          <p class="text-xs text-slate-300 mt-1 mb-5">Complete preventive + cosmetic perks</p>
+          <p class="text-4xl font-extrabold text-white mb-6">$39 <span class="text-xs font-normal text-slate-300">/month</span></p>
+          <ul class="space-y-3 text-sm text-slate-200 mb-7">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i> 2 Spa Cleanings & Exams per year</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i> 15% OFF Veneers, Invisalign & Implants</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i> Free Annual Whitening Touch-Up</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i> Priority Same-Day Emergency Care</li>
+          </ul>
+          <button onclick="openBookingModal('Lumière VIP Club ($39/mo)')" class="w-full py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#c59f2a] text-slate-950 font-extrabold text-sm transition shadow-lg">Join VIP Club</button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-xl transition">
+          <h3 class="text-xl font-bold text-slate-900">Smile Makeover Suite</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-5">All-inclusive aesthetic transformation</p>
+          <p class="text-4xl font-extrabold text-[#0F4C5C] mb-6">$145 <span class="text-xs font-normal text-slate-400">/mo</span></p>
+          <ul class="space-y-3 text-sm text-slate-600 mb-7">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> 3D Digital Smile Design Mockup</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Custom Porcelain Veneers or Aligners</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Custom Nightguard & 5-Yr Warranty</li>
+          </ul>
+          <button onclick="openBookingModal('Smile Makeover Suite ($145/mo)')" class="w-full py-3.5 rounded-xl border border-slate-300 hover:border-[#0F4C5C] text-[#0F4C5C] font-bold text-sm transition">Book Design Consult</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Contact Section (Connected to bbraruu@gmail.com) -->
+  <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-t border-slate-200/70">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-start bg-[#0F4C5C] text-white rounded-3xl sm:rounded-[2.2rem] p-5 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Left Info Column -->
+        <div class="lg:col-span-5 space-y-5 relative z-10">
+          <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-bold text-[#D4AF37]">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Direct Inbox • Fast Response
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight">
+            Get in touch with <span class="text-[#D4AF37] italic">Samuel (braruu)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Have a question about treatments, financing, or want a high-converting website like this built for your business? Send a message straight to my inbox.
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <div class="flex items-center justify-between gap-2 bg-white/10 border border-white/15 p-3.5 sm:p-4 rounded-2xl">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Direct Email</p>
+                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bbraruu@gmail.com" target="_blank" class="text-xs sm:text-sm font-bold text-white hover:text-[#D4AF37] transition block truncate">bbraruu@gmail.com</a>
+                </div>
+              </div>
+              <button type="button" onclick="copyEmail()" id="copyEmailBtn" class="text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-2 rounded-lg transition shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 bg-white/5 border border-white/10 p-3.5 sm:p-4 rounded-2xl">
+              <div class="w-10 h-10 rounded-xl bg-white/10 text-[#D4AF37] flex items-center justify-center shrink-0">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Web Designer & Owner</p>
+                <p class="text-xs sm:text-sm font-bold text-white">Samuel • Fiverr: @braruu</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Contact Form (16px inputs on mobile prevent iOS zoom) -->
+        <div class="lg:col-span-7 bg-white text-slate-900 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl relative z-10">
+          <h3 class="text-2xl font-bold text-[#0F4C5C] mb-1">Send a Direct Message</h3>
+          <p class="text-xs text-slate-500 mb-5">Delivered directly to <strong>bbraruu@gmail.com</strong>.</p>
+
+          <form id="directContactForm" action="https://formsubmit.co/bbraruu@gmail.com" method="POST" target="_blank" class="space-y-4">
+            <input type="hidden" name="_subject" value="New Message from Lumière Dental Website (braruu)">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">Your Name</label>
+                <input type="text" id="contactName" name="Name" required placeholder="John Smith" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">Your Email</label>
+                <input type="email" id="contactEmail" name="Email" required placeholder="john@example.com" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">Subject / Inquiry</label>
+              <select id="contactTopic" name="Inquiry_Type" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]">
+                <option value="Website Project Inquiry (via braruu Showcase)">I want a custom website like this (Fiverr / braruu)</option>
+                <option value="Dental Consultation & Financing Question">Dental Consultation & 0% APR Financing</option>
+                <option value="Porcelain Veneers / Invisalign Quote">Porcelain Veneers / Invisalign Quote</option>
+                <option value="General Message">General Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">Message</label>
+              <textarea id="contactMessage" name="Message" rows="4" required placeholder="Write your message here..." class="w-full border border-slate-200 rounded-xl px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]"></textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <button type="submit" class="bg-[#0F4C5C] hover:bg-[#0b3a47] text-white font-bold py-3.5 px-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 text-sm active:scale-[0.98]">
+                <i data-lucide="send" class="w-4 h-4 text-[#D4AF37]"></i> Send Automatically
+              </button>
+              <button type="button" onclick="sendViaGmailDirect()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2 text-sm active:scale-[0.98]">
+                <i data-lucide="mail-plus" class="w-4 h-4 text-[#0F4C5C]"></i> Send via Gmail Web
+              </button>
+            </div>
+          </form>
+
+          <div id="contactStatus" class="hidden mt-4 p-4 rounded-2xl text-xs font-semibold"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Extra bottom padding on mobile for 3D Bot clearance) -->
+  <footer class="bg-[#0B3945] text-white/80 pt-12 pb-32 sm:pb-14 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-5 text-sm">
+      <div>
+        <p class="font-serif text-2xl font-bold text-white mb-1">Lumière Dental Studio</p>
+        <p class="text-xs text-slate-300">402 Congress Ave, Suite 210, Austin, TX 78701 • <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bbraruu@gmail.com" target="_blank" class="text-[#D4AF37] underline">bbraruu@gmail.com</a></p>
+      </div>
+      <div class="md:text-right">
+        <p class="text-white font-semibold text-xs">Designed & Developed by <span class="text-[#D4AF37]">Samuel (braruu)</span></p>
+        <p class="text-[11px] text-slate-400 mt-1">© 2026 Lumière Dental Studio • Responsive Portfolio Showcase</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile-Safe Scrollable Booking Modal -->
+  <div id="bookingModal" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modalFormWrap">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Priority Concierge</span>
+        <h3 class="text-2xl font-bold text-[#0F4C5C] mb-1">Book Your Consultation</h3>
+        <p class="text-xs text-slate-500 mb-4">Includes complimentary 3D Digital Smile Preview.</p>
+
+        <div id="lockedPlanBanner" class="hidden mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold"></div>
+
+        <form id="bookingForm" action="https://formsubmit.co/bbraruu@gmail.com" method="POST" target="_blank" class="space-y-3.5">
+          <input type="hidden" name="_subject" value="New Dental Consultation Request (Lumière)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" id="modalPlanInput" name="Selected_Plan" value="Standard Consultation">
+
+          <input type="text" id="patientName" name="Patient_Name" required placeholder="Full Name" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]">
+          <input type="email" id="patientEmail" name="Patient_Email" required placeholder="Email Address" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]">
+          <select id="modalTreatmentSelect" name="Treatment" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]">
+            <option>Porcelain Veneers Consultation</option>
+            <option>Invisalign® 3D Assessment</option>
+            <option>Laser Teeth Whitening</option>
+            <option>3D Dental Implant Consult</option>
+            <option>Lumière VIP Club Enrollment</option>
+          </select>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input type="date" id="patientDate" name="Preferred_Date" required class="w-full border border-slate-200 rounded-xl px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]">
+            <select id="patientTime" name="Preferred_Time" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0F4C5C]">
+              <option>9:30 AM</option>
+              <option>11:30 AM</option>
+              <option>2:00 PM</option>
+              <option>4:15 PM</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-[#0F4C5C] hover:bg-[#0b3a47] text-white font-bold py-3.5 rounded-xl transition shadow-lg">Confirm Reservation</button>
+        </form>
+      </div>
+
+      <div id="bookingSuccess" class="hidden text-center py-6">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h4 class="text-xl font-bold text-slate-900">Request Sent!</h4>
+        <p id="confirmDetails" class="text-sm text-slate-600 mt-1.5"></p>
+        <p class="text-xs text-slate-400 mt-3">Sent directly to bbraruu@gmail.com.</p>
+        <button onclick="closeBookingModal()" class="mt-5 px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE-RESPONSIVE FLOATING 3D CLINIC ROBOT & AI CHAT -->
+  <div class="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50 flex flex-col items-end">
+
+    <!-- Responsive AI Chat Window -->
+    <div id="chatWindow" class="hidden animate-chat-open mb-2 w-[calc(100vw-1.5rem)] max-w-[385px] max-h-[78vh] bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <!-- Chat Header -->
+      <div class="bg-[#0F4C5C] text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white/15 border border-[#D4AF37]/70 flex items-center justify-center text-[#D4AF37] relative">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#0F4C5C]"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <p class="text-sm font-bold leading-none">Dr. Lumière 3D AI</p>
+              <span id="aiModeBadge" class="text-[9px] font-extrabold uppercase tracking-wider bg-[#D4AF37] text-slate-950 px-1.5 py-0.5 rounded-full">Smart AI</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">Clinic Assistant • EN / ES</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="toggleApiSettings()" title="Connect Live Gemini AI Key" class="text-white/75 hover:text-[#D4AF37] p-1.5 rounded-lg transition">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+          <button onclick="toggleChat()" class="text-white/75 hover:text-white p-1.5 rounded-lg transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Live Gemini API Key Panel -->
+      <div id="apiSettingsPanel" class="hidden bg-slate-900 text-white p-3.5 text-xs border-b border-slate-700 shrink-0">
+        <p class="font-bold text-[#D4AF37] mb-1">Connect Real Live Gemini AI (Optional)</p>
+        <p class="text-[11px] text-slate-300 mb-2">Paste your free Google AI Studio key for unlimited live answers:</p>
+        <div class="flex gap-1.5">
+          <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-base sm:text-xs text-white focus:outline-none focus:border-[#D4AF37]">
+          <button onclick="saveGeminiKey()" class="bg-[#D4AF37] text-slate-950 font-bold px-3 py-1.5 rounded-lg">Save</button>
+        </div>
+        <p id="apiKeyStatus" class="text-[10px] text-emerald-400 mt-1.5 hidden"></p>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chatMessages" class="p-3.5 sm:p-4 flex-1 min-h-[210px] max-h-[42vh] overflow-y-auto space-y-3 bg-[#F8FAFC] text-sm">
+        <div class="flex gap-2">
+          <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-sm shadow-sm text-xs leading-relaxed">
+            Hi! I'm <strong>Dr. Lumière AI</strong>, your 3D clinic assistant. Ask me <strong>anything</strong> in English or Spanish: veneers, Invisalign, pain-free sedation, 0% APR financing, emergencies, or contacting <strong>Samuel (braruu)</strong>!
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Single-Row Quick Reply Chips on Mobile -->
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button onclick="sendQuickReply('How much do veneers cost with 0% APR?')" class="shrink-0 text-[11px] font-semibold bg-slate-100 hover:bg-[#0F4C5C] hover:text-white text-slate-700 px-2.5 py-1.5 rounded-full transition">💰 Veneers & 0%</button>
+        <button onclick="sendQuickReply('Does it hurt? Do you offer sedation?')" class="shrink-0 text-[11px] font-semibold bg-slate-100 hover:bg-[#0F4C5C] hover:text-white text-slate-700 px-2.5 py-1.5 rounded-full transition">😌 Pain-Free</button>
+        <button onclick="sendQuickReply('Emergency dental care today')" class="shrink-0 text-[11px] font-semibold bg-slate-100 hover:bg-[#0F4C5C] hover:text-white text-slate-700 px-2.5 py-1.5 rounded-full transition">🚨 Emergency</button>
+        <button onclick="sendQuickReply('Contact Samuel (braruu)')" class="shrink-0 text-[11px] font-semibold bg-[#D4AF37]/20 hover:bg-[#D4AF37] text-slate-900 px-2.5 py-1.5 rounded-full transition">💻 Samuel</button>
+      </div>
+
+      <!-- Chat Input (16px on mobile prevents iOS zoom) -->
+      <form id="chatForm" class="p-2.5 sm:p-3 bg-white border-t border-slate-200 flex gap-2 shrink-0">
+        <input id="chatInput" type="text" placeholder="Ask anything (EN / ES)..." autocomplete="off" class="flex-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-[#0F4C5C]">
+        <button type="submit" class="bg-[#0F4C5C] hover:bg-[#0b3a47] text-white p-2.5 rounded-xl transition shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Responsive 3D Floating Clinic Robot Trigger -->
+    <div onclick="toggleChat()" class="group relative cursor-pointer flex flex-col items-center select-none" title="Click to talk with Dr. Lumière 3D AI">
+      <div class="mb-0.5 sm:mb-1 bg-white/95 backdrop-blur-md text-[#0F4C5C] border border-slate-200 shadow-lg px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-extrabold flex items-center gap-1.5 group-hover:-translate-y-1 transition">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        <span>3D Clinic AI</span>
+      </div>
+      <!-- Auto-resizes: 86px on mobile, 116px on desktop -->
+      <div id="bot3dContainer" class="w-[86px] h-[86px] sm:w-[116px] sm:h-[116px] relative flex items-center justify-center drop-shadow-[0_12px_18px_rgba(15,76,92,0.32)] hover:scale-105 active:scale-95 transition-transform duration-300"></div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    const OWNER_EMAIL = 'bbraruu@gmail.com';
+
+    // Mobile Navigation Drawer
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobileNav');
+      const isHidden = nav.classList.toggle('hidden');
+      document.getElementById('menuIconOpen').classList.toggle('hidden', !isHidden);
+      document.getElementById('menuIconClose').classList.toggle('hidden', isHidden);
+    }
+    function closeMobileNav() {
+      document.getElementById('mobileNav').classList.add('hidden');
+      document.getElementById('menuIconOpen').classList.remove('hidden');
+      document.getElementById('menuIconClose').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 1. RESPONSIVE 3D CLINIC ROBOT (THREE.JS)
+    // ==========================================
+    (function init3DClinicBot() {
+      const container = document.getElementById('bot3dContainer');
+      if (typeof THREE === 'undefined') {
+        container.innerHTML = `<div class="w-14 h-14 rounded-full bg-[#0F4C5C] border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] shadow-2xl"><i data-lucide="bot" class="w-7 h-7"></i></div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      camera.position.set(0, 0.15, 4.4);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      function resizeBotCanvas() {
+        const size = container.clientWidth || 96;
+        renderer.setSize(size, size);
+        camera.aspect = 1;
+        camera.updateProjectionMatrix();
+      }
+      resizeBotCanvas();
+      window.addEventListener('resize', resizeBotCanvas);
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+      keyLight.position.set(3, 5, 4);
+      scene.add(keyLight);
+
+      const tealRim = new THREE.PointLight(0x14b8a6, 1.4, 10);
+      tealRim.position.set(-3, 1, 2);
+      scene.add(tealRim);
+
+      const goldUnder = new THREE.PointLight(0xD4AF37, 1.2, 8);
+      goldUnder.position.set(2, -2.5, 2);
+      scene.add(goldUnder);
+
+      // Materials
+      const ceramicMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.15, metalness: 0.08 });
+      const tealMat = new THREE.MeshStandardMaterial({ color: 0x0F4C5C, roughness: 0.25, metalness: 0.35 });
+      const visorMat = new THREE.MeshStandardMaterial({ color: 0x07232b, roughness: 0.08, metalness: 0.7 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xD4AF37, roughness: 0.2, metalness: 0.85 });
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x5eead4 });
+
+      const robotGroup = new THREE.Group();
+      scene.add(robotGroup);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.y = 0.35;
+      robotGroup.add(headGroup);
+
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.72, 32, 32), ceramicMat);
+      headMesh.scale.set(1.06, 0.9, 0.94);
+      headGroup.add(headMesh);
+
+      const visorMesh = new THREE.Mesh(new THREE.SphereGeometry(0.63, 32, 32), visorMat);
+      visorMesh.scale.set(0.96, 0.56, 0.55);
+      visorMesh.position.set(0, 0.02, 0.36);
+      headGroup.add(visorMesh);
+
+      const eyeGeo = new THREE.SphereGeometry(0.11, 20, 20);
+      const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+      leftEye.scale.set(1.15, 0.9, 0.5);
+      leftEye.position.set(-0.23, 0.04, 0.69);
+      headGroup.add(leftEye);
+
+      const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+      rightEye.scale.set(1.15, 0.9, 0.5);
+      rightEye.position.set(0.23, 0.04, 0.69);
+      headGroup.add(rightEye);
+
+      const podGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.14, 24);
+      const leftPod = new THREE.Mesh(podGeo, tealMat);
+      leftPod.rotation.z = Math.PI / 2;
+      leftPod.position.set(-0.76, 0.02, 0);
+      headGroup.add(leftPod);
+
+      const rightPod = new THREE.Mesh(podGeo, tealMat);
+      rightPod.rotation.z = Math.PI / 2;
+      rightPod.position.set(0.76, 0.02, 0);
+      headGroup.add(rightPod);
+
+      const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.2, 0.05), goldMat);
+      crossV.position.set(0, 0.45, 0.55);
+      headGroup.add(crossV);
+      const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.05), goldMat);
+      crossH.position.set(0, 0.45, 0.55);
+      headGroup.add(crossH);
+
+      const bodyMesh = new THREE.Mesh(new THREE.SphereGeometry(0.46, 32, 32), ceramicMat);
+      bodyMesh.scale.set(1.0, 1.15, 0.85);
+      bodyMesh.position.set(0, -0.68, 0);
+      robotGroup.add(bodyMesh);
+
+      const collarMesh = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.06, 16, 32), tealMat);
+      collarMesh.rotation.x = Math.PI / 2;
+      collarMesh.position.set(0, -0.34, 0);
+      robotGroup.add(collarMesh);
+
+      const haloRing = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.032, 16, 64), goldMat);
+      haloRing.rotation.x = Math.PI / 2.4;
+      haloRing.position.y = -0.15;
+      robotGroup.add(haloRing);
+
+      let targetX = 0, targetY = 0;
+      let hasPointer = false;
+      window.addEventListener('mousemove', (e) => {
+        hasPointer = true;
+        targetX = ((e.clientX / window.innerWidth) * 2 - 1) * 0.55;
+        targetY = -((e.clientY / window.innerHeight) * 2 - 1) * 0.35;
+      });
+
+      let clock = 0, blinkTimer = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        clock += 0.03;
+        blinkTimer += 0.016;
+
+        robotGroup.position.y = Math.sin(clock * 1.4) * 0.14;
+        haloRing.rotation.z = clock * 0.7;
+        haloRing.rotation.y = Math.sin(clock * 0.6) * 0.25;
+
+        // Smooth ambient glance on mobile touchscreens
+        const lookX = hasPointer ? targetX : Math.sin(clock * 0.55) * 0.35;
+        const lookY = hasPointer ? targetY : Math.cos(clock * 0.4) * 0.15;
+
+        headGroup.rotation.y += (lookX - headGroup.rotation.y) * 0.08;
+        headGroup.rotation.x += (-lookY - headGroup.rotation.x) * 0.08;
+        robotGroup.rotation.y = headGroup.rotation.y * 0.35;
+
+        if (blinkTimer > 3.6) {
+          const blinkPhase = (blinkTimer - 3.6) * 14;
+          const eyeScaleY = blinkPhase < Math.PI ? Math.max(0.08, Math.cos(blinkPhase) * 0.9) : 0.9;
+          leftEye.scale.y = eyeScaleY;
+          rightEye.scale.y = eyeScaleY;
+          if (blinkPhase >= Math.PI * 2) {
+            leftEye.scale.y = 0.9;
+            rightEye.scale.y = 0.9;
+            blinkTimer = 0;
+          }
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // ==========================================
+    // 2. SCROLL, COUNTERS, FILTER, QUIZ, SLIDER
+    // ==========================================
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) document.getElementById('scrollProgress').style.width = ((scrollTop / docHeight) * 100) + '%';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.counter').forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      let current = 0;
+      const step = Math.ceil(target / 45);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { counter.textContent = target; clearInterval(timer); }
+        else { counter.textContent = current; }
+      }, 30);
+    });
+
+    function filterServices(cat, btn) {
+      document.querySelectorAll('.srv-filter').forEach(b => b.className = 'srv-filter shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition');
+      btn.className = 'srv-filter shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#0F4C5C] text-white transition';
+      document.querySelectorAll('.srv-card').forEach(card => card.classList.toggle('hidden', !(cat === 'all' || card.dataset.cat === cat)));
+    }
+
+    let matchedPrice = 3600;
+    function selectQuizGoal(title, price) {
+      matchedPrice = price;
+      document.getElementById('quizBody').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+      document.getElementById('quizMatchTitle').textContent = title;
+      document.getElementById('quizStepBadge').textContent = 'Match Found ✓';
+    }
+    function resetQuiz() {
+      document.getElementById('quizBody').classList.remove('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizStepBadge').textContent = 'Step 1 of 2';
+    }
+    function applyQuizToOptimizer() {
+      const select = document.getElementById('optTreatment');
+      for (let i = 0; i < select.options.length; i++) {
+        if (Number(select.options[i].value) === matchedPrice) { select.selectedIndex = i; break; }
+      }
+      calculateFinance();
+      document.getElementById('optimizer').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const slider = document.getElementById('compareSlider');
+    const beforeWrap = document.getElementById('beforeWrap');
+    const sliderLine = document.getElementById('sliderLine');
+    const beforeImg = document.getElementById('beforeImg');
+    const compareContainer = document.getElementById('compareContainer');
+    function syncBeforeWidth() {
+      beforeImg.style.width = compareContainer.offsetWidth + 'px';
+    }
+    window.addEventListener('resize', syncBeforeWidth);
+    window.addEventListener('orientationchange', () => setTimeout(syncBeforeWidth, 150));
+    syncBeforeWidth();
+    slider.addEventListener('input', (e) => {
+      const val = e.target.value + '%';
+      beforeWrap.style.width = val;
+      sliderLine.style.left = val;
+    });
+
+    // ==========================================
+    // 3. PAYMENT OPTIMIZER
+    // ==========================================
+    let insuranceRate = 0;
+    const terms = [
+      { months: 1, label: 'Pay in Full (5% OFF)', apr: '5% OFF', extraDiscount: 0.05, aprRate: 0 },
+      { months: 6, label: '6 Months (0% APR)', apr: '0% APR', extraDiscount: 0, aprRate: 0 },
+      { months: 12, label: '12 Months (0% APR)', apr: '0% APR', extraDiscount: 0, aprRate: 0 },
+      { months: 24, label: '24 Months (4.9% APR)', apr: '4.9% APR', extraDiscount: 0, aprRate: 0.049 }
+    ];
+    function setInsurance(rate, btn) {
+      insuranceRate = rate;
+      document.querySelectorAll('.ins-btn').forEach(b => b.className = 'ins-btn py-3 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center hover:border-slate-300 transition');
+      btn.className = 'ins-btn py-3 px-4 rounded-xl border-2 border-[#0F4C5C] bg-[#0F4C5C] text-white text-xs font-bold flex sm:flex-col justify-between sm:justify-center items-center transition';
+      calculateFinance();
+    }
+    function calculateFinance() {
+      const basePrice = Number(document.getElementById('optTreatment').value);
+      const vipActive = document.getElementById('vipToggle').checked;
+      const term = terms[Number(document.getElementById('termSlider').value)];
+      let discounted = basePrice * (1 - insuranceRate);
+      if (vipActive) discounted *= 0.85;
+      if (term.extraDiscount > 0) discounted *= (1 - term.extraDiscount);
+      const finalTotal = Math.round(discounted * (1 + term.aprRate));
+      const savings = Math.max(0, basePrice - finalTotal);
+      const monthly = Math.round(finalTotal / term.months);
+      document.getElementById('termLabel').textContent = term.label;
+      document.getElementById('aprBadge').textContent = term.apr;
+      document.getElementById('basePriceOutput').textContent = '$' + basePrice.toLocaleString();
+      document.getElementById('savingsOutput').textContent = '-$' + savings.toLocaleString();
+      document.getElementById('finalTotalOutput').textContent = '$' + finalTotal.toLocaleString();
+      document.getElementById('monthlyOutput').textContent = '$' + monthly.toLocaleString();
+      document.getElementById('perMonthSuffix').textContent = term.months === 1 ? 'one-time' : '/month';
+    }
+    calculateFinance();
+
+    // ==========================================
+    // 4. CONTACT FORM & BOOKING HANDLERS
+    // ==========================================
+    document.getElementById('directContactForm').addEventListener('submit', function() {
+      const status = document.getElementById('contactStatus');
+      status.classList.remove('hidden');
+      status.className = 'mt-4 p-4 rounded-2xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+      if (window.location.protocol === 'file:') {
+        status.innerHTML = `⚠️ Opened locally (<code>file://</code>). Use <strong>VS Code Live Server</strong> for automatic delivery, or click <strong>"Send via Gmail Web"</strong>.`;
+      } else {
+        status.innerHTML = `✓ Sending to <strong>${OWNER_EMAIL}</strong>! (On your very first test, confirm the activation link FormSubmit sends to your inbox.)`;
+      }
+    });
+
+    function sendViaGmailDirect() {
+      const name = document.getElementById('contactName').value || 'Website Visitor';
+      const email = document.getElementById('contactEmail').value || 'Not provided';
+      const topic = document.getElementById('contactTopic').value;
+      const msg = document.getElementById('contactMessage').value || 'Hi Samuel, I would like more info!';
+      const body = `Name: ${name}\nReply Email: ${email}\nInquiry: ${topic}\n\nMessage:\n${msg}`;
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${OWNER_EMAIL}&su=${encodeURIComponent('[Lumière Web] ' + topic)}&body=${encodeURIComponent(body)}`, '_blank');
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText(OWNER_EMAIL);
+      const btn = document.getElementById('copyEmailBtn');
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    }
+
+    function openBookingModal(presetText = '') {
+      closeMobileNav();
+      const modal = document.getElementById('bookingModal');
+      document.getElementById('modalFormWrap').classList.remove('hidden');
+      document.getElementById('bookingSuccess').classList.add('hidden');
+      const banner = document.getElementById('lockedPlanBanner');
+      document.getElementById('modalPlanInput').value = presetText || 'Standard Consultation';
+      if (presetText) {
+        banner.textContent = '✓ Selected Plan: ' + presetText;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function lockQuoteAndBook() {
+      const select = document.getElementById('optTreatment');
+      const name = select.options[select.selectedIndex].getAttribute('data-name');
+      const monthly = document.getElementById('monthlyOutput').textContent;
+      const suffix = document.getElementById('perMonthSuffix').textContent;
+      openBookingModal(`${name} — Est. ${monthly} ${suffix}`);
+    }
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+      document.getElementById('bookingModal').classList.remove('flex');
+    }
+    document.getElementById('bookingForm').addEventListener('submit', function() {
+      const name = document.getElementById('patientName').value;
+      const treatment = document.getElementById('modalTreatmentSelect').value;
+      const date = document.getElementById('patientDate').value;
+      const time = document.getElementById('patientTime').value;
+      setTimeout(() => {
+        document.getElementById('modalFormWrap').classList.add('hidden');
+        document.getElementById('confirmDetails').textContent = `Thank you, ${name}. Your ${treatment} slot on ${date} at ${time} has been submitted.`;
+        document.getElementById('bookingSuccess').classList.remove('hidden');
+      }, 250);
+    });
+
+    // ==========================================
+    // 5. HYBRID AI ENGINE (BUILT-IN EN/ES + LIVE GEMINI)
+    // ==========================================
+    let geminiApiKey = localStorage.getItem('lumiere_gemini_key') || '';
+    const chatHistory = [];
+
+    function updateAiBadge() {
+      if (geminiApiKey) {
+        const badge = document.getElementById('aiModeBadge');
+        badge.textContent = 'Live Gemini AI';
+        badge.className = 'text-[9px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950 px-1.5 py-0.5 rounded-full';
+      }
+    }
+    updateAiBadge();
+
+    function toggleChat() { document.getElementById('chatWindow').classList.toggle('hidden'); }
+    function toggleApiSettings() {
+      document.getElementById('apiSettingsPanel').classList.toggle('hidden');
+      document.getElementById('geminiKeyInput').value = geminiApiKey;
+    }
+    function saveGeminiKey() {
+      geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+      localStorage.setItem('lumiere_gemini_key', geminiApiKey);
+      const status = document.getElementById('apiKeyStatus');
+      status.classList.remove('hidden');
+      status.textContent = geminiApiKey ? '✓ Live Gemini AI activated!' : 'Key cleared — using Smart Clinic AI.';
+      updateAiBadge();
+    }
+
+    function appendMessage(text, isUser = false, actionHtml = '') {
+      const container = document.getElementById('chatMessages');
+      const wrap = document.createElement('div');
+      wrap.className = isUser ? 'flex justify-end' : 'flex justify-start';
+      wrap.innerHTML = isUser
+        ? `<div class="bg-[#0F4C5C] text-white px-3.5 py-2.5 rounded-2xl rounded-tr-sm text-xs max-w-[82%] shadow-sm">${text}</div>`
+        : `<div class="bg-white border border-slate-200 text-slate-700 px-3.5 py-2.5 rounded-2xl rounded-tl-sm text-xs max-w-[88%] shadow-sm leading-relaxed">${text}${actionHtml}</div>`;
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function callLiveGemini(userText) {
+      const systemContext = `You are Dr. Lumière AI, the luxury dental concierge for Lumière Dental Studio in Austin, TX (402 Congress Ave, Suite 210), crafted by web designer Samuel (Fiverr: @braruu, email: bbraruu@gmail.com). Answer concisely, warmly, and accurately in the same language the user writes (English or Spanish). Clinic info: Porcelain Veneers ($3,600 / from $145/mo), Invisalign ($4,200 / from $129/mo), Laser Whitening ($490 flat), 3D Implants ($2,800 / from $115/mo), VIP Club ($39/mo = 2 cleanings/yr + 15% off), 0% APR financing for 6-12 mos, PPO insurance accepted, gentle sedation available, Mon-Fri 8-6 & Sat 9-2.`;
+      chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemContext }] },
+          contents: chatHistory.slice(-8)
+        })
+      });
+      if (!res.ok) throw new Error('API error');
+      const data = await res.json();
+      const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'I can help you with treatments, financing, or booking!';
+      chatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+      return replyText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    }
+
+    function getSmartLocalAI(rawInput) {
+      const q = rawInput.toLowerCase();
+      const isEs = /[áéíóúñ¿¡]|hola|precio|cuanto|dolor|cita|urgencia|carilla|blanqueamiento|seguro|horario|donde|contacto|quiero/.test(q);
+
+      if (q.includes('samuel') || q.includes('braruu') || q.includes('web') || q.includes('fiverr') || q.includes('correo') || q.includes('hire') || q.includes('contrat')) {
+        return {
+          text: isEs
+            ? `Esta web fue diseñada y programada por <strong>Samuel (braruu)</strong>. Escríbele directo a <strong>bbraruu@gmail.com</strong> o usa el formulario de contacto para pedir una web así para tu negocio.`
+            : `This interactive website was crafted by <strong>Samuel (braruu)</strong>. Reach him directly at <strong>bbraruu@gmail.com</strong> or use the contact form below to build a high-converting site for your business!`,
+          action: `<div class="mt-2"><a href="#contact" onclick="toggleChat()" class="inline-block bg-[#0F4C5C] text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Ir a Contacto →' : 'Go to Contact Form →'}</a></div>`
+        };
+      }
+      if (q.includes('hurt') || q.includes('pain') || q.includes('sedat') || q.includes('anxi') || q.includes('dolor') || q.includes('miedo') || q.includes('anestesia')) {
+        return {
+          text: isEs
+            ? `Nuestro enfoque es <strong>100% sin dolor</strong> (99% de valoración en confort). Ofrecemos sedación suave (óxido nitroso u oral), auriculares Bose y Netflix en el techo.`
+            : `Comfort is our #1 priority (99% pain-free score). Every suite features gentle numbing, nitrous or oral sedation, Bose noise-canceling headphones, and ceiling Netflix.`,
+          action: ''
+        };
+      }
+      if (q.includes('emergen') || q.includes('broken') || q.includes('urgenc') || q.includes('roto') || q.includes('hoy') || q.includes('today')) {
+        return {
+          text: isEs
+            ? `Sí, reservamos huecos diarios para <strong>urgencias dentales en el mismo día</strong> (roturas, dolor agudo o coronas caídas). Reserva prioridad ahora mismo.`
+            : `Yes! We hold daily priority slots for <strong>same-day dental emergencies</strong> (chipped teeth, sudden pain, lost crowns). Reserve an urgent slot right now.`,
+          action: `<div class="mt-2"><button onclick="toggleChat(); openBookingModal('Same-Day Emergency Visit')" class="bg-red-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Pedir Urgencia Hoy →' : 'Book Emergency Slot →'}</button></div>`
+        };
+      }
+      if (q.includes('veneer') || q.includes('carilla')) {
+        return {
+          text: isEs
+            ? `Las <strong>Carillas de Porcelana</strong> ($3,600 pack 4 piezas o desde <strong>$145/mes al 0% APR</strong>) se completan en solo 2 visitas con vista previa 3D gratuita.`
+            : `Our hand-layered <strong>Porcelain Veneers</strong> ($3,600 for a 4-tooth refresh, or from <strong>$145/mo at 0% APR</strong>) take just 2 visits and include a free 3D Smile Preview.`,
+          action: `<div class="mt-2"><a href="#optimizer" onclick="toggleChat()" class="inline-block bg-[#D4AF37] text-slate-950 font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Calcular Cuota Mensual →' : 'Calculate Monthly Plan →'}</a></div>`
+        };
+      }
+      if (q.includes('invisalign') || q.includes('align') || q.includes('braces') || q.includes('ortodonc')) {
+        return {
+          text: isEs
+            ? `Somos <strong>Diamond Provider de Invisalign®</strong> ($4,200 completo o desde <strong>$129/mes</strong>). Escaneo digital iTero sin moldes molestos en 6–12 meses.`
+            : `We are a Diamond <strong>Invisalign®</strong> provider ($4,200 complete or from <strong>$129/mo</strong>). Includes 3D iTero scanning and AI remote tracking (avg. 6–12 months).`,
+          action: `<div class="mt-2"><a href="#optimizer" onclick="toggleChat()" class="inline-block bg-[#D4AF37] text-slate-950 font-bold px-3 py-1.5 rounded-lg text-[11px]">Calculate Invisalign Plan →</a></div>`
+        };
+      }
+      if (q.includes('whiten') || q.includes('blanque') || q.includes('bleach')) {
+        return {
+          text: isEs
+            ? `El <strong>Blanqueamiento Láser</strong> cuesta <strong>$490 tarifa plana</strong> (1 hora, hasta 8 tonos más blanco y sin sensibilidad).`
+            : `Our in-office <strong>Laser Whitening</strong> is <strong>$490 flat</strong> — up to 8 shades brighter in a single 60-minute sensitivity-free session!`,
+          action: ''
+        };
+      }
+      if (q.includes('implant') || q.includes('missing')) {
+        return {
+          text: isEs
+            ? `Nuestros <strong>Implantes Dentales 3D guiados</strong> ($2,800 o desde $115/mes) son de titanio biocompatible con garantía de por vida.`
+            : `Our computer-guided <strong>3D Dental Implants</strong> ($2,800 or from $115/mo) use biocompatible titanium with a lifetime warranty.`,
+          action: ''
+        };
+      }
+      if (q.includes('pric') || q.includes('cost') || q.includes('apr') || q.includes('financ') || q.includes('insur') || q.includes('precio') || q.includes('cuanto') || q.includes('seguro') || q.includes('vip')) {
+        return {
+          text: isEs
+            ? `Aceptamos seguros <strong>PPO</strong> (25%–40% ahorro est.), financiación al <strong>0% APR</strong> en 6–12 meses y el <strong>Club VIP ($39/mes)</strong> con 15% de descuento directo.`
+            : `We accept major <strong>PPO insurance</strong> (25%–40% est. savings), offer <strong>0% APR financing</strong> for 6–12 months, plus our <strong>VIP Club ($39/mo)</strong> for instant 15% off all treatments.`,
+          action: `<div class="mt-2"><a href="#optimizer" onclick="toggleChat()" class="inline-block bg-[#D4AF37] text-slate-950 font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Abrir Optimizador de Pagos →' : 'Open Payment Optimizer →'}</a></div>`
+        };
+      }
+      if (q.includes('hour') || q.includes('open') || q.includes('where') || q.includes('locat') || q.includes('horar') || q.includes('donde')) {
+        return {
+          text: isEs
+            ? `Estamos en <strong>402 Congress Ave, Suite 210, Austin, TX</strong>. Horario: Lun–Vie 8:00–18:00 y Sáb 9:00–14:00.`
+            : `Find us at <strong>402 Congress Ave, Suite 210, Austin, TX</strong>. Open Mon–Fri (8 AM – 6 PM) and Sat (9 AM – 2 PM).`,
+          action: ''
+        };
+      }
+      if (q.includes('book') || q.includes('appoint') || q.includes('cita') || q.includes('reserv')) {
+        return {
+          text: isEs
+            ? `¡Perfecto! Puedes reservar ahora mismo tu <strong>consulta con Escaneo 3D gratuito</strong> eligiendo día y hora.`
+            : `I can reserve your complimentary <strong>3D Smile Preview consultation</strong> right now! Pick your preferred time below.`,
+          action: `<div class="mt-2"><button onclick="toggleChat(); openBookingModal()" class="bg-[#0F4C5C] text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Abrir Calendario →' : 'Open Booking Calendar →'}</button></div>`
+        };
+      }
+      return {
+        text: isEs
+          ? `Buena pregunta. Puedo ayudarte con <strong>precios, financiación al 0%, carillas, Invisalign, dolor/sedación, urgencias</strong> o conectarte con <strong>Samuel (bbraruu@gmail.com)</strong>. (Pulsa ⚙️ arriba para conectar Gemini AI en vivo).`
+          : `Great question! I specialize in <strong>veneers, Invisalign, whitening, implants, 0% APR financing, sedation, emergencies</strong>, and reaching <strong>Samuel (bbraruu@gmail.com)</strong>. (Click ⚙️ above for live Gemini AI!).`,
+        action: `<div class="mt-2 flex gap-1.5"><a href="#contact" onclick="toggleChat()" class="bg-[#0F4C5C] text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">Contact Samuel</a><button onclick="toggleChat(); openBookingModal()" class="bg-slate-100 text-slate-800 font-bold px-2.5 py-1 rounded-lg text-[11px]">Book Consult</button></div>`
+      };
+    }
+
+    async function handleUserChat(text) {
+      if (!text.trim()) return;
+      appendMessage(text, true);
+
+      const container = document.getElementById('chatMessages');
+      const typing = document.createElement('div');
+      typing.className = 'flex justify-start';
+      typing.innerHTML = `<div class="bg-white border border-slate-200 text-slate-400 px-3.5 py-2 rounded-2xl text-xs">Thinking...</div>`;
+      container.appendChild(typing);
+      container.scrollTop = container.scrollHeight;
+
+      if (geminiApiKey) {
+        try {
+          const liveReply = await callLiveGemini(text);
+          typing.remove();
+          appendMessage(liveReply, false);
+          return;
+        } catch (err) {}
+      }
+
+      setTimeout(() => {
+        typing.remove();
+        const reply = getSmartLocalAI(text);
+        appendMessage(reply.text, false, reply.action);
+      }, 400);
+    }
+
+    function sendQuickReply(text) { handleUserChat(text); }
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      handleUserChat(input.value);
+      input.value = '';
+    });
+  </script>
+</body>
+</html>

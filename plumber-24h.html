@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070B14" />
+  <title>ApexFlow 24/7 • Emergency Plumbing Command Chicago</title>
+  <!-- Custom Industrial Droplet + Bolt Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14' stroke='%23FF5A1F' stroke-width='4'/%3E%3Cpath d='M32 10C32 10 15 29 15 41a17 17 0 0 0 34 0C49 29 32 10 32 10z' fill='%230EA5E9'/%3E%3Cpath d='M34 24l-9 15h7l-2 11 9-15h-7z' fill='%23FF5A1F' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      background-color: #070B14;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: 'Barlow Condensed', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+
+    /* Blueprint Grid Background */
+    .bg-blueprint {
+      background-color: #070B14;
+      background-image:
+        linear-gradient(rgba(14, 165, 233, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Subtle WhatsApp Pattern */
+    .wa-chat-bg {
+      background-color: #0B141A;
+      background-image: radial-gradient(rgba(37, 211, 102, 0.09) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    @keyframes radarSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes sosGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.55); }
+      50% { box-shadow: 0 0 24px 4px rgba(255, 90, 31, 0.72); }
+    }
+    @keyframes waGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+      50% { box-shadow: 0 0 24px 4px rgba(37, 211, 102, 0.65); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-radar { animation: radarSweep 4.5s linear infinite; }
+    .animate-pulse-ring { animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+    .animate-sos { animation: sosGlow 2.4s ease-in-out infinite; }
+    .animate-wa { animation: waGlow 2.6s ease-in-out infinite; }
+    .animate-chat-open { animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .animate-drawer { animation: slideDown 0.22s ease-out; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Touch-Friendly Industrial Range Slider */
+    input[type="range"].hydro-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #1E293B;
+      height: 12px;
+      border-radius: 6px;
+      touch-action: pan-y;
+    }
+    input[type="range"].hydro-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #FF5A1F;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 90, 31, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-[#070B14] text-slate-100 antialiased selection:bg-[#FF5A1F] selection:text-white">
+
+  <!-- Top Telemetry Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-sky-500 via-[#FF5A1F] to-[#25D366] z-[70] w-0 transition-all duration-150"></div>
+
+  <!-- Live Status Ticker Strip -->
+  <div class="bg-[#FF5A1F] text-white text-[11px] sm:text-xs font-bold py-2 px-3 flex items-center justify-center gap-2.5 sm:gap-3 tracking-wide text-center">
+    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-white animate-ping"></span> LIVE CHICAGO 24/7</span>
+    <span class="hidden sm:inline">• 6 Master Plumbers Active</span>
+    <span>• 38-Min Avg ETA</span>
+    <span class="hidden md:inline text-white/90">• Engineered by <strong>Samuel (braruu)</strong></span>
+  </div>
+
+  <!-- FLOATING TACTICAL PILL NAVBAR -->
+  <div class="sticky top-2 sm:top-4 z-40 px-3 sm:px-6 mt-2 sm:mt-4">
+    <header class="max-w-7xl mx-auto bg-[#0F172A]/88 backdrop-blur-xl border border-sky-500/25 rounded-2xl px-3.5 sm:px-5 h-15 sm:h-16 py-2 flex items-center justify-between shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-sky-500/25 border border-sky-300/40">
+          <i data-lucide="droplets" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-display text-2xl font-extrabold tracking-wider uppercase text-white block leading-none">APEX<span class="text-[#FF5A1F]">FLOW</span></span>
+          <span class="font-mono-tech text-[9px] text-sky-400 tracking-widest uppercase">24/7 • Samuel (braruu)</span>
+        </div>
+      </a>
+
+      <!-- Segmented Center Pill Nav (Desktop) -->
+      <nav class="hidden lg:flex items-center bg-[#070B14]/80 border border-slate-800 rounded-xl p-1 gap-1 text-xs font-semibold">
+        <a href="#radar" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">Radar</a>
+        <a href="#triage" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">SOS Guide</a>
+        <a href="#estimator" class="px-3 py-2 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition flex items-center gap-1.5">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Cost Engine
+        </a>
+        <a href="#whatsapp-hub" class="px-3 py-2 rounded-lg bg-[#25D366]/15 text-[#25D366] border border-[#25D366]/35 hover:bg-[#25D366]/25 transition flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+        </a>
+        <a href="#reviews" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">Reviews</a>
+        <a href="#dispatch-ticket" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">Contact</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <a href="#whatsapp-hub" class="hidden sm:flex items-center gap-1.5 bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#25D366] font-mono-tech text-xs font-bold px-3 py-2.5 rounded-xl transition">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+        </a>
+        <button onclick="openSosModal()" class="animate-sos bg-[#FF5A1F] hover:bg-[#e84b12] text-white font-bold text-xs uppercase tracking-wider px-3.5 sm:px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 active:scale-95">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">SOS Dispatch</span><span class="sm:hidden">SOS</span>
+        </button>
+        <button onclick="toggleMobileDrawer()" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 active:scale-95">
+          <i data-lucide="menu" id="navOpenIcon" class="w-5 h-5"></i>
+          <i data-lucide="x" id="navCloseIcon" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Tactical Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden animate-drawer mt-2 bg-[#0F172A]/98 backdrop-blur-xl border border-sky-500/25 rounded-2xl p-3.5 shadow-2xl space-y-1.5">
+      <a href="#radar" onclick="closeMobileDrawer()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 text-sm font-semibold text-white"><span>Live Fleet Radar</span><i data-lucide="radar" class="w-4 h-4 text-sky-400"></i></a>
+      <a href="#triage" onclick="closeMobileDrawer()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 text-sm font-semibold text-white"><span>Emergency Shut-Off Guide</span><i data-lucide="shield-alert" class="w-4 h-4 text-[#FF5A1F]"></i></a>
+      <a href="#estimator" onclick="closeMobileDrawer()" class="flex items-center justify-between p-3 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sm font-bold text-sky-300"><span>Smart Cost & Savings Engine</span><i data-lucide="calculator" class="w-4 h-4 text-sky-400"></i></a>
+      <a href="#whatsapp-hub" onclick="closeMobileDrawer()" class="flex items-center justify-between p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/35 text-sm font-bold text-[#25D366]"><span>WhatsApp Instant Dispatch</span><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i></a>
+      <a href="#proof" onclick="closeMobileDrawer()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 text-sm font-semibold text-white"><span>Before & After + Reviews</span><i data-lucide="star" class="w-4 h-4 text-amber-400"></i></a>
+      <a href="#dispatch-ticket" onclick="closeMobileDrawer()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 text-sm font-semibold text-white"><span>Contact Samuel (bbraruu@gmail.com)</span><i data-lucide="mail" class="w-4 h-4 text-[#FF5A1F]"></i></a>
+    </div>
+  </div>
+
+  <!-- HERO: LIVE DISPATCH COMMAND CENTER -->
+  <section id="radar" class="bg-blueprint relative pt-6 pb-14 sm:pt-12 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+    <div class="absolute top-12 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-64 sm:w-80 h-64 sm:h-80 bg-[#FF5A1F]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-7 lg:gap-10 items-center relative z-10">
+      <!-- Left Tactical Headline + Instant ZIP Scanner -->
+      <div class="lg:col-span-7 reveal active">
+        <div class="inline-flex flex-wrap items-center gap-2 bg-sky-500/10 border border-sky-500/30 px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-mono-tech text-sky-300 mb-4 sm:mb-5">
+          <span class="text-[#FF5A1F] font-bold">IL LIC #055-04192</span>
+          <span>|</span>
+          <span>4.9★ (740+ JOBS)</span>
+          <span>|</span>
+          <span class="text-emerald-400">NO OVERTIME FEES</span>
+        </div>
+
+        <h1 class="font-display text-[3.1rem] sm:text-7xl lg:text-[5.2rem] font-extrabold uppercase leading-[0.92] tracking-tight text-white mb-4 sm:mb-5">
+          Zero Panic.<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-white">Master Plumbers</span><br>
+          in <span class="text-[#FF5A1F]">Under 45 Min.</span>
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-lg max-w-xl leading-relaxed mb-6 sm:mb-7">
+          Burst pipe at 3 AM, backed-up sewer, or dead water heater? Ping your nearest Chicago truck live, send a photo via WhatsApp, and lock an upfront flat-rate price.
+        </p>
+
+        <!-- Instant ZIP Availability Scanner -->
+        <div class="bg-[#0F172A]/95 border border-slate-700/80 p-3.5 sm:p-4 rounded-2xl max-w-xl shadow-2xl mb-6 sm:mb-8">
+          <label class="block font-mono-tech text-[10px] uppercase tracking-widest text-sky-400 mb-2">Step 1: Ping Nearest Chicago Dispatch Van</label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="heroZipInput" type="text" maxlength="5" inputmode="numeric" placeholder="Enter 5-digit ZIP (e.g. 60611)" class="w-full bg-[#070B14] border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-base sm:text-sm text-white font-mono-tech focus:outline-none focus:border-sky-400">
+            </div>
+            <button onclick="scanZipRadar()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl transition flex items-center justify-center gap-2 shrink-0 active:scale-95">
+              <i data-lucide="radar" class="w-4 h-4"></i> Scan Nearest Van
+            </button>
+          </div>
+          <div id="zipRadarOutput" class="hidden mt-3 p-3 rounded-xl text-xs font-semibold"></div>
+        </div>
+
+        <!-- Telemetry Counters -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-lg">
+          <div class="bg-[#0F172A]/75 border border-slate-800 rounded-xl p-3 sm:p-4">
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-[#FF5A1F] leading-none"><span class="counter" data-target="38">0</span>m</p>
+            <p class="text-[10px] sm:text-xs text-slate-400 mt-1">Avg Chicago ETA</p>
+          </div>
+          <div class="bg-[#0F172A]/75 border border-slate-800 rounded-xl p-3 sm:p-4">
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-sky-400 leading-none"><span class="counter" data-target="740">0</span>+</p>
+            <p class="text-[10px] sm:text-xs text-slate-400 mt-1">5-Star Reviews</p>
+          </div>
+          <div class="bg-[#0F172A]/75 border border-slate-800 rounded-xl p-3 sm:p-4">
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-400 leading-none">5-YR</p>
+            <p class="text-[10px] sm:text-xs text-slate-400 mt-1">Parts & Labor</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Live Fleet Radar Console -->
+      <div class="lg:col-span-5 reveal active">
+        <div class="bg-[#0F172A]/95 border border-sky-500/30 rounded-3xl p-4 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="font-mono-tech text-[11px] sm:text-xs font-bold text-white uppercase">Chicago Fleet Radar</span>
+            </div>
+            <span id="liveChicagoClock" class="font-mono-tech text-[11px] text-sky-400">CHI LIVE</span>
+          </div>
+
+          <!-- Animated Radar Display -->
+          <div class="relative w-full h-52 sm:h-64 rounded-2xl bg-[#060A12] border border-sky-500/20 overflow-hidden mb-4 flex items-center justify-center">
+            <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-full border border-sky-500/15 absolute"></div>
+            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full border border-sky-500/20 absolute"></div>
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-sky-500/25 absolute"></div>
+            <div class="w-full h-[1px] bg-sky-500/15 absolute"></div>
+            <div class="h-full w-[1px] bg-sky-500/15 absolute"></div>
+
+            <div class="animate-radar absolute w-56 h-56 rounded-full" style="background: conic-gradient(from 0deg, rgba(14,165,233,0.32) 0deg, transparent 70deg, transparent 360deg);"></div>
+
+            <!-- Live Van Blips -->
+            <button onclick="selectVan('Van #04 • Lincoln Park', '19 min', 'Marcus R. (Master Plumber)')" class="absolute top-10 left-10 sm:left-16 flex items-center gap-1.5 z-10 p-1">
+              <span class="relative flex h-3.5 w-3.5">
+                <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-sky-400"></span>
+                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-sky-400 border border-white"></span>
+              </span>
+              <span class="font-mono-tech text-[10px] bg-slate-900/95 text-sky-300 px-1.5 py-0.5 rounded border border-sky-500/30">VAN-04</span>
+            </button>
+
+            <button onclick="selectVan('Van #09 • River North / Loop', '14 min', 'Elena V. (Hydro-Jet Specialist)')" class="absolute bottom-12 right-8 sm:right-14 flex items-center gap-1.5 z-10 p-1">
+              <span class="relative flex h-3.5 w-3.5">
+                <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[#FF5A1F]"></span>
+                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#FF5A1F] border border-white"></span>
+              </span>
+              <span class="font-mono-tech text-[10px] bg-slate-900/95 text-orange-300 px-1.5 py-0.5 rounded border border-orange-500/40">SOS-09</span>
+            </button>
+
+            <button onclick="selectVan('Van #12 • West Loop', '24 min', 'Devon K. (Heater & Gas Pro)')" class="absolute top-14 right-8 sm:right-12 flex items-center gap-1.5 z-10 p-1">
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border border-white"></span>
+              <span class="font-mono-tech text-[10px] bg-slate-900/95 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-500/30">VAN-12</span>
+            </button>
+
+            <span class="absolute bottom-2 left-3 font-mono-tech text-[9px] sm:text-[10px] text-slate-500">TAP ANY VAN UNIT TO INSPECT</span>
+          </div>
+
+          <!-- Selected Van Telemetry Readout -->
+          <div class="bg-[#070B14] border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p id="vanName" class="text-xs font-bold text-white truncate">Van #09 • River North / Loop</p>
+              <p id="vanTech" class="text-[11px] text-slate-400 mt-0.5 truncate">Elena V. (Hydro-Jet Specialist)</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p id="vanEta" class="font-mono-tech text-lg font-bold text-[#FF5A1F] leading-none">14 min</p>
+              <button onclick="openSosModal('Priority Dispatch: ' + document.getElementById('vanName').textContent)" class="text-[10px] font-bold text-sky-400 hover:underline mt-1">Dispatch Unit →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EMERGENCY TRIAGE & SHUT-OFF GUIDE -->
+  <section id="triage" class="py-14 sm:py-20 px-4 sm:px-6 bg-[#0B1120] border-y border-slate-800">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-8">
+        <div>
+          <span class="font-mono-tech text-xs text-[#FF5A1F] uppercase tracking-widest font-bold">// Emergency First-Aid Protocol</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white mt-1">What to do while our van is en route</h2>
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+          <button onclick="switchTriage('burst', this)" class="triage-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#FF5A1F] text-white transition">💧 Burst Pipe</button>
+          <button onclick="switchTriage('drain', this)" class="triage-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🌀 Backed-Up Drain</button>
+          <button onclick="switchTriage('heater', this)" class="triage-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🔥 Water Heater Leak</button>
+        </div>
+      </div>
+
+      <div id="triage-burst" class="triage-panel grid sm:grid-cols-3 gap-4">
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-[#FF5A1F]">STEP 01</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">Kill Main Shut-Off</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Locate your main water valve (basement front wall or meter) and turn clockwise 90° until perpendicular to the pipe.</p>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-sky-400">STEP 02</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">Bleed Pressure</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Open the lowest cold-water faucet in your home to drain residual pressure and immediately stop spraying water.</p>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-emerald-400">STEP 03</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">WhatsApp a Photo</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Snap a quick photo via our WhatsApp Dispatch Hub below so our truck brings the exact copper/PEX press-fittings.</p>
+        </div>
+      </div>
+
+      <div id="triage-drain" class="triage-panel hidden grid sm:grid-cols-3 gap-4">
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-[#FF5A1F]">STEP 01</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">Stop All Water Flow</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Pause dishwashers, washing machines, and upstairs showers to prevent basement floor-drain backups.</p>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-sky-400">STEP 02</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">Skip Harsh Chemicals</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Liquid drain openers eat PVC seals and create splash hazards. Use a standard cup plunger only until we arrive.</p>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-emerald-400">STEP 03</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">Hydro-Jet & Camera</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Our vans carry 4,000 PSI hydro-jetters and HD fiber-optic sewer cameras to clear roots & grease in one visit.</p>
+        </div>
+      </div>
+
+      <div id="triage-heater" class="triage-panel hidden grid sm:grid-cols-3 gap-4">
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-[#FF5A1F]">STEP 01</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">Cut Power or Gas</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Turn gas dial to "PILOT/OFF" (or flip the double-pole breaker for electric units) before touching the tank.</p>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-sky-400">STEP 02</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">Close Cold Inlet</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Shut off the cold-water supply valve directly above the tank so it stops refilling while leaking.</p>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-800 p-5 rounded-2xl">
+          <span class="font-mono-tech text-xs font-bold text-emerald-400">STEP 03</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mt-1 mb-2">Same-Day Swap Ready</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">We stock Rheem & Navien tankless units on-site for instant same-day replacement with 0% APR financing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPGRADED INTERACTIVE COST & SAVINGS ENGINE (Live Receipt + WhatsApp Sync) -->
+  <section id="estimator" class="py-16 sm:py-24 px-4 sm:px-6 bg-white text-slate-900">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <span class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold uppercase tracking-widest text-[#FF5A1F] mb-2">
+          <i data-lucide="cpu" class="w-4 h-4"></i> Flat-Rate Cost & Financing Engine
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-[#070B14] leading-none mb-3">Build your exact upfront quote</h2>
+        <p class="text-slate-600 text-xs sm:text-sm">Zero surprise hourly billing. Tap your issue, set urgency, and send your locked receipt via WhatsApp or SOS Dispatch.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <!-- Left Interactive Controls -->
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-3xl p-4 sm:p-8 space-y-6 shadow-sm">
+          <!-- 1. Tactile Issue Matrix -->
+          <div>
+            <label class="block font-mono-tech text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">1. Tap Your Plumbing Issue</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="selectIssue('Burst Pipe Repair', 240, 45, this)" class="issue-tile p-3.5 rounded-2xl border-2 border-[#070B14] bg-[#070B14] text-white text-left transition active:scale-95">
+                <i data-lucide="waves" class="w-5 h-5 text-[#FF5A1F] mb-2"></i>
+                <p class="text-xs font-bold leading-tight">Burst Pipe / Leak</p>
+                <p class="font-mono-tech text-[10px] text-slate-400 mt-1">Base $240</p>
+              </button>
+              <button type="button" onclick="selectIssue('Hydro-Jet Drain Clear', 165, 20, this)" class="issue-tile p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-400 text-left transition active:scale-95">
+                <i data-lucide="wrench" class="w-5 h-5 text-sky-600 mb-2"></i>
+                <p class="text-xs font-bold leading-tight">Hydro-Jet Drain</p>
+                <p class="font-mono-tech text-[10px] text-slate-400 mt-1">Base $165</p>
+              </button>
+              <button type="button" onclick="selectIssue('Water Heater Repair/Install', 580, 140, this)" class="issue-tile p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-400 text-left transition active:scale-95">
+                <i data-lucide="flame" class="w-5 h-5 text-[#FF5A1F] mb-2"></i>
+                <p class="text-xs font-bold leading-tight">Water Heater</p>
+                <p class="font-mono-tech text-[10px] text-slate-400 mt-1">Base $580</p>
+              </button>
+              <button type="button" onclick="selectIssue('Sewer HD Camera + Snake', 295, 35, this)" class="issue-tile p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-400 text-left transition active:scale-95">
+                <i data-lucide="video" class="w-5 h-5 text-sky-600 mb-2"></i>
+                <p class="text-xs font-bold leading-tight">Sewer Camera</p>
+                <p class="font-mono-tech text-[10px] text-slate-400 mt-1">Base $295</p>
+              </button>
+              <button type="button" onclick="selectIssue('Sump Pump Backup System', 460, 120, this)" class="issue-tile p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-400 text-left transition active:scale-95">
+                <i data-lucide="gauge" class="w-5 h-5 text-sky-600 mb-2"></i>
+                <p class="text-xs font-bold leading-tight">Sump Pump Pro</p>
+                <p class="font-mono-tech text-[10px] text-slate-400 mt-1">Base $460</p>
+              </button>
+              <button type="button" onclick="selectIssue('Gas Line Safety & Repair', 340, 65, this)" class="issue-tile p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-400 text-left transition active:scale-95">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-[#FF5A1F] mb-2"></i>
+                <p class="text-xs font-bold leading-tight">Gas Line Repair</p>
+                <p class="font-mono-tech text-[10px] text-slate-400 mt-1">Base $340</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Urgency Slider -->
+          <div>
+            <div class="flex justify-between items-center gap-2 mb-3">
+              <label class="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-slate-500">2. Dispatch Speed</label>
+              <span id="speedBadge" class="font-mono-tech text-[10px] sm:text-[11px] font-bold bg-orange-100 text-[#FF5A1F] px-3 py-1 rounded-full">Urgent Same-Day (2h)</span>
+            </div>
+            <input id="speedSlider" type="range" min="0" max="2" step="1" value="1" oninput="recalcQuote()" class="w-full hydro-slider">
+            <div class="flex justify-between text-[10px] sm:text-[11px] font-bold text-slate-500 mt-2">
+              <span>Scheduled (-10%)</span>
+              <span>Same-Day ($49)</span>
+              <span class="text-[#FF5A1F]">30m SOS ($79)</span>
+            </div>
+          </div>
+
+          <!-- 3. Property & Financing Split (16px on mobile to avoid iOS zoom) -->
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono-tech text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">3. Property Type</label>
+              <select id="propType" onchange="recalcQuote()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-base sm:text-xs font-bold text-slate-800 focus:outline-none focus:border-sky-500">
+                <option value="1">Residential Home / Condo</option>
+                <option value="1.25">Commercial / Restaurant (+25%)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">4. Payment Mode</label>
+              <select id="payMode" onchange="recalcQuote()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-3 text-base sm:text-xs font-bold text-slate-800 focus:outline-none focus:border-sky-500">
+                <option value="1">Pay on Completion (Standard)</option>
+                <option value="6">6 Monthly Payments (0% APR)</option>
+                <option value="12">12 Monthly Payments (0% APR)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4. ApexShield Savings Toggle -->
+          <div class="flex items-center justify-between gap-3 bg-[#070B14] text-white p-4 rounded-2xl border border-sky-500/30">
+            <div>
+              <p class="text-xs sm:text-sm font-bold flex flex-wrap items-center gap-1.5">
+                ApexShield Member Pass <span class="text-[10px] bg-emerald-400 text-slate-950 px-2 py-0.5 rounded font-extrabold">$0 DISPATCH + 20% OFF</span>
+              </p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Waives dispatch fee immediately + 20% off labor</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="shieldToggle" type="checkbox" onchange="recalcQuote()" class="sr-only peer" checked>
+              <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#FF5A1F]"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Tactical Live Receipt -->
+        <div class="lg:col-span-5 bg-[#070B14] text-white rounded-3xl p-5 sm:p-7 border-2 border-slate-800 shadow-2xl relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-500 via-[#FF5A1F] to-[#25D366]"></div>
+
+          <div class="flex items-center justify-between gap-2 border-b border-dashed border-slate-700 pb-4 mb-5">
+            <div>
+              <span class="font-mono-tech text-[10px] text-sky-400 uppercase tracking-widest">LIVE DISPATCH RECEIPT</span>
+              <h3 id="recTitle" class="font-display text-2xl font-bold uppercase text-white mt-0.5">Burst Pipe Repair</h3>
+            </div>
+            <button type="button" onclick="copyReceiptText()" id="copyQuoteBtn" title="Copy quote summary" class="font-mono-tech text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shrink-0 transition">
+              <i data-lucide="copy" class="w-3 h-3"></i> Copy
+            </button>
+          </div>
+
+          <div class="space-y-2.5 font-mono-tech text-xs border-b border-dashed border-slate-700 pb-5 mb-5">
+            <div class="flex justify-between text-slate-300">
+              <span>Arrival Speed</span>
+              <span id="recEtaBadge" class="text-[#FF5A1F] font-bold">ETA ~2 HRS</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Flat-Rate Labor</span>
+              <span id="recLabor">$240</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Est. Pro Parts & Fittings</span>
+              <span id="recParts">$45</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Dispatch & Diagnostics</span>
+              <span id="recDispatch" class="text-emerald-400">$0 (WAIVED)</span>
+            </div>
+            <div class="flex justify-between text-emerald-400 font-bold">
+              <span>Total Optimization Savings</span>
+              <span id="recSavings">-$97</span>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <div class="flex items-baseline justify-between">
+              <span id="recPayLabel" class="text-xs uppercase text-slate-400 font-bold">Guaranteed Flat Total</span>
+              <span id="recTotal" class="font-display text-5xl font-extrabold text-white">$237</span>
+            </div>
+            <p id="recSplitNote" class="font-mono-tech text-[11px] text-sky-400 text-right mt-1">Or $20/mo with 12-mo 0% APR</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button onclick="lockReceiptAndDispatch()" class="w-full bg-[#FF5A1F] hover:bg-[#e84b12] text-white font-extrabold py-3.5 rounded-xl uppercase tracking-wider text-xs transition shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]">
+              <i data-lucide="shield-check" class="w-4 h-4"></i> Lock Price & Dispatch Van
+            </button>
+            <button onclick="sendReceiptToWhatsApp()" class="w-full bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/50 text-[#25D366] font-extrabold py-3.5 rounded-xl uppercase tracking-wider text-xs transition flex items-center justify-center gap-2 active:scale-[0.98]">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Send This Quote via WhatsApp
+            </button>
+          </div>
+          <p class="text-[10px] text-slate-500 text-center mt-3">Price locked for 48 hours • $0 obligation until tech confirms on-site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: ULTRA-SLEEK WHATSAPP LIVE DISPATCH HUB -->
+  <section id="whatsapp-hub" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#060E10] border-y border-[#25D366]/25 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-[#25D366]/12 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto reveal relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Interactive WhatsApp Builder (7 Cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 bg-[#25D366]/15 border border-[#25D366]/40 px-3.5 py-1.5 rounded-full text-[11px] font-mono-tech font-bold text-[#25D366]">
+            <span class="w-2 h-2 rounded-full bg-[#25D366] animate-ping"></span> WHATSAPP DIRECT DISPATCH • AVG REPLY &lt; 2 MIN
+          </div>
+
+          <h2 class="font-display text-4xl sm:text-6xl font-extrabold uppercase text-white leading-[0.95]">
+            Snap a Leak Photo.<br>
+            <span class="text-[#25D366]">Get Instant WhatsApp Help.</span>
+          </h2>
+
+          <p class="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+            Skip phone hold music. Tap a quick scenario below to auto-build your WhatsApp message with your ZIP or calculated quote—then launch WhatsApp in one tap.
+          </p>
+
+          <!-- Scenario Selector Chips -->
+          <div>
+            <label class="block font-mono-tech text-[10px] uppercase tracking-widest text-slate-400 mb-2.5">1. Pick Your WhatsApp Scenario</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="selectWaPreset('photo', this)" class="wa-preset p-3.5 rounded-2xl border-2 border-[#25D366] bg-[#25D366]/15 text-left transition active:scale-95">
+                <div class="flex items-center gap-2 text-[#25D366] font-bold text-xs mb-1"><i data-lucide="camera" class="w-4 h-4"></i> Send Leak Photo</div>
+                <p class="text-[11px] text-slate-300">Fast visual diagnosis & part match</p>
+              </button>
+              <button type="button" onclick="selectWaPreset('quote', this)" class="wa-preset p-3.5 rounded-2xl border-2 border-slate-800 bg-[#0B141A] hover:border-slate-600 text-left transition active:scale-95">
+                <div class="flex items-center gap-2 text-sky-400 font-bold text-xs mb-1"><i data-lucide="calculator" class="w-4 h-4"></i> Attach My Quote</div>
+                <p class="text-[11px] text-slate-400">Auto-fills your Cost Engine receipt</p>
+              </button>
+              <button type="button" onclick="selectWaPreset('sos', this)" class="wa-preset p-3.5 rounded-2xl border-2 border-slate-800 bg-[#0B141A] hover:border-slate-600 text-left transition active:scale-95">
+                <div class="flex items-center gap-2 text-[#FF5A1F] font-bold text-xs mb-1"><i data-lucide="zap" class="w-4 h-4"></i> 30-Min SOS Van</div>
+                <p class="text-[11px] text-slate-400">Share GPS pin for urgent arrival</p>
+              </button>
+              <button type="button" onclick="selectWaPreset('web', this)" class="wa-preset p-3.5 rounded-2xl border-2 border-slate-800 bg-[#0B141A] hover:border-slate-600 text-left transition active:scale-95">
+                <div class="flex items-center gap-2 text-amber-400 font-bold text-xs mb-1"><i data-lucide="code-2" class="w-4 h-4"></i> Hire Samuel (braruu)</div>
+                <p class="text-[11px] text-slate-400">Request a custom website like this</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Quick Details (Syncs live into WhatsApp preview) -->
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="waUserName" type="text" oninput="updateWaPreview()" placeholder="Your Name (optional)" class="w-full bg-[#0B141A] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-xs text-white focus:outline-none focus:border-[#25D366]">
+            <input id="waUserZip" type="text" maxlength="5" inputmode="numeric" oninput="updateWaPreview()" placeholder="Chicago ZIP (e.g. 60611)" class="w-full bg-[#0B141A] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-xs text-white font-mono-tech focus:outline-none focus:border-[#25D366]">
+          </div>
+
+          <button type="button" onclick="launchWhatsAppNow()" class="animate-wa w-full sm:w-auto bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-extrabold py-4 px-8 rounded-2xl text-xs uppercase tracking-widest transition flex items-center justify-center gap-2.5 active:scale-[0.98]">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Open WhatsApp & Send Now →
+          </button>
+        </div>
+
+        <!-- Right Realistic Live WhatsApp Phone Preview Card (5 Cols) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-[2rem] border-4 border-slate-800 bg-[#0B141A] shadow-[0_25px_60px_rgba(0,0,0,0.75)] overflow-hidden">
+            <!-- Phone WhatsApp Header -->
+            <div class="bg-[#1F2C34] px-4 py-3.5 flex items-center justify-between border-b border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#25D366] to-emerald-700 flex items-center justify-center text-slate-950 font-extrabold text-sm relative">
+                  AF
+                  <span class="absolute bottom-0 right-0 w-3 h-3 bg-[#25D366] border-2 border-[#1F2C34] rounded-full"></span>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-bold text-white flex items-center gap-1">
+                    ApexFlow 24/7 • Samuel <i data-lucide="badge-check" class="w-3.5 h-3.5 text-[#25D366]"></i>
+                  </p>
+                  <p class="text-[10px] text-[#25D366] font-medium">online • replies instantly</p>
+                </div>
+              </div>
+              <i data-lucide="phone" class="w-4 h-4 text-slate-400"></i>
+            </div>
+
+            <!-- Phone Chat Body -->
+            <div class="wa-chat-bg p-4 space-y-3 min-h-[250px] flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="text-center">
+                  <span class="text-[10px] bg-[#182229] text-slate-400 px-2.5 py-1 rounded-lg">TODAY • END-TO-END ENCRYPTED</span>
+                </div>
+                <!-- Incoming Auto-Greeting -->
+                <div class="bg-[#1F2C34] text-slate-200 p-3 rounded-2xl rounded-tl-sm max-w-[88%] text-xs leading-relaxed shadow">
+                  Hi! 👋 Welcome to <strong>ApexFlow 24/7 Dispatch</strong> (crafted by <strong>Samuel / braruu</strong>). Send a photo or your locked quote and a master plumber will reply in under 2 minutes!
+                  <span class="block text-[9px] text-slate-400 text-right mt-1">Just now</span>
+                </div>
+
+                <!-- Outgoing Live Dynamic Preview Bubble -->
+                <div class="flex justify-end">
+                  <div class="bg-[#005C4B] text-white p-3 rounded-2xl rounded-tr-sm max-w-[90%] text-xs leading-relaxed shadow border border-[#25D366]/30">
+                    <span class="block text-[9px] uppercase tracking-wider text-[#25D366] font-bold mb-1">Your Ready-to-Send Message:</span>
+                    <p id="waLivePreview" class="whitespace-pre-line"></p>
+                    <span class="flex items-center justify-end gap-1 text-[9px] text-emerald-200/80 mt-1.5">Ready <i data-lucide="check-check" class="w-3 h-3 text-sky-300"></i></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mock Input Bar -->
+              <div class="mt-4 bg-[#1F2C34] rounded-full px-4 py-2.5 flex items-center justify-between text-[11px] text-slate-400">
+                <span>Tap green button to launch WhatsApp...</span>
+                <button type="button" onclick="launchWhatsAppNow()" class="w-7 h-7 rounded-full bg-[#25D366] text-slate-950 flex items-center justify-center shrink-0">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF OF WORK: TOUCH BEFORE/AFTER + VERIFIED CHICAGO NEIGHBORHOOD REVIEWS -->
+  <section id="proof" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#0B1120]">
+    <div class="max-w-6xl mx-auto space-y-16">
+
+      <!-- Touch Before/After Copper Manifold Showcase -->
+      <div class="grid lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="lg:col-span-5">
+          <span class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest font-bold">// Verified Chicago Workmanship</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-white mt-1 mb-3 leading-none">Slide to inspect real ProPress upgrades</h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+            Old corroded galvanized risers replaced with commercial-grade Type-L copper and brass ball valves in 3 hours—zero drywall mess, 5-year ironclad warranty.
+          </p>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-[#0F172A] border border-slate-800 p-3.5 rounded-xl">
+              <p class="font-mono-tech text-sky-400 font-bold">JOB TIME</p>
+              <p class="text-white font-bold mt-0.5">2 hrs 45 min</p>
+            </div>
+            <div class="bg-[#0F172A] border border-slate-800 p-3.5 rounded-xl">
+              <p class="font-mono-tech text-emerald-400 font-bold">PRESSURE GAIN</p>
+              <p class="text-white font-bold mt-0.5">+34 PSI Flow</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div id="repairCompareBox" class="relative w-full h-[250px] sm:h-[360px] rounded-3xl overflow-hidden border-2 border-slate-700 shadow-2xl select-none touch-pan-y">
+            <!-- After Clean Plumbing -->
+            <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1000&q=85" alt="Upgraded clean plumbing system" class="absolute inset-0 w-full h-full object-cover">
+            <!-- Before Corroded Look -->
+            <div id="repairBeforeWrap" class="absolute inset-0 w-1/2 overflow-hidden">
+              <img id="repairBeforeImg" src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1000&q=85" alt="Old corroded pipe before repair" class="h-full object-cover filter sepia-[.75] brightness-[0.65] contrast-125 max-w-none">
+            </div>
+            <!-- Handle -->
+            <div id="repairLine" class="absolute top-0 bottom-0 left-1/2 w-1 bg-[#FF5A1F] pointer-events-none z-10">
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#070B14] border-2 border-[#FF5A1F] text-white flex items-center justify-center shadow-xl">
+                <i data-lucide="move-horizontal" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 bg-black/75 text-orange-300 font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-lg z-10">BEFORE (LEAKING)</span>
+            <span class="absolute top-3 right-3 bg-emerald-500/90 text-slate-950 font-mono-tech text-[10px] font-extrabold px-2.5 py-1 rounded-lg z-10">AFTER (PROPRESS)</span>
+            <input id="repairSlider" type="range" min="8" max="92" value="50" aria-label="Compare repair before and after" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20">
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Neighborhood Reviews -->
+      <div id="reviews" class="reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <span class="font-mono-tech text-xs text-amber-400 uppercase tracking-widest font-bold">// Verified Google Reviews</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white mt-1">Trusted across every Chicago ZIP</h2>
+          </div>
+          <span class="font-mono-tech text-xs text-slate-400">4.9 / 5.0 AVERAGE • 740+ HOMEOWNERS</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 sm:gap-6">
+          <div class="bg-[#0F172A] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-400 text-sm">★★★★★</span>
+                <span class="font-mono-tech text-[10px] bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded">ARRIVED IN 27 MIN</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">"Basement pipe burst during a -5°F freeze at 1:30 AM. Sent a photo on WhatsApp, Marcus arrived with ProPress fittings in 27 minutes, and charged the exact quote."</p>
+            </div>
+            <div class="border-t border-slate-800 pt-3 flex items-center justify-between text-[11px]">
+              <strong class="text-white">Rachel M.</strong>
+              <span class="font-mono-tech text-sky-400">Lincoln Park • 60614</span>
+            </div>
+          </div>
+
+          <div class="bg-[#0F172A] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-400 text-sm">★★★★★</span>
+                <span class="font-mono-tech text-[10px] bg-sky-500/15 text-sky-300 px-2 py-0.5 rounded">HYDRO-JET CLEAR</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">"Two other plumbers couldn't clear our restaurant's main grease line. Elena brought the 4,000 PSI hydro-jetter and HD camera—fixed before dinner service."</p>
+            </div>
+            <div class="border-t border-slate-800 pt-3 flex items-center justify-between text-[11px]">
+              <strong class="text-white">Carlos D.</strong>
+              <span class="font-mono-tech text-sky-400">River North • 60654</span>
+            </div>
+          </div>
+
+          <div class="bg-[#0F172A] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-400 text-sm">★★★★★</span>
+                <span class="font-mono-tech text-[10px] bg-orange-500/15 text-orange-300 px-2 py-0.5 rounded">SAME-DAY TANKLESS</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">"Water heater flooded at 7 AM. Used the website calculator, locked ApexShield for 20% off + 0% APR, and had hot showers back by 1 PM."</p>
+            </div>
+            <div class="border-t border-slate-800 pt-3 flex items-center justify-between text-[11px]">
+              <strong class="text-white">David & Hannah K.</strong>
+              <span class="font-mono-tech text-sky-400">West Loop • 60607</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APEXSHIELD CARE PLANS + COMPACT EMERGENCY FAQ -->
+  <section id="shield" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#070B14] border-t border-slate-800">
+    <div class="max-w-6xl mx-auto space-y-16">
+      <div class="reveal">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="font-mono-tech text-xs text-sky-400 uppercase tracking-widest font-bold">// Prevent Water Damage Year-Round</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-white mt-1">ApexShield Protection Plans</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="bg-[#0F172A] border border-slate-800 rounded-3xl p-6">
+            <span class="font-mono-tech text-[10px] text-slate-400 uppercase">SINGLE VISIT</span>
+            <h3 class="font-display text-3xl font-bold uppercase text-white mt-1">Standard Dispatch</h3>
+            <p class="font-display text-4xl font-extrabold text-sky-400 my-4">$49 <span class="text-xs font-sans font-normal text-slate-400">diagnostic fee</span></p>
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i> Written Upfront Flat-Rate Quote</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i> 2-Year Parts & Labor Warranty</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i> Clean-Home Shoe Cover Promise</li>
+            </ul>
+            <button onclick="openSosModal('Standard Dispatch ($49)')" class="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider transition">Book Visit</button>
+          </div>
+
+          <div class="mt-3 md:mt-0 bg-gradient-to-b from-sky-950/90 to-[#0F172A] border-2 border-[#FF5A1F] rounded-3xl p-6 sm:p-8 shadow-2xl relative md:-translate-y-2">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#FF5A1F] text-white font-mono-tech text-[10px] font-bold uppercase px-4 py-1 rounded-full">BEST VALUE • SAVE $300+/YR</span>
+            <span class="font-mono-tech text-[10px] text-sky-300 uppercase">HOMEOWNER VIP</span>
+            <h3 class="font-display text-3xl font-bold uppercase text-white mt-1">ApexShield Pro</h3>
+            <p class="font-display text-4xl font-extrabold text-white my-4">$19 <span class="text-xs font-sans font-normal text-slate-300">/month</span></p>
+            <ul class="space-y-2.5 text-xs text-slate-200 mb-7">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#FF5A1F] shrink-0"></i> <strong>$0 Dispatch Fee</strong> 24/7 (Even Holidays)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#FF5A1F] shrink-0"></i> Instant <strong>20% OFF</strong> All Repairs & Installs</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#FF5A1F] shrink-0"></i> Annual Water Heater Flush + Camera Check</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#FF5A1F] shrink-0"></i> Priority Jump-the-Line 30-Min SOS</li>
+            </ul>
+            <button onclick="openSosModal('ApexShield Pro Membership ($19/mo)')" class="w-full py-3.5 rounded-xl bg-[#FF5A1F] hover:bg-[#e84b12] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-lg">Activate ApexShield</button>
+          </div>
+
+          <div class="bg-[#0F172A] border border-slate-800 rounded-3xl p-6">
+            <span class="font-mono-tech text-[10px] text-slate-400 uppercase">BUSINESS & RESTAURANTS</span>
+            <h3 class="font-display text-3xl font-bold uppercase text-white mt-1">Commercial Fleet</h3>
+            <p class="font-display text-4xl font-extrabold text-sky-400 my-4">$79 <span class="text-xs font-sans font-normal text-slate-400">/month</span></p>
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i> Quarterly Grease Trap & Hydro-Jetting</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i> Dedicated Commercial Account Tech</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i> Net-30 Invoicing & City Compliance</li>
+            </ul>
+            <button onclick="openSosModal('Commercial Fleet Plan ($79/mo)')" class="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider transition">Request Commercial</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick FAQ Accordion -->
+      <div class="max-w-3xl mx-auto reveal">
+        <h3 class="font-display text-3xl font-extrabold uppercase text-white text-center mb-6">Rapid-Fire Questions</h3>
+        <div class="space-y-3">
+          <details class="group bg-[#0F172A] border border-slate-800 rounded-2xl p-4 sm:p-5" open>
+            <summary class="font-bold text-sm text-white cursor-pointer flex justify-between items-center gap-2">
+              Do you charge extra overtime fees at 2 AM or on weekends?
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-400 group-open:rotate-180 transition shrink-0"></i>
+            </summary>
+            <p class="text-xs text-slate-400 mt-3 leading-relaxed">Never. Our flat-rate repair menu stays identical 24/7, and ApexShield Pro members pay $0 emergency dispatch fees even on holidays.</p>
+          </details>
+          <details class="group bg-[#0F172A] border border-slate-800 rounded-2xl p-4 sm:p-5">
+            <summary class="font-bold text-sm text-white cursor-pointer flex justify-between items-center gap-2">
+              Do you provide photo reports for home insurance water-damage claims?
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-400 group-open:rotate-180 transition shrink-0"></i>
+            </summary>
+            <p class="text-xs text-slate-400 mt-3 leading-relaxed">Yes! Every emergency visit includes timestamped before/after photos and an itemized Illinois-licensed invoice formatted for fast insurance reimbursement.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIORITY TICKET CONSOLE (Connected to bbraruu@gmail.com) -->
+  <section id="dispatch-ticket" class="py-16 sm:py-24 px-4 sm:px-6 bg-blueprint border-t border-slate-800">
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="bg-[#0F172A] border border-sky-500/30 rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.65)]">
+        <div class="bg-[#070B14] border-b border-slate-800 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FF5A1F]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#25D366]"></span>
+            <span class="font-mono-tech text-[11px] sm:text-xs text-slate-300 ml-1">TICKET_CONSOLE // <strong class="text-sky-400">SAMUEL (BRARUU)</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bbraruu@gmail.com" target="_blank" class="font-mono-tech text-xs text-sky-400 hover:underline">bbraruu@gmail.com</a>
+            <button type="button" onclick="copyOwnerEmail()" id="copyBtn" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1 rounded-lg transition">Copy</button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-9">
+          <div class="mb-6">
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white leading-none">Open a Direct Priority Ticket</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2">Routes straight to <strong class="text-white">Samuel (bbraruu@gmail.com)</strong> via automatic FormSubmit, Gmail Web, or WhatsApp.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-2.5 mb-6">
+            <button type="button" onclick="setTicketChannel('Custom Web Project (Hire Samuel / braruu)', 'WEB_PROJECT', this)" class="ticket-tab p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-left transition">
+              <p class="font-mono-tech text-[10px] text-sky-400 font-bold">CHANNEL 01</p>
+              <p class="text-xs font-bold text-white mt-0.5">Hire Samuel (Fiverr @braruu)</p>
+            </button>
+            <button type="button" onclick="setTicketChannel('24/7 Emergency Plumbing Dispatch', 'SOS_DISPATCH', this)" class="ticket-tab p-3.5 rounded-2xl border-2 border-slate-800 bg-[#070B14] hover:border-slate-600 text-left transition">
+              <p class="font-mono-tech text-[10px] text-[#FF5A1F] font-bold">CHANNEL 02</p>
+              <p class="text-xs font-bold text-slate-200 mt-0.5">Emergency Plumbing Help</p>
+            </button>
+            <button type="button" onclick="setTicketChannel('Commercial / Maintenance Quote', 'COMMERCIAL', this)" class="ticket-tab p-3.5 rounded-2xl border-2 border-slate-800 bg-[#070B14] hover:border-slate-600 text-left transition">
+              <p class="font-mono-tech text-[10px] text-emerald-400 font-bold">CHANNEL 03</p>
+              <p class="text-xs font-bold text-slate-200 mt-0.5">Commercial Quote</p>
+            </button>
+          </div>
+
+          <form id="ticketForm" action="https://formsubmit.co/bbraruu@gmail.com" method="POST" target="_blank" class="space-y-4">
+            <input type="hidden" name="_subject" id="ticketSubjectHidden" value="[ApexFlow Ticket] Custom Web Project (Hire Samuel / braruu)">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="Priority_Channel" id="ticketChannelHidden" value="Custom Web Project (Hire Samuel / braruu)">
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1.5">Your Name</label>
+                <input type="text" id="tName" name="Name" required placeholder="Alex Carter" class="w-full bg-[#070B14] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
+              </div>
+              <div>
+                <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1.5">Your Email</label>
+                <input type="email" id="tEmail" name="Email" required placeholder="alex@company.com" class="w-full bg-[#070B14] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
+              </div>
+              <div>
+                <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1.5">Phone / ZIP (Optional)</label>
+                <input type="text" id="tPhone" name="Phone_or_ZIP" placeholder="(312) 555-0199" class="w-full bg-[#070B14] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1.5">Ticket Details / Message</label>
+              <textarea id="tMsg" name="Message" rows="3" required placeholder="Describe your website idea or plumbing issue..." class="w-full bg-[#070B14] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-3 pt-1">
+              <button type="submit" class="bg-[#FF5A1F] hover:bg-[#e84b12] text-white font-extrabold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]">
+                <i data-lucide="send" class="w-4 h-4"></i> Send Auto Email
+              </button>
+              <button type="button" onclick="sendTicketViaGmail()" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 active:scale-[0.98]">
+                <i data-lucide="mail-plus" class="w-4 h-4"></i> Gmail Web
+              </button>
+              <button type="button" onclick="sendTicketViaWhatsApp()" class="bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/45 text-[#25D366] font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 active:scale-[0.98]">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+              </button>
+            </div>
+          </form>
+
+          <div id="ticketStatus" class="hidden mt-4 p-4 rounded-2xl text-xs font-semibold"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Extra bottom padding on mobile for App Dock + 3D Droid clearance) -->
+  <footer class="bg-[#04070D] text-slate-400 pt-12 pb-48 sm:pb-14 px-4 sm:px-6 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-5 text-xs">
+      <div>
+        <p class="font-display text-2xl font-extrabold uppercase text-white">APEX<span class="text-[#FF5A1F]">FLOW</span> PLUMBING CHICAGO</p>
+        <p class="mt-1">Open 24/7/365 • Licensed, Bonded & Insured • (312) 555-0194</p>
+      </div>
+      <div class="md:text-right">
+        <p class="text-white font-semibold">Engineered & Designed by <span class="text-sky-400">Samuel (braruu)</span> • <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bbraruu@gmail.com" target="_blank" class="text-[#FF5A1F] underline">bbraruu@gmail.com</a></p>
+        <p class="text-slate-500 mt-1">© 2026 ApexFlow Plumbing LLC • Mobile-First Portfolio Showcase (@braruu)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE-ONLY NATIVE APP BOTTOM DOCK (With WhatsApp, Quote, SOS & Call) -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#070B14]/96 backdrop-blur-xl border-t border-slate-800 px-2 pt-2 safe-bottom flex items-center justify-around gap-1">
+    <a href="tel:3125550194" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-300 active:bg-slate-800">
+      <i data-lucide="phone-call" class="w-4 h-4 text-sky-400"></i>
+      <span class="text-[10px] font-bold mt-0.5">Call 24/7</span>
+    </a>
+    <a href="#estimator" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-300 active:bg-slate-800">
+      <i data-lucide="calculator" class="w-4 h-4 text-amber-400"></i>
+      <span class="text-[10px] font-bold mt-0.5">Quote</span>
+    </a>
+    <button onclick="openSosModal()" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#FF5A1F] text-white font-extrabold shadow-lg active:scale-95">
+      <i data-lucide="zap" class="w-4 h-4"></i>
+      <span class="text-[10px] uppercase mt-0.5">SOS Van</span>
+    </button>
+    <a href="#whatsapp-hub" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/35 text-[#25D366] active:scale-95">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span class="text-[10px] font-bold mt-0.5">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- SOS DISPATCH MODAL -->
+  <div id="sosModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#0F172A] border border-sky-500/30 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative shadow-2xl text-white">
+      <button onclick="closeSosModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+
+      <div id="sosFormWrap">
+        <span class="font-mono-tech text-[10px] font-bold uppercase text-[#FF5A1F]">// Priority 45-Min Guarantee</span>
+        <h3 class="font-display text-3xl font-extrabold uppercase text-white mt-0.5 mb-1">Dispatch Master Plumber</h3>
+        <p class="text-xs text-slate-400 mb-4">Dispatcher calls you in under 3 minutes to confirm arrival.</p>
+
+        <div id="sosQuoteBanner" class="hidden mb-4 p-3 rounded-xl bg-sky-500/15 border border-sky-500/30 text-xs text-sky-200 font-mono-tech"></div>
+
+        <form id="sosForm" action="https://formsubmit.co/bbraruu@gmail.com" method="POST" target="_blank" class="space-y-3.5">
+          <input type="hidden" name="_subject" value="URGENT SOS DISPATCH REQUEST (ApexFlow)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" id="sosPlanHidden" name="Locked_Quote" value="Emergency SOS Dispatch">
+
+          <input type="text" id="sosName" name="Name" required placeholder="Your Full Name" class="w-full bg-[#070B14] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
+          <input type="tel" id="sosPhone" name="Phone" required placeholder="Callback Phone Number" class="w-full bg-[#070B14] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
+          <input type="text" name="Chicago_ZIP" required placeholder="Street Address / Chicago ZIP" class="w-full bg-[#070B14] border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-sky-400">
+          <button type="submit" class="w-full bg-[#FF5A1F] hover:bg-[#e84b12] text-white font-extrabold py-3.5 rounded-xl text-xs uppercase tracking-widest transition shadow-lg">Confirm Immediate Dispatch</button>
+        </form>
+      </div>
+
+      <div id="sosSuccess" class="hidden text-center py-6">
+        <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h4 class="font-display text-3xl font-bold uppercase text-emerald-400">Van Assigned!</h4>
+        <p id="sosConfirmMsg" class="text-xs text-slate-300 mt-1.5"></p>
+        <p class="text-[11px] text-slate-500 mt-3">Alert transmitted to bbraruu@gmail.com.</p>
+        <button onclick="closeSosModal()" class="mt-5 px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIGGER & BETTER 3D HYDRO-TACTICAL DROID (APEX-9) + HYBRID AI CHAT -->
+  <div class="fixed bottom-[4.7rem] right-2 sm:bottom-4 sm:right-4 z-50 flex flex-col items-end">
+
+    <!-- Tactical AI Chat Window -->
+    <div id="chatWindow" class="hidden animate-chat-open mb-2 w-[calc(100vw-1rem)] max-w-[395px] max-h-[70vh] bg-[#0F172A] rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-sky-500/40 overflow-hidden flex flex-col">
+      <div class="bg-[#070B14] border-b border-slate-800 text-white p-3.5 sm:p-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/50 flex items-center justify-center text-sky-400 relative">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#070B14]"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <p class="text-sm font-bold leading-none">APEX-9 Hydro AI</p>
+              <span id="aiModeBadge" class="font-mono-tech text-[9px] font-bold uppercase bg-[#FF5A1F] text-white px-1.5 py-0.5 rounded">DISPATCH AI</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">24/7 Triage, Quotes & WhatsApp • EN/ES</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="toggleApiSettings()" title="Connect Live Gemini AI" class="text-slate-400 hover:text-sky-400 p-1.5 rounded-lg transition"><i data-lucide="settings" class="w-4 h-4"></i></button>
+          <button onclick="toggleChat()" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <!-- Optional Live Gemini Key -->
+      <div id="apiSettingsPanel" class="hidden bg-slate-950 text-white p-3.5 text-xs border-b border-slate-800 shrink-0">
+        <p class="font-bold text-sky-400 mb-1">Connect Live Gemini AI (Optional)</p>
+        <p class="text-[11px] text-slate-400 mb-2">Paste a free Google AI Studio key for unlimited live answers:</p>
+        <div class="flex gap-1.5">
+          <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-base sm:text-xs text-white focus:outline-none focus:border-sky-400">
+          <button onclick="saveGeminiKey()" class="bg-sky-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg">Save</button>
+        </div>
+        <p id="apiKeyStatus" class="text-[10px] text-emerald-400 mt-1.5 hidden"></p>
+      </div>
+
+      <!-- Chat Feed -->
+      <div id="chatMessages" class="p-3.5 sm:p-4 flex-1 min-h-[185px] max-h-[36vh] overflow-y-auto space-y-3 bg-[#080D18] text-sm">
+        <div class="flex gap-2">
+          <div class="bg-[#0F172A] border border-slate-800 text-slate-200 p-3 rounded-2xl rounded-tl-sm text-xs leading-relaxed">
+            <strong>APEX-9 Online!</strong> 🛠️ Got a burst pipe, clogged drain, water heater leak, or want to jump straight to WhatsApp? Ask me in English or Spanish—or ask how to hire <strong>Samuel (braruu)</strong>!
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Chips -->
+      <div class="px-3 py-2 bg-[#0F172A] border-t border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button onclick="sendQuickReply('Pipe burst! How do I shut off water?')" class="shrink-0 text-[11px] font-semibold bg-orange-500/20 hover:bg-[#FF5A1F] text-orange-200 hover:text-white px-2.5 py-1.5 rounded-full transition">🚨 Shut-Off</button>
+        <button onclick="sendQuickReply('What are your flat-rate prices?')" class="shrink-0 text-[11px] font-semibold bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-slate-200 px-2.5 py-1.5 rounded-full transition">💰 Prices</button>
+        <button onclick="sendQuickReply('Send a photo on WhatsApp')" class="shrink-0 text-[11px] font-semibold bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-slate-950 px-2.5 py-1.5 rounded-full transition">💬 WhatsApp</button>
+        <button onclick="sendQuickReply('Contact Samuel (braruu)')" class="shrink-0 text-[11px] font-semibold bg-sky-500/20 hover:bg-sky-400 hover:text-slate-950 text-sky-300 px-2.5 py-1.5 rounded-full transition">💻 Samuel</button>
+      </div>
+
+      <!-- Input (16px on mobile avoids iOS zoom) -->
+      <form id="chatForm" class="p-2.5 sm:p-3 bg-[#070B14] border-t border-slate-800 flex gap-2 shrink-0">
+        <input id="chatInput" type="text" placeholder="Ask APEX-9 (EN / ES)..." autocomplete="off" class="flex-1 bg-slate-900 text-white rounded-xl px-3.5 py-2.5 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-sky-400">
+        <button type="submit" class="bg-[#FF5A1F] hover:bg-[#e84b12] text-white p-2.5 rounded-xl transition shrink-0"><i data-lucide="send" class="w-4 h-4"></i></button>
+      </form>
+    </div>
+
+    <!-- BIGGER & BETTER 3D HYDRO-DROID TRIGGER (98px compact mobile / 148px desktop) -->
+    <div onclick="triggerDroidBoost(); toggleChat();" class="group relative cursor-pointer flex flex-col items-center select-none" title="Tap to talk with APEX-9 3D Droid">
+      <div class="mb-0.5 bg-[#0F172A]/95 backdrop-blur-md text-sky-300 border border-sky-400/50 shadow-xl px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full font-mono-tech text-[9px] sm:text-[11px] font-bold flex items-center gap-1.5 group-hover:-translate-y-1 transition">
+        <span class="w-2 h-2 rounded-full bg-[#FF5A1F] animate-ping"></span>
+        <span>APEX-9 3D AI</span>
+      </div>
+      <div id="bot3dContainer" class="w-[98px] h-[98px] sm:w-[148px] sm:h-[148px] relative flex items-center justify-center drop-shadow-[0_14px_24px_rgba(14,165,233,0.42)] hover:scale-105 active:scale-95 transition-transform duration-300"></div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // =========================================================================
+    // CONFIGURATION (CHANGE YOUR WHATSAPP NUMBER HERE — NO '+' OR SPACES)
+    // =========================================================================
+    const OWNER_EMAIL = 'bbraruu@gmail.com';
+    const WHATSAPP_NUMBER = '34600000000'; // <-- Pon aquí tu número con prefijo (ej: 34612345678)
+
+    // Live Chicago Clock in Radar Header
+    function updateChicagoClock() {
+      try {
+        const chiTime = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        }).format(new Date());
+        document.getElementById('liveChicagoClock').textContent = `CHI ${chiTime}`;
+      } catch (e) {}
+    }
+    updateChicagoClock();
+    setInterval(updateChicagoClock, 1000);
+
+    // Mobile Nav
+    function toggleMobileDrawer() {
+      const d = document.getElementById('mobileDrawer');
+      const hidden = d.classList.toggle('hidden');
+      document.getElementById('navOpenIcon').classList.toggle('hidden', !hidden);
+      document.getElementById('navCloseIcon').classList.toggle('hidden', hidden);
+    }
+    function closeMobileDrawer() {
+      document.getElementById('mobileDrawer').classList.add('hidden');
+      document.getElementById('navOpenIcon').classList.remove('hidden');
+      document.getElementById('navCloseIcon').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 1. BIGGER, UPGRADED 3D HYDRO-MECHANIC DROID "APEX-9" (THREE.JS)
+    // =========================================================================
+    let droidSpinBoost = 0;
+    function triggerDroidBoost() { droidSpinBoost = 1.0; }
+
+    (function initApex9Droid() {
+      const container = document.getElementById('bot3dContainer');
+      if (typeof THREE === 'undefined') {
+        container.innerHTML = `<div class="w-16 h-16 rounded-2xl bg-sky-500 flex items-center justify-center text-white shadow-2xl"><i data-lucide="bot" class="w-8 h-8"></i></div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0.15, 5.1);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+      container.appendChild(renderer.domElement);
+
+      function resizeCanvas() {
+        const s = container.clientWidth || 100;
+        renderer.setSize(s, s);
+        camera.aspect = 1;
+        camera.updateProjectionMatrix();
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
+
+      const hydroCyanLight = new THREE.PointLight(0x0ea5e9, 2.4, 12);
+      hydroCyanLight.position.set(-3, 0, 3);
+      scene.add(hydroCyanLight);
+
+      const safetyOrangeLight = new THREE.PointLight(0xff5a1f, 2.0, 10);
+      safetyOrangeLight.position.set(3, 2, 2);
+      scene.add(safetyOrangeLight);
+
+      // Materials
+      const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.22, metalness: 0.55 });
+      const armorNavyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.65 });
+      const hardHatOrangeMat = new THREE.MeshStandardMaterial({ color: 0xff5a1f, roughness: 0.25, metalness: 0.3 });
+      const visorGlassMat = new THREE.MeshStandardMaterial({ color: 0x020617, roughness: 0.05, metalness: 0.9 });
+      const cyanGlowMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      const orangeGlowMat = new THREE.MeshBasicMaterial({ color: 0xff7849 });
+
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+
+      // HEAD + HARD-HAT
+      const headGroup = new THREE.Group();
+      headGroup.position.y = 0.52;
+      rootGroup.add(headGroup);
+
+      const headCore = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.88, 0.95), titaniumMat);
+      headCore.position.y = -0.02;
+      headGroup.add(headCore);
+
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.44, 0.14), visorGlassMat);
+      visor.position.set(0, -0.02, 0.46);
+      headGroup.add(visor);
+
+      const leftEye = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.06), cyanGlowMat);
+      leftEye.position.set(-0.24, 0.0, 0.53);
+      headGroup.add(leftEye);
+
+      const rightEye = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.06), cyanGlowMat);
+      rightEye.position.set(0.24, 0.0, 0.53);
+      headGroup.add(rightEye);
+
+      const helmetDome = new THREE.Mesh(new THREE.SphereGeometry(0.76, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.52), hardHatOrangeMat);
+      helmetDome.scale.set(1.02, 0.82, 0.96);
+      helmetDome.position.set(0, 0.22, -0.02);
+      headGroup.add(helmetDome);
+
+      const helmetBrim = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.08, 0.48), hardHatOrangeMat);
+      helmetBrim.position.set(0, 0.32, 0.42);
+      helmetBrim.rotation.x = 0.12;
+      headGroup.add(helmetBrim);
+
+      const beaconStem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.24, 14), armorNavyMat);
+      beaconStem.position.set(0, 0.92, 0);
+      headGroup.add(beaconStem);
+
+      const beaconBulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), cyanGlowMat);
+      beaconBulb.position.set(0, 1.08, 0);
+      headGroup.add(beaconBulb);
+
+      // TORSO + HYDRO REACTOR + THRUSTERS
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.y = -0.58;
+      rootGroup.add(torsoGroup);
+
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.36, 0.86, 22), armorNavyMat);
+      torsoGroup.add(torso);
+
+      const coreOuter = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 14, 28), hardHatOrangeMat);
+      coreOuter.position.set(0, 0.08, 0.48);
+      torsoGroup.add(coreOuter);
+
+      const coreInner = new THREE.Mesh(new THREE.CircleGeometry(0.18, 22), cyanGlowMat);
+      coreInner.position.set(0, 0.08, 0.49);
+      torsoGroup.add(coreInner);
+
+      const podGeo = new THREE.CylinderGeometry(0.18, 0.14, 0.58, 18);
+      const leftPod = new THREE.Mesh(podGeo, titaniumMat);
+      leftPod.position.set(-0.88, 0.02, 0);
+      leftPod.rotation.z = 0.15;
+      torsoGroup.add(leftPod);
+
+      const rightPod = new THREE.Mesh(podGeo, titaniumMat);
+      rightPod.position.set(0.88, 0.02, 0);
+      rightPod.rotation.z = -0.15;
+      torsoGroup.add(rightPod);
+
+      const thrustGeo = new THREE.ConeGeometry(0.12, 0.26, 14);
+      const leftFlame = new THREE.Mesh(thrustGeo, cyanGlowMat);
+      leftFlame.rotation.x = Math.PI;
+      leftFlame.position.set(-0.92, -0.38, 0);
+      torsoGroup.add(leftFlame);
+
+      const rightFlame = new THREE.Mesh(thrustGeo, cyanGlowMat);
+      rightFlame.rotation.x = Math.PI;
+      rightFlame.position.set(0.92, -0.38, 0);
+      torsoGroup.add(rightFlame);
+
+      // Dual Holographic Scanner Rings
+      const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.03, 14, 52), cyanGlowMat);
+      outerRing.rotation.x = Math.PI / 2.3;
+      outerRing.position.y = -0.15;
+      rootGroup.add(outerRing);
+
+      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.026, 14, 52), orangeGlowMat);
+      innerRing.rotation.x = -Math.PI / 2.6;
+      innerRing.rotation.y = 0.45;
+      innerRing.position.y = -0.15;
+      rootGroup.add(innerRing);
+
+      let targetX = 0, targetY = 0, hasPointer = false;
+      window.addEventListener('mousemove', (e) => {
+        hasPointer = true;
+        targetX = ((e.clientX / window.innerWidth) * 2 - 1) * 0.6;
+        targetY = -((e.clientY / window.innerHeight) * 2 - 1) * 0.35;
+      });
+
+      let clock = 0, blinkTimer = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        clock += 0.03;
+        blinkTimer += 0.016;
+
+        rootGroup.position.y = Math.sin(clock * 1.6) * 0.16;
+        const thrustScale = 0.85 + Math.sin(clock * 9) * 0.22;
+        leftFlame.scale.y = thrustScale;
+        rightFlame.scale.y = thrustScale;
+        beaconBulb.scale.setScalar(0.9 + Math.sin(clock * 6) * 0.18);
+
+        outerRing.rotation.z = clock * 0.8;
+        innerRing.rotation.z = -clock * 1.1;
+
+        if (droidSpinBoost > 0.01) {
+          rootGroup.rotation.y += droidSpinBoost * 0.35;
+          droidSpinBoost *= 0.92;
+        } else {
+          const lx = hasPointer ? targetX : Math.sin(clock * 0.6) * 0.4;
+          const ly = hasPointer ? targetY : Math.cos(clock * 0.45) * 0.16;
+          headGroup.rotation.y += (lx - headGroup.rotation.y) * 0.09;
+          headGroup.rotation.x += (-ly - headGroup.rotation.x) * 0.09;
+          rootGroup.rotation.y += (headGroup.rotation.y * 0.32 - rootGroup.rotation.y) * 0.08;
+        }
+
+        if (blinkTimer > 3.4) {
+          const p = (blinkTimer - 3.4) * 16;
+          const sy = p < Math.PI ? Math.max(0.12, Math.cos(p)) : 1;
+          leftEye.scale.y = sy;
+          rightEye.scale.y = sy;
+          if (p >= Math.PI * 2) { leftEye.scale.y = 1; rightEye.scale.y = 1; blinkTimer = 0; }
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // =========================================================================
+    // 2. SCROLL, RADAR, ZIP SCANNER, TRIAGE, BEFORE/AFTER SLIDER
+    // =========================================================================
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0) document.getElementById('scrollProgress').style.width = ((window.scrollY / h) * 100) + '%';
+    });
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.querySelectorAll('.counter').forEach(c => {
+      const target = +c.getAttribute('data-target');
+      let cur = 0;
+      const step = Math.ceil(target / 40);
+      const t = setInterval(() => {
+        cur += step;
+        if (cur >= target) { c.textContent = target; clearInterval(t); }
+        else c.textContent = cur;
+      }, 30);
+    });
+
+    function selectVan(name, eta, tech) {
+      document.getElementById('vanName').textContent = name;
+      document.getElementById('vanEta').textContent = eta;
+      document.getElementById('vanTech').textContent = tech;
+    }
+
+    function scanZipRadar() {
+      const zip = document.getElementById('heroZipInput').value.trim();
+      const out = document.getElementById('zipRadarOutput');
+      out.classList.remove('hidden');
+      if (/^\d{5}$/.test(zip)) {
+        const eta = 16 + (Number(zip.slice(-1)) * 2);
+        document.getElementById('waUserZip').value = zip;
+        updateWaPreview();
+        out.className = 'mt-3 p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 flex flex-wrap items-center justify-between gap-2';
+        out.innerHTML = `<span>✓ ZIP ${zip} COVERED — 2 Vans Online (ETA ~${eta} min)</span><button onclick="openSosModal('ZIP ${zip} Priority Dispatch (~${eta} min)')" class="bg-emerald-400 text-slate-950 font-extrabold px-3 py-1.5 rounded-lg shrink-0">Dispatch →</button>`;
+      } else {
+        out.className = 'mt-3 p-3 rounded-xl text-xs font-semibold bg-red-500/15 border border-red-500/40 text-red-300';
+        out.textContent = '⚠ Enter a valid 5-digit US ZIP code (e.g. 60611).';
+      }
+    }
+
+    function switchTriage(id, btn) {
+      document.querySelectorAll('.triage-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('triage-' + id).classList.remove('hidden');
+      document.querySelectorAll('.triage-btn').forEach(b => b.className = 'triage-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition');
+      btn.className = 'triage-btn shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#FF5A1F] text-white transition';
+    }
+
+    // Touch Repair Before/After Slider
+    const rSlider = document.getElementById('repairSlider');
+    const rBeforeWrap = document.getElementById('repairBeforeWrap');
+    const rLine = document.getElementById('repairLine');
+    const rBeforeImg = document.getElementById('repairBeforeImg');
+    const rBox = document.getElementById('repairCompareBox');
+    function syncRepairImg() { rBeforeImg.style.width = rBox.offsetWidth + 'px'; }
+    window.addEventListener('resize', syncRepairImg);
+    window.addEventListener('orientationchange', () => setTimeout(syncRepairImg, 150));
+    syncRepairImg();
+    rSlider.addEventListener('input', (e) => {
+      const val = e.target.value + '%';
+      rBeforeWrap.style.width = val;
+      rLine.style.left = val;
+    });
+
+    // =========================================================================
+    // 3. SMART COST & SAVINGS ENGINE (LIVE RECEIPT + WHATSAPP SYNC)
+    // =========================================================================
+    let currentIssue = { name: 'Burst Pipe Repair', labor: 240, parts: 45 };
+    let lastReceiptSummary = '';
+
+    function selectIssue(name, labor, parts, btn) {
+      currentIssue = { name, labor, parts };
+      document.querySelectorAll('.issue-tile').forEach(b => {
+        b.className = 'issue-tile p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-800 hover:border-slate-400 text-left transition active:scale-95';
+      });
+      btn.className = 'issue-tile p-3.5 rounded-2xl border-2 border-[#070B14] bg-[#070B14] text-white text-left transition active:scale-95';
+      recalcQuote();
+    }
+
+    function recalcQuote() {
+      const speedIdx = Number(document.getElementById('speedSlider').value);
+      const propMult = Number(document.getElementById('propType').value);
+      const months = Number(document.getElementById('payMode').value);
+      const shield = document.getElementById('shieldToggle').checked;
+
+      const speeds = [
+        { label: 'Scheduled Next-Day (-10%)', eta: 'TOMORROW', fee: 0, discount: 0.10 },
+        { label: 'Urgent Same-Day (2h)', eta: 'ETA ~2 HRS', fee: 49, discount: 0 },
+        { label: 'Critical 30-Min SOS', eta: 'SOS < 35 MIN', fee: 79, discount: 0 }
+      ];
+      const sp = speeds[speedIdx];
+
+      const laborRaw = Math.round(currentIssue.labor * propMult);
+      const partsRaw = Math.round(currentIssue.parts * propMult);
+      const dispatchRaw = sp.fee;
+      const grossTotal = laborRaw + partsRaw + dispatchRaw;
+
+      let laborDiscount = Math.round(laborRaw * sp.discount);
+      if (shield) laborDiscount += Math.round(laborRaw * 0.20);
+      const dispatchFinal = shield ? 0 : dispatchRaw;
+
+      const finalTotal = Math.max(95, (laborRaw - laborDiscount) + partsRaw + dispatchFinal);
+      const totalSavings = Math.max(0, grossTotal - finalTotal);
+
+      document.getElementById('speedBadge').textContent = sp.label;
+      document.getElementById('recTitle').textContent = currentIssue.name;
+      document.getElementById('recEtaBadge').textContent = sp.eta;
+      document.getElementById('recLabor').textContent = `$${laborRaw}`;
+      document.getElementById('recParts').textContent = `$${partsRaw}`;
+      document.getElementById('recDispatch').textContent = dispatchFinal === 0 ? '$0 (WAIVED)' : `$${dispatchFinal}`;
+      document.getElementById('recDispatch').className = dispatchFinal === 0 ? 'text-emerald-400 font-bold' : 'text-slate-200';
+      document.getElementById('recSavings').textContent = `-$${totalSavings}`;
+
+      let priceLabel = `$${finalTotal}`;
+      if (months > 1) {
+        const mo = Math.ceil(finalTotal / months);
+        priceLabel = `$${mo}/mo (${months} mos 0% APR • Total $${finalTotal})`;
+        document.getElementById('recPayLabel').textContent = `${months}-Mo 0% APR Plan`;
+        document.getElementById('recTotal').textContent = `$${mo}/mo`;
+        document.getElementById('recSplitNote').textContent = `Locked Total: $${finalTotal} • Zero Interest`;
+      } else {
+        document.getElementById('recPayLabel').textContent = 'Guaranteed Flat Total';
+        document.getElementById('recTotal').textContent = `$${finalTotal}`;
+        document.getElementById('recSplitNote').textContent = `Or $${Math.ceil(finalTotal / 12)}/mo with 12-mo 0% APR`;
+      }
+
+      lastReceiptSummary = `${currentIssue.name} | ${sp.eta} | Locked Est: ${priceLabel}${shield ? ' (ApexShield Applied)' : ''}`;
+      if (typeof updateWaPreview === 'function') updateWaPreview();
+    }
+
+    function copyReceiptText() {
+      navigator.clipboard.writeText(`ApexFlow Quote: ${lastReceiptSummary}`);
+      const btn = document.getElementById('copyQuoteBtn');
+      btn.innerHTML = 'Copied ✓';
+      setTimeout(() => { btn.innerHTML = '<i data-lucide="copy" class="w-3 h-3"></i> Copy'; lucide.createIcons(); }, 2000);
+    }
+
+    function sendReceiptToWhatsApp() {
+      const msg = `Hi ApexFlow 24/7! 🛠️ I'd like to lock this quote and schedule a plumber:\n\n• ${lastReceiptSummary}\n\nPlease confirm earliest arrival!`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // =========================================================================
+    // 4. WHATSAPP LIVE DISPATCH HUB
+    // =========================================================================
+    let activeWaMode = 'photo';
+
+    function selectWaPreset(mode, btn) {
+      activeWaMode = mode;
+      document.querySelectorAll('.wa-preset').forEach(b => {
+        b.className = 'wa-preset p-3.5 rounded-2xl border-2 border-slate-800 bg-[#0B141A] hover:border-slate-600 text-left transition active:scale-95';
+      });
+      btn.className = 'wa-preset p-3.5 rounded-2xl border-2 border-[#25D366] bg-[#25D366]/15 text-left transition active:scale-95';
+      updateWaPreview();
+    }
+
+    function buildWhatsAppMessage() {
+      const name = document.getElementById('waUserName').value.trim();
+      const zip = document.getElementById('waUserZip').value.trim();
+      const intro = name ? `Hi, I'm ${name}!` : 'Hi ApexFlow 24/7!';
+      const zipLine = zip ? `\n📍 Chicago ZIP: ${zip}` : '';
+
+      if (activeWaMode === 'photo') {
+        return `${intro} 📸 I have a plumbing issue and I'm attaching a photo right now for a quick diagnosis & flat-rate quote.${zipLine}`;
+      }
+      if (activeWaMode === 'quote') {
+        return `${intro} 🛠️ I built this quote on your Cost Engine:\n• ${lastReceiptSummary}${zipLine}\nCan we confirm a technician?`;
+      }
+      if (activeWaMode === 'sos') {
+        return `🚨 URGENT SOS! ${intro} I need a 30-min emergency plumber right away.${zipLine}\nSending my live location now!`;
+      }
+      return `Hi Samuel (braruu)! 💻 I loved your ApexFlow 24/7 demo website and would like to talk about building a custom high-converting website for my business.`;
+    }
+
+    function updateWaPreview() {
+      const el = document.getElementById('waLivePreview');
+      if (el) el.textContent = buildWhatsAppMessage();
+    }
+
+    function launchWhatsAppNow() {
+      const msg = buildWhatsAppMessage();
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    recalcQuote();
+    updateWaPreview();
+
+    // =========================================================================
+    // 5. PRIORITY TICKET CONSOLE & SOS MODAL (bbraruu@gmail.com)
+    // =========================================================================
+    function setTicketChannel(channelLabel, code, btn) {
+      document.getElementById('ticketChannelHidden').value = channelLabel;
+      document.getElementById('ticketSubjectHidden').value = `[ApexFlow ${code}] ${channelLabel}`;
+      document.querySelectorAll('.ticket-tab').forEach(b => {
+        b.className = 'ticket-tab p-3.5 rounded-2xl border-2 border-slate-800 bg-[#070B14] hover:border-slate-600 text-left transition';
+      });
+      btn.className = 'ticket-tab p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-left transition';
+    }
+
+    document.getElementById('ticketForm').addEventListener('submit', function() {
+      const s = document.getElementById('ticketStatus');
+      s.classList.remove('hidden');
+      s.className = 'mt-4 p-4 rounded-2xl text-xs font-semibold bg-sky-500/15 border border-sky-400/40 text-sky-200';
+      if (window.location.protocol === 'file:') {
+        s.innerHTML = `⚠️ Opened locally (<code>file://</code>). Use <strong>VS Code Live Server</strong> for automatic background email, or click <strong>"Gmail Web"</strong> / <strong>"WhatsApp"</strong>.`;
+      } else {
+        s.innerHTML = `✓ Ticket transmitted to <strong>${OWNER_EMAIL}</strong>! (On your first test, activate the FormSubmit link sent to Gmail.)`;
+      }
+    });
+
+    function sendTicketViaGmail() {
+      const ch = document.getElementById('ticketChannelHidden').value;
+      const n = document.getElementById('tName').value || 'Client';
+      const em = document.getElementById('tEmail').value || 'Not provided';
+      const ph = document.getElementById('tPhone').value || 'N/A';
+      const msg = document.getElementById('tMsg').value || 'Hi Samuel, I would like more details!';
+      const body = `Channel: ${ch}\nName: ${n}\nEmail: ${em}\nPhone/ZIP: ${ph}\n\nMessage:\n${msg}`;
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${OWNER_EMAIL}&su=${encodeURIComponent('[ApexFlow Ticket] ' + ch)}&body=${encodeURIComponent(body)}`, '_blank');
+    }
+
+    function sendTicketViaWhatsApp() {
+      const ch = document.getElementById('ticketChannelHidden').value;
+      const n = document.getElementById('tName').value || 'Client';
+      const ph = document.getElementById('tPhone').value || '';
+      const msg = document.getElementById('tMsg').value || 'Hi Samuel, I would like more details!';
+      const text = `Hi Samuel (braruu)! [${ch}]\nName: ${n}${ph ? `\nPhone/ZIP: ${ph}` : ''}\n\nMessage: ${msg}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function copyOwnerEmail() {
+      navigator.clipboard.writeText(OWNER_EMAIL);
+      const b = document.getElementById('copyBtn');
+      b.textContent = 'Copied ✓';
+      setTimeout(() => b.textContent = 'Copy', 2000);
+    }
+
+    function openSosModal(preset = '') {
+      closeMobileDrawer();
+      const m = document.getElementById('sosModal');
+      document.getElementById('sosFormWrap').classList.remove('hidden');
+      document.getElementById('sosSuccess').classList.add('hidden');
+      document.getElementById('sosPlanHidden').value = preset || 'Emergency 24/7 Dispatch';
+      const b = document.getElementById('sosQuoteBanner');
+      if (preset) { b.textContent = '✓ LOCKED: ' + preset; b.classList.remove('hidden'); }
+      else b.classList.add('hidden');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function lockReceiptAndDispatch() { openSosModal(lastReceiptSummary); }
+    function closeSosModal() {
+      document.getElementById('sosModal').classList.add('hidden');
+      document.getElementById('sosModal').classList.remove('flex');
+    }
+    document.getElementById('sosForm').addEventListener('submit', function() {
+      const n = document.getElementById('sosName').value;
+      const ph = document.getElementById('sosPhone').value;
+      setTimeout(() => {
+        document.getElementById('sosFormWrap').classList.add('hidden');
+        document.getElementById('sosConfirmMsg').textContent = `Hold tight, ${n}! Our Chicago dispatcher is calling ${ph} right now.`;
+        document.getElementById('sosSuccess').classList.remove('hidden');
+      }, 250);
+    });
+
+    // =========================================================================
+    // 6. APEX-9 HYBRID DISPATCH AI (BUILT-IN EN/ES + LIVE GEMINI)
+    // =========================================================================
+    let geminiApiKey = localStorage.getItem('apex_gemini_key') || '';
+    const chatHistory = [];
+
+    function updateAiBadge() {
+      if (geminiApiKey) {
+        const b = document.getElementById('aiModeBadge');
+        b.textContent = 'LIVE GEMINI';
+        b.className = 'font-mono-tech text-[9px] font-bold uppercase bg-emerald-400 text-slate-950 px-1.5 py-0.5 rounded';
+      }
+    }
+    updateAiBadge();
+
+    function toggleChat() { document.getElementById('chatWindow').classList.toggle('hidden'); }
+    function toggleApiSettings() {
+      document.getElementById('apiSettingsPanel').classList.toggle('hidden');
+      document.getElementById('geminiKeyInput').value = geminiApiKey;
+    }
+    function saveGeminiKey() {
+      geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+      localStorage.setItem('apex_gemini_key', geminiApiKey);
+      const s = document.getElementById('apiKeyStatus');
+      s.classList.remove('hidden');
+      s.textContent = geminiApiKey ? '✓ Live Gemini AI linked!' : 'Key cleared — using Built-In Dispatch AI.';
+      updateAiBadge();
+    }
+
+    function appendMessage(text, isUser = false, actionHtml = '') {
+      const box = document.getElementById('chatMessages');
+      const w = document.createElement('div');
+      w.className = isUser ? 'flex justify-end' : 'flex justify-start';
+      w.innerHTML = isUser
+        ? `<div class="bg-[#FF5A1F] text-white font-semibold px-3.5 py-2.5 rounded-2xl rounded-tr-sm text-xs max-w-[82%]">${text}</div>`
+        : `<div class="bg-[#0F172A] border border-slate-800 text-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-sm text-xs max-w-[88%] leading-relaxed">${text}${actionHtml}</div>`;
+      box.appendChild(w);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function callLiveGemini(userText) {
+      const sys = `You are APEX-9, the 24/7 emergency plumbing AI assistant for ApexFlow Plumbing in Chicago (phone: 312-555-0194, IL Lic #055-04192), designed & coded by Samuel (Fiverr: @braruu, email: bbraruu@gmail.com). Reply fast, clearly, and helpfully in EN or ES. Info: 38-min avg arrival, 45-min guarantee, WhatsApp photo diagnosis available, Burst Pipe ($240 base), Hydro-Jet Drain ($165), Water Heater ($580), Sewer Camera ($295), Sump Pump ($460), Gas Line ($340). ApexShield Pro ($19/mo) gives $0 dispatch fee + 20% off labor. 0% APR 6/12-month split available.`;
+      chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents: chatHistory.slice(-8) })
+      });
+      if (!res.ok) throw new Error('API Error');
+      const data = await res.json();
+      const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || 'How can APEX-9 assist?';
+      chatHistory.push({ role: 'model', parts: [{ text: txt }] });
+      return txt.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    }
+
+    function getSmartLocalAI(raw) {
+      const q = raw.toLowerCase();
+      const isEs = /[áéíóúñ¿¡]|hola|fuga|tuberia|agua|precio|llave|atasco|calentador|cuanto|rapido|contacto|foto/.test(q);
+
+      if (q.includes('whatsapp') || q.includes('photo') || q.includes('foto')) {
+        return {
+          text: isEs
+            ? `¡Perfecto! En nuestra <strong>Zona WhatsApp</strong> puedes enviar una foto de la fuga o tu presupuesto calculado y te respondemos en menos de 2 minutos.`
+            : `Awesome! Jump to our <strong>WhatsApp Live Hub</strong> to snap a photo of your leak or send your locked quote—average reply is under 2 minutes!`,
+          action: `<div class="mt-2"><a href="#whatsapp-hub" onclick="toggleChat()" class="inline-block bg-[#25D366] text-slate-950 font-extrabold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Abrir Zona WhatsApp →' : 'Open WhatsApp Hub →'}</a></div>`
+        };
+      }
+      if (q.includes('samuel') || q.includes('braruu') || q.includes('web') || q.includes('fiverr') || q.includes('hire') || q.includes('contacto')) {
+        return {
+          text: isEs
+            ? `Esta web fue diseñada por <strong>Samuel (braruu)</strong>. Escríbele por WhatsApp o directo a <strong>bbraruu@gmail.com</strong> en el Ticket Console abajo.`
+            : `This tactical site was built by <strong>Samuel (braruu)</strong>. Message him on WhatsApp or at <strong>bbraruu@gmail.com</strong> via the Ticket Console below!`,
+          action: `<div class="mt-2 flex gap-1.5"><a href="#whatsapp-hub" onclick="toggleChat()" class="bg-[#25D366] text-slate-950 font-bold px-2.5 py-1 rounded-lg text-[11px]">WhatsApp</a><a href="#dispatch-ticket" onclick="toggleChat()" class="bg-sky-400 text-slate-950 font-bold px-2.5 py-1 rounded-lg text-[11px]">Ticket</a></div>`
+        };
+      }
+      if (q.includes('shut') || q.includes('burst') || q.includes('leak') || q.includes('fuga') || q.includes('tuberia') || q.includes('llave')) {
+        return {
+          text: isEs
+            ? `🚨 <strong>Corta el agua ya:</strong> gira la llave de paso principal 90° en sentido horario (junto al contador o pared del sótano) y abre un grifo frío abajo para vaciar presión. ¿Enviamos furgoneta SOS?`
+            : `🚨 <strong>Immediate Shut-Off:</strong> Turn your main water valve clockwise 90° (near the meter/basement wall), then open your lowest cold faucet to bleed pressure. Want an SOS van now?`,
+          action: `<div class="mt-2"><button onclick="toggleChat(); openSosModal('URGENT Burst Pipe SOS')" class="bg-[#FF5A1F] text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Enviar Furgoneta SOS →' : 'Dispatch SOS Van →'}</button></div>`
+        };
+      }
+      if (q.includes('pric') || q.includes('cost') || q.includes('quote') || q.includes('precio') || q.includes('cuanto')) {
+        return {
+          text: isEs
+            ? `Tarifas cerradas: <strong>Hydro-Jet ($165)</strong>, <strong>Fuga/Tubería ($240)</strong>, <strong>Cámara ($295)</strong>, <strong>Calentador ($580)</strong>. Con <strong>ApexShield ($19/mes)</strong> ahorras 20% + $0 salida.`
+            : `Upfront flat rates: <strong>Hydro-Jet ($165)</strong>, <strong>Burst Pipe ($240)</strong>, <strong>Sewer Camera ($295)</strong>, <strong>Water Heater ($580)</strong>. Add <strong>ApexShield ($19/mo)</strong> for $0 dispatch + 20% off!`,
+          action: `<div class="mt-2"><a href="#estimator" onclick="toggleChat()" class="inline-block bg-sky-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-[11px]">${isEs ? 'Abrir Calculadora →' : 'Open Cost Engine →'}</a></div>`
+        };
+      }
+      return {
+        text: isEs
+          ? `¡Recibido! Puedo guiarte para <strong>cortar el agua, calcular presupuestos, abrir WhatsApp</strong> o conectarte con <strong>Samuel (bbraruu@gmail.com)</strong>. (Pulsa ⚙️ arriba para Gemini AI en vivo).`
+          : `Copy that! Ask me about <strong>shut-offs, flat-rate prices, WhatsApp photo diagnosis</strong>, or hiring <strong>Samuel (bbraruu@gmail.com)</strong>. (Click ⚙️ above for live Gemini AI!)`,
+        action: `<div class="mt-2 flex gap-1.5"><a href="#whatsapp-hub" onclick="toggleChat()" class="bg-[#25D366] text-slate-950 font-bold px-2.5 py-1 rounded-lg text-[11px]">WhatsApp Hub</a><button onclick="toggleChat(); openSosModal()" class="bg-[#FF5A1F] text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">SOS Van</button></div>`
+      };
+    }
+
+    async function handleUserChat(text) {
+      if (!text.trim()) return;
+      appendMessage(text, true);
+      const box = document.getElementById('chatMessages');
+      const t = document.createElement('div');
+      t.className = 'flex justify-start';
+      t.innerHTML = `<div class="bg-[#0F172A] border border-slate-800 text-slate-400 px-3.5 py-2 rounded-2xl font-mono-tech text-[11px]">APEX-9 scanning...</div>`;
+      box.appendChild(t);
+      box.scrollTop = box.scrollHeight;
+
+      if (geminiApiKey) {
+        try {
+          const live = await callLiveGemini(text);
+          t.remove();
+          appendMessage(live, false);
+          return;
+        } catch (err) {}
+      }
+      setTimeout(() => {
+        t.remove();
+        const r = getSmartLocalAI(text);
+        appendMessage(r.text, false, r.action);
+      }, 360);
+    }
+
+    function sendQuickReply(t) { handleUserChat(t); }
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      handleUserChat(inp.value);
+      inp.value = '';
+    });
+  </script>
+</body>
+</html>
